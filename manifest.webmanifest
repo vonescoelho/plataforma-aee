@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Atendimentos",
-  "short_name": "Atendimentos",
+  "name": "Plataforma AEE",
+  "short_name": "Plataforma AEE",
   "description": "Plataforma de Atendimentos AEE: registro dos atendimentos, documentos pedagógicos e acompanhamento dos estudantes.",
   "start_url": "./",
   "scope": "./",

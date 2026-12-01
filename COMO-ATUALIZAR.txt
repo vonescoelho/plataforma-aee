@@ -1,5 +1,5 @@
 PLATAFORMA DE ATENDIMENTOS AEE
-Versão do aplicativo: v65
+Versão do aplicativo: v80
 
 ENDEREÇO NOVO
   https://vonescoelho.github.io/plataforma-aee/
@@ -22,6 +22,48 @@ EM CADA TABLETE, UMA ÚNICA VEZ
   5. No menu do Chrome (três pontinhos), toque em "Instalar aplicativo".
   6. Confira se os estudantes e as fichas apareceram. Se não aparecerem,
      restaure a cópia de segurança pela Área do professor.
+
+O QUE MUDOU NA VERSÃO 80
+  - O aplicativo Android foi reconstruído no Android Studio, com o código
+    organizado e pronto para a Play Store (Android 16, API 36).
+  - No Android 15 e 16 a tela não fica mais escondida atrás da barra de
+    cima, da barra de navegação nem do teclado.
+  - O botão e o gesto de Voltar seguem o padrão novo do Android.
+  - A câmera abre também nos aparelhos em que antes não aparecia na escolha
+    da foto.
+  - A procura por outros aparelhos na Sincronia começa logo ao abrir o
+    aplicativo.
+
+O QUE MUDOU NA VERSÃO 79
+  - Tela inicial em forma de agenda, com "Dia" e "Semana" (segunda a sexta,
+    dias abreviados): atendimentos, planejamento, reuniões, eventos, datas
+    comemorativas e aniversários juntos. Setas e "Hoje" para andar; sábado e
+    domingo não aparecem. Tocar num atendimento abre o estudante; o ＋ cria
+    um evento.
+  - Nova aba "Eventos" (menu > Diário): data, horário, local, objetivo,
+    parcerias, convidados, campanha ou selo (Escola Acolhedora, Selo Escola
+    Sustentável, Selo Escola Antirracista, Ceará Científico e outras), aviso
+    às famílias com comunicado em PDF e canhoto para devolver, e, depois do
+    evento, "Como foi" e fotos. A documentação do evento sai em PDF, com o
+    registro fotográfico. As fotos ficam guardadas no aparelho.
+  - PEI: o tutorial e a aba deixam claro que o PEI é feito pelos professores
+    de sala. O item do menu passou a se chamar "PEI dos professores de sala".
+  - Assinatura: o mês grátis e o aviso "Assine para salvar este PDF" estão
+    prontos, mas desligados até a assinatura pela Google Play existir.
+
+O QUE MUDOU DA VERSÃO 66 À 78 (resumo)
+  - Comunicação Alternativa e Minha Rotina; tela inicial em tabelas.
+  - Um aplicativo, três perfis: professor do AEE, estudante e professor de
+    sala, com o código do dia e sincronização entre os aparelhos.
+  - Login do professor do AEE (até 2 aparelhos por conta).
+  - Progresso em casa: dias de uso e erros dos estudantes nos jogos.
+  - Telas dos estudantes e dos professores de sala no estilo do celular.
+  - Professores de sala: várias turmas e disciplinas, Levantamento, leitura
+    da Ficha de Observação e do Relatório pedagógico com sugestões, Relatório
+    de sala e PEI no modelo da escola, com Conteúdo e Descritor do SAEB.
+  - Aba PEI para o professor do AEE, por turma e disciplina, com PDF em
+    quadros e texto justificado.
+  - Tutorial na primeira entrada; no celular, o nome "Plataforma AEE".
 
 O QUE MUDOU NA VERSÃO 65
   - "Cartas dos estudantes" passou a se chamar "Aniversariantes": em cada
