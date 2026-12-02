@@ -1,5 +1,5 @@
-PLATAFORMA DE ATENDIMENTOS AEE
-Versão do aplicativo: v81
+ENCAIXE AEE (antes Plataforma de Atendimentos AEE)
+Versão do aplicativo: v82
 
 ENDEREÇO NOVO
   https://vonescoelho.github.io/plataforma-aee/
@@ -22,6 +22,24 @@ EM CADA TABLETE, UMA ÚNICA VEZ
   5. No menu do Chrome (três pontinhos), toque em "Instalar aplicativo".
   6. Confira se os estudantes e as fichas apareceram. Se não aparecerem,
      restaure a cópia de segurança pela Área do professor.
+
+O QUE MUDOU NA VERSÃO 82
+  - Nova marca: o aplicativo passa a se chamar Encaixe AEE, com o símbolo
+    das duas peças encaixadas e o sinal de conexão (tela inicial, ícone do
+    tablet, ícone do site e telas de entrada). O endereço do site e o
+    pacote do Android continuam os mesmos.
+  - Minha Rotina: cartões com pictogramas grandes e coloridos; a agenda
+    fica num trilho e as opções ficam em cartões separados.
+  - Xadrez: cada explicação aparece uma vez por lição; só volta quando o
+    estudante erra uma questão daquele tipo.
+  - Caça-Palavras: os assuntos vão do mais fácil ao mais difícil, e o
+    avanço é de cada estudante (quem joga pela primeira vez começa no fácil).
+  - Fala Que Eu Escuto: o Ler com pontuação voltou a usar o microfone no
+    aplicativo do tablet (o aviso de "sem permissão" era um bloqueio do
+    quadro do jogo).
+  - Desafios Sortidos um pouco mais difíceis desde a primeira etapa.
+  - Títulos em uma linha quando cabem (Atendimento concluído, nomes dos
+    jogos e outros).
 
 O QUE MUDOU NA VERSÃO 81
   - O botão do menu aparece no alto de todas as telas do professor do AEE.
