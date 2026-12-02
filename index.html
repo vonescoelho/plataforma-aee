@@ -1542,6 +1542,77 @@ body.papelEst .gradeJogos>*{border-radius:18px}
 .iosVazio{color:#8A8A8E;font-size:.9rem}
 .tela.ios .iosLinha .sit{margin-left:auto}
 .tela.ios .iosLinha:has(.sit)::after{margin-left:8px}
+
+/* ===================== estilo iPhone =====================
+   botões sem contorno, cantos arredondados, cinza translúcido nos secundários,
+   controles segmentados e o menu em lista agrupada */
+:root{--iosPreench:rgba(118,118,128,.12);--iosPreenchForte:rgba(118,118,128,.2);--iosSep:rgba(60,60,67,.16);--iosFundo:#F2F2F7}
+.btn{border:0;border-radius:12px;background:var(--iosPreench);color:var(--mar-fundo);font-weight:600;letter-spacing:-.005em;
+  box-shadow:none;min-height:46px;padding:11px 18px;transition:transform .12s ease,opacity .12s ease,background-color .15s ease}
+.btn:active{transform:scale(.97);opacity:.7;box-shadow:none}
+.btn.mar{background:var(--mar);color:#fff}
+.btn.verde{background:var(--verde);color:#fff}
+.btn.laranja{background:var(--caju);color:#fff}
+.btn.vermelha{background:var(--vermelho);color:#fff}
+.btn.roxa{background:var(--roxo);color:#fff}
+.btn.grande{min-height:56px;border-radius:14px}
+.btn.casaOn{background:var(--mar-claro);color:var(--mar-fundo)}
+.btn:focus-visible{outline:3px solid rgba(15,122,140,.45);outline-offset:2px}
+.chip,.sug,.apIdx,.estBt,.lvSelo,.horaChip{border:0;background:var(--iosPreench);color:var(--tinta);box-shadow:none}
+.chip,.sug{font-weight:600;transition:background-color .15s ease,color .15s ease}
+.chip:active,.sug:active,.apIdx:active,.estBt:active{opacity:.7}
+.chip.on{background:var(--mar);color:#fff}
+.apFaltam{border:0}
+.apAlertaMini{border:0}
+.aba button{border:0;background:var(--iosPreench);font-weight:600;transition:background-color .15s ease}
+.aba button.on{background:var(--tinta);color:#fff}
+/* duas opções lado a lado: controle segmentado */
+.apChips.ladoALado{background:var(--iosPreench);border-radius:10px;padding:2px;gap:2px}
+.apChips.ladoALado .chip,.vozHumana .apChips.ladoALado .chip{background:transparent;color:var(--tinta);border-radius:8px;min-height:38px;padding:8px 10px;font-weight:500}
+.apChips.ladoALado .chip.on,.vozHumana .apChips.ladoALado .chip.on{background:#fff;color:var(--tinta);font-weight:600;
+  box-shadow:0 3px 8px rgba(0,0,0,.08),0 1px 1px rgba(0,0,0,.05),0 0 0 .5px rgba(0,0,0,.04)}
+.itemLista .x,.diaItem .x,.apRascItem .x,.stFoto .x{border:0}
+.menuEstOps button{border-color:transparent;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+/* botão do menu: o mesmo em todas as telas */
+.btnMenuApp{border:0;background:var(--iosPreench);border-radius:12px;width:44px;height:44px;gap:4px;transition:transform .12s ease,opacity .12s ease}
+.btnMenuApp span{width:19px;height:2px;border-radius:1px;background:var(--tinta)}
+#telaProf .btnMenuApp{width:44px;height:44px;border-radius:12px}
+.btnMenuApp:active{opacity:.6}
+.btnMenuTela{position:relative;transform:none;flex:none}
+.btnMenuTela:active{transform:scale(.94)}
+/* no cabeçalho com título centralizado e no cabeçalho com ações, o menu fica no canto direito */
+.escola.comMenu{position:relative;padding-left:70px;padding-right:70px}
+.pdTopo.comMenu{position:relative;padding-right:72px}
+.escola.comMenu > .btnMenuTela,.pdTopo.comMenu > .btnMenuTela{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+.escola.comMenu > .btnMenuTela:active,.pdTopo.comMenu > .btnMenuTela:active{transform:translateY(-50%) scale(.94)}
+@media (max-width:600px){
+  .pdTopo.comMenu > .btnMenuTela{top:12px;transform:none}
+  .pdTopo.comMenu > .btnMenuTela:active{transform:scale(.94)}
+}
+.comMenu.temQ > .q.canto{right:66px}
+body.papelEst .btnMenuApp,body.papelPdt .btnMenuApp{display:none!important}
+/* o menu: lista agrupada */
+#veuMenu .menuPainel{background:rgba(242,242,247,.94);gap:22px;padding-left:16px;padding-right:16px}
+.menuTopo{min-height:44px}
+.menuInicio{display:inline-flex;align-items:center;gap:9px;border:0;background:none;padding:6px 10px 6px 4px;margin-left:-4px;border-radius:12px;
+  cursor:pointer;font:700 1.55rem/1.15 var(--disp);letter-spacing:-.02em;color:var(--tinta);touch-action:manipulation}
+.menuInicio svg{width:22px;height:22px;color:var(--mar)}
+.menuInicio:active{opacity:.55}
+.menuInicio:focus-visible,#bMenuFechar:focus-visible,.menuLista button:focus-visible{outline:3px solid rgba(15,122,140,.45);outline-offset:2px}
+#bMenuFechar{width:32px;height:32px;border-radius:50%;border:0;background:var(--iosPreenchForte);color:#3C3C43;font-size:.8rem;font-weight:700;
+  display:grid;place-items:center;cursor:pointer;padding:0}
+.menuGrupo{gap:0;padding-top:0;border-top:0}
+.menuGrupo h4{margin:0 0 7px 16px;font:600 .82rem/1.2 var(--disp);color:#6C6C70}
+.menuLista{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:12px;overflow:hidden}
+.menuLista::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#fff}
+.menuGrupo .menuLista button{border-radius:0;background-color:#fff;min-height:48px;padding:8px 14px;gap:12px;font-weight:500;
+  background-image:linear-gradient(var(--iosSep),var(--iosSep));background-size:calc(100% - 56px) .5px;background-position:right bottom;background-repeat:no-repeat}
+.menuGrupo .menuLista button:active,.menuGrupo .menuLista button:hover{background-color:#E5E5EA}
+.menuGrupo .menuLista button::after{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 auto;border-right:2px solid #C4C4C7;border-top:2px solid #C4C4C7;transform:rotate(45deg)}
+.menuGrupo .menuLista button .conta{margin-left:auto}
+.menuGrupo .menuLista button:has(.conta)::after{margin-left:10px}
+.menuGrupo .ic{width:30px;height:30px;border-radius:8px;background:var(--mar-claro);display:grid;place-items:center;font-size:1rem;text-align:center;flex:none}
+@media (prefers-reduced-motion:reduce){ .btn,.chip,.btnMenuApp{transition:none} .btn:active{transform:none} }
 </style>
 
 <div class="wrap">
@@ -2892,28 +2963,28 @@ body.papelEst .gradeJogos>*{border-radius:18px}
 </div>
 <div class="veu menuApp" id="veuMenu">
   <nav class="menuPainel" aria-label="Menu">
-    <div class="menuTopo"><b>Menu</b><button type="button" class="x" id="bMenuFechar" aria-label="Fechar o menu">✕</button></div>
-    <div class="menuGrupo"><h4>Diário</h4>
+    <div class="menuTopo"><button type="button" class="menuInicio" id="bMenuInicio" aria-label="Menu: ir para a tela inicial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.8l8.5 6.8V20a1 1 0 0 1-1 1h-5v-6.2h-5V21h-5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Menu</button><button type="button" class="x" id="bMenuFechar" aria-label="Fechar o menu">✕</button></div>
+    <div class="menuGrupo"><h4>Diário</h4><div class="menuLista">
       <button type="button" data-ir="dia"><span class="ic">🗓</span>Registro do dia</button>
       <button type="button" data-ir="plan"><span class="ic">🖨</span>Planejamento</button>
       <button type="button" data-ir="eventos"><span class="ic">🎉</span>Eventos</button>
       <button type="button" data-ir="area"><span class="ic">📋</span>Área do professor</button>
       <button type="button" data-ir="progresso"><span class="ic">📈</span>Progresso em casa</button>
-      <button type="button" data-ir="pei"><span class="ic">📘</span>PEI dos professores de sala</button></div>
-    <div class="menuGrupo"><h4>Cadastros</h4>
+      <button type="button" data-ir="pei"><span class="ic">📘</span>PEI dos professores de sala</button></div></div>
+    <div class="menuGrupo"><h4>Cadastros</h4><div class="menuLista">
       <button type="button" data-ir="prof"><span class="ic">👤</span>Professores</button>
       <button type="button" data-ir="cfgTurmas"><span class="ic">👥</span>Turmas</button>
       <button type="button" data-ir="cfgAlunos"><span class="ic">🎒</span>Estudantes</button>
       <button type="button" data-ir="cfgInst"><span class="ic">🏫</span>Instituição</button>
       <button type="button" data-ir="cfgHorario"><span class="ic">⏰</span>Horário semanal</button>
-      <button type="button" data-ir="cfgSessoes"><span class="ic">📁</span>Atendimentos realizados</button></div>
-    <div class="menuGrupo"><h4>Ajustes</h4>
+      <button type="button" data-ir="cfgSessoes"><span class="ic">📁</span>Atendimentos realizados</button></div></div>
+    <div class="menuGrupo"><h4>Ajustes</h4><div class="menuLista">
       <button type="button" data-ir="cfgCopia"><span class="ic">☁️</span>Cópia de segurança</button>
       <button type="button" data-ir="cfgSinc"><span class="ic">📱</span>Celular e tablet</button>
       <button type="button" data-ir="cfgConta" hidden><span class="ic">🔐</span>Minha conta</button>
       <button type="button" data-ir="cfgVoz"><span class="ic">🔊</span>Voz</button>
       <button type="button" data-ir="tutorial"><span class="ic">🧭</span>Tutorial</button>
-      <button type="button" data-ir="cfgTermos"><span class="ic">📜</span>Termos de uso</button></div>
+      <button type="button" data-ir="cfgTermos"><span class="ic">📜</span>Termos de uso</button></div></div>
   </nav>
 </div>
 <div class="veu" id="veuProfCad">
@@ -3861,8 +3932,31 @@ const ROT_MENU={cfgTurmas:"Turmas", cfgAlunos:"Estudantes", cfgInst:"Instituiç�
   cfgSinc:"Celular e tablet", cfgConta:"Minha conta", cfgVoz:"Voz", cfgTermos:"Termos de uso", cfgCopia:"Cópia de segurança"};
 function abrirMenu(){ $("#veuMenu").classList.add("on"); }
 function fecharMenu(){ $("#veuMenu").classList.remove("on"); }
+/* sai da tela atual pelo mesmo caminho do Voltar (o que estava aberto fica guardado) até a tela inicial */
+function sairDaTela(){
+  if($("#telaMenu").classList.contains("on") && sessao) return false;     // atendimento em curso: não sai
+  for(let i=0;i<8;i++){
+    if($("#telaProf").classList.contains("on") && !document.querySelector(".veu.on")) break;
+    let foi=false;
+    try{ foi=voltarNoAparelho(); }catch(er){}
+    if(!foi) break;
+  }
+  if(!$("#telaProf").classList.contains("on")){
+    if($("#telaRel").classList.contains("on")) $("#bNovaSessao").click();
+    document.querySelectorAll(".veu.on").forEach(v=>v.classList.remove("on"));
+    mostrar("telaProf");
+  }
+  return true;
+}
+function irInicio(){
+  fecharMenu();
+  if(!sairDaTela()) return;
+  try{ pintarProximo(); }catch(er){} try{ pintarInicio(); }catch(er){}
+  window.scrollTo(0,0);
+}
 function irPara(alvo){
   fecharMenu();
+  sairDaTela();
   if(alvo==="dia") return $("#bMeuDia").click();
   if(alvo==="plan") return $("#bPlanejar").click();
   if(alvo==="area") return $("#bArea").click();
@@ -3878,6 +3972,17 @@ function irPara(alvo){
 }
 $("#bMenuApp").onclick=abrirMenu;
 $("#bMenuFechar").onclick=fecharMenu;
+$("#bMenuInicio").onclick=irInicio;
+/* o botão do menu aparece no topo de todas as telas do professor do AEE */
+["telaDia","telaSemTab","telaPlanejar","telaPei","telaEventos","telaProgresso","telaRel","telaCfg",
+ "telaArea","telaFicha","telaOcorr","telaRoteiros","telaPdt","telaVisita","telaOficio"].forEach(id=>{
+  const t=$("#"+id); if(!t) return;
+  const topo=t.querySelector(":scope > .barraSessao, :scope > .pdTopo, :scope > .escola"); if(!topo) return;
+  const b=document.createElement("button"); b.type="button"; b.className="btnMenuApp btnMenuTela";
+  b.setAttribute("aria-label","Abrir o menu"); b.setAttribute("aria-haspopup","true");
+  b.innerHTML="<span></span><span></span><span></span>"; b.onclick=abrirMenu;
+  topo.appendChild(b); topo.classList.add("comMenu");
+});
 $("#veuMenu").addEventListener("click", ev=>{ if(ev.target===$("#veuMenu")) fecharMenu(); });
 document.querySelectorAll("#veuMenu [data-ir]").forEach(b=>b.onclick=()=>irPara(b.dataset.ir));
 /* ---------- professores: nome, sexo e nascimento, cadastrados na própria tela inicial ---------- */
@@ -12199,7 +12304,7 @@ const AREA = (()=>{
     let n=0; try{ n=listaAvisos().length; }catch(e){}
     b.innerHTML = "📋 Área do professor" + (n? ' <span class="conta">'+n+'</span>' : "");
     /* o mesmo número aparece no botão do menu e no item da Área do professor */
-    const m=$("#bMenuApp"); if(m){ if(n) m.dataset.n=n>9?"9+":String(n); else delete m.dataset.n; }
+    document.querySelectorAll(".btnMenuApp").forEach(m=>{ if(n) m.dataset.n=n>9?"9+":String(n); else delete m.dataset.n; });
     const it=document.querySelector('#veuMenu [data-ir="area"]');
     if(it){ let c=it.querySelector(".conta"); if(n){ if(!c){ c=document.createElement("span"); c.className="conta"; it.appendChild(c); } c.textContent=n; } else if(c) c.remove(); }
   }
@@ -13717,7 +13822,7 @@ const PLANO=window.PLANO=(function(){
 const TUT_CH="aee_tutorial_visto";
 const TUT_PASSOS=[
   {ic:"👋", t:"Bem-vindo(a) à Plataforma AEE", x:"Em poucos passos, você conhece o essencial do aplicativo. Se preferir, pule e volte quando quiser."},
-  {alvo:"#bMenuApp", ic:"☰", t:"Comece pelo menu", x:"Nos Ajustes do menu, cadastre a escola, as turmas, os estudantes e o horário semanal. Ali também ficam o Registro do dia, o Planejamento, a Área do professor e o Progresso em casa."},
+  {alvo:"#bMenuApp", ic:"☰", t:"Comece pelo menu", x:"Nos Ajustes do menu, cadastre a escola, as turmas, os estudantes e o horário semanal. Ali também ficam o Registro do dia, o Planejamento, a Área do professor e o Progresso em casa. O botão do menu aparece em todas as telas, e tocar em Menu traz de volta à tela inicial."},
   {alvo:"#blocoAluno", ic:"🎒", t:"Os seus estudantes", x:"Procure pelo nome ou toque em ＋ para cadastrar. Tocando no estudante, abrem-se o atendimento com jogos, as fichas e os documentos."},
   {alvo:"#inicioBox", ic:"📅", t:"A sua agenda", x:"Veja o dia ou a semana: atendimentos, eventos, datas comemorativas e aniversários. Toque num atendimento para abrir o estudante; o ＋ cria um evento."},
   {alvo:"#anotBox", ic:"✎", t:"Anotações rápidas", x:"Escreva ou fale pelo microfone. O primeiro botão guarda a anotação no Registro do dia."},
@@ -13824,7 +13929,7 @@ retomarSessao();
 /* ---------- versão e atualização ----------
    O aplicativo se atualiza sozinho: basta o tablet pegar internet uma vez.
    Nada precisa ser instalado de novo. O botão em Ajustes força a procura. */
-const VERSAO = "80";
+const VERSAO = "81";
 let recarregandoVersao = false;
 
 function marcarVersao(){

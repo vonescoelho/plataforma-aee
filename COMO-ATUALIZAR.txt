@@ -1,5 +1,5 @@
 PLATAFORMA DE ATENDIMENTOS AEE
-Versão do aplicativo: v80
+Versão do aplicativo: v81
 
 ENDEREÇO NOVO
   https://vonescoelho.github.io/plataforma-aee/
@@ -22,6 +22,16 @@ EM CADA TABLETE, UMA ÚNICA VEZ
   5. No menu do Chrome (três pontinhos), toque em "Instalar aplicativo".
   6. Confira se os estudantes e as fichas apareceram. Se não aparecerem,
      restaure a cópia de segurança pela Área do professor.
+
+O QUE MUDOU NA VERSÃO 81
+  - O botão do menu aparece no alto de todas as telas do professor do AEE.
+  - Tocar no nome "Menu" volta para a tela inicial. O que estava aberto
+    fica guardado, como no botão Voltar.
+  - Botões no estilo do iPhone: sem contorno, cantos arredondados, cinza
+    claro nos secundários e cor cheia nos principais.
+  - As escolhas entre duas opções viraram controle segmentado (a opção
+    marcada fica em destaque branco).
+  - O menu virou lista agrupada, com setas e ícones em quadradinhos.
 
 O QUE MUDOU NA VERSÃO 80
   - O aplicativo Android foi reconstruído no Android Studio, com o código
