@@ -1,5 +1,5 @@
 ENCAIXE AEE (antes Plataforma de Atendimentos AEE)
-Versão do aplicativo: v82
+Versão do aplicativo: v86
 
 ENDEREÇO NOVO
   https://vonescoelho.github.io/plataforma-aee/
@@ -12,7 +12,7 @@ OS REGISTROS NÃO SE PERDEM
   O endereço novo fica na mesma conta do GitHub (vonescoelho.github.io), e o
   tablete guarda os registros por conta, não por repositório. Os atendimentos,
   fichas e relatórios aparecem sozinhos no aplicativo novo.
-  Mesmo assim, faça a cópia de segurança pela Área do professor antes da troca.
+  Mesmo assim, faça a cópia de segurança pela Área AEE/SRM antes da troca.
 
 EM CADA TABLETE, UMA ÚNICA VEZ
   1. Abra o aplicativo antigo com internet ligada e faça a cópia de segurança.

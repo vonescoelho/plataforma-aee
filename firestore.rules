@@ -1,0 +1,52 @@
+rules_version = '2';
+// Encaixe AEE · regras do Firestore (projeto plataforma-aee) · SENOV Educacional
+// Cole este texto inteiro em: Firebase > Firestore Database > Regras > Publicar.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Conta do professor do AEE: só o próprio professor lê e grava.
+    match /professores/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Áreas da família, do professor de sala e da gestão escolar.
+    // O nome do documento vem do código de acesso que o professor do AEE entrega:
+    // quem tem o código lê; ninguém lista; só o professor dono grava e apaga.
+    match /acessos/{id} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if request.auth != null
+        && request.resource.data.dono == request.auth.uid;
+      allow update: if (request.auth != null
+          && resource.data.dono == request.auth.uid
+          && request.resource.data.dono == request.auth.uid)
+        // a família registra o aceite uma única vez e não muda mais nada
+        || (resource.data.tipo == 'familia'
+          && resource.data.aceite == 0
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['aceite'])
+          && request.resource.data.aceite is int
+          && request.resource.data.aceite > 0);
+      allow delete: if request.auth != null && resource.data.dono == request.auth.uid;
+
+      // caixa de entrada do AEE: o professor de sala (com o código) deixa PEI, relatório,
+      // sugestão e indicação de estudante; só o professor do AEE dono lê e apaga.
+      match /envios/{envio} {
+        allow create: if get(/databases/$(database)/documents/acessos/$(id)).data.tipo == 'pdt'
+          && request.resource.data.keys().hasOnly(['pedido', 'em'])
+          && request.resource.data.pedido is string
+          && request.resource.data.pedido.size() < 300000;
+        allow get, list, delete: if request.auth != null
+          && get(/databases/$(database)/documents/acessos/$(id)).data.dono == request.auth.uid;
+        allow update: if false;
+      }
+
+      // fotos do Portfólio marcadas para a família
+      match /fotos/{foto} {
+        allow get: if true;
+        allow list: if false;
+        allow write: if request.auth != null
+          && get(/databases/$(database)/documents/acessos/$(id)).data.dono == request.auth.uid;
+      }
+    }
+  }
+}

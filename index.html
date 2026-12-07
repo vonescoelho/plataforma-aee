@@ -556,10 +556,20 @@ textarea:focus-visible,input[type=date]:focus-visible,input[type=time]:focus-vis
 .q.canto{position:absolute;top:10px;right:10px;margin:0;z-index:3}
 .temQ > .q.canto ~ .rotulo:first-of-type,.temQ > .q.canto + .rotulo{padding-right:34px}
 .barraSessao.temQ .q.canto,.escola.temQ .q.canto{top:50%;transform:translateY(-50%);right:12px}
-#balaoQ{position:fixed;z-index:200;display:none;background:var(--tinta);color:#fff;border-radius:14px;padding:12px 15px;
-  font:500 .9rem/1.5 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+/* balão de ajuda do (?): cartão claro, seta apontando para o botão, parágrafos curtos e justificados */
+#balaoQ{position:fixed;z-index:200;display:none;background:#fff;color:#33474E;border:1px solid #DCE5E8;border-left:4px solid var(--mar);border-radius:14px;
+  padding:14px 18px 14px 16px;font:400 .93rem/1.58 system-ui,sans-serif;box-shadow:0 14px 36px rgba(9,32,38,.20),0 2px 6px rgba(9,32,38,.08)}
+#balaoQ p{margin:0;text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3;word-spacing:-.01em}
+#balaoQ p+p{margin-top:9px}
+#balaoQ::before{content:"";position:absolute;left:var(--setaX,50%);width:12px;height:12px;background:inherit;border:inherit;border-width:0;transform:translateX(-50%) rotate(45deg)}
+#balaoQ.abaixo::before{top:-7px;border-top:1px solid #DCE5E8;border-left:1px solid #DCE5E8}
+#balaoQ.acima::before{bottom:-7px;border-bottom:1px solid #DCE5E8;border-right:1px solid #DCE5E8}
 #balaoQ.on{display:block;animation:balaoEntra .18s ease}
-#balaoQ.atencao{background:var(--caju-fundo)}
+#balaoQ.atencao{background:#FFF6E2;border-color:#F0D9A8;border-left-color:var(--caju,#E07A2E);color:#5A3E0C}
+#balaoQ.atencao.abaixo::before,#balaoQ.atencao.acima::before{border-color:#F0D9A8}
+@media (prefers-reduced-motion:reduce){#balaoQ.on{animation:none}}
+/* textos de explicação que ficam na tela: justificados, com hifenização */
+.apTxt,#tutor p,.pfAviso,.cmConta>span,.cmNota,.ltCartao p,.ltAceite p{text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}
 .agLinha.est{cursor:pointer}
 .agLinha.est:hover,.agLinha.est:focus-visible{background:var(--mar-claro);outline:none}
 .agLinha.est span::after{content:" ▸";color:var(--mar);font-weight:800}
@@ -895,7 +905,7 @@ textarea.apLongo{min-height:170px;line-height:1.6}
 #veuMenu .menuPainel{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
 /* menu do estudante: aparece ao tocar no nome, com o que dá para fazer com ele */
 .veu.menuEst{background:rgba(11,45,55,.30);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-.menuEstPainel{width:min(560px,94vw);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);
+.menuEstPainel{width:min(560px,100%);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);
   border-radius:24px;box-shadow:0 24px 60px rgba(21,48,58,.28);padding:20px 20px 22px;animation:menuEstEntra .22s ease}
 @keyframes menuEstEntra{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .menuEstTopo{display:flex;align-items:center;gap:14px;margin-bottom:16px}
@@ -911,6 +921,8 @@ textarea.apLongo{min-height:170px;line-height:1.6}
 .menuEstOps button.princ .ic{background:rgba(255,255,255,.2)}
 .menuEstOps button:active{transform:scale(.98)}
 @media (prefers-reduced-motion:reduce){.menuEstPainel{animation:none}}
+@media (max-width:440px){ .menuEstPainel{padding:16px 14px 18px} .menuEstOps{gap:8px}
+  .menuEstOps button{gap:9px;padding:10px 10px;font-size:.94rem;min-height:66px} .menuEstOps button .ic{width:36px;height:36px;font-size:1.15rem} }
 
 
 /* ---------- agenda da tela inicial (Dia e Semana) ---------- */
@@ -1626,6 +1638,185 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
 .nmAee{font-weight:400;letter-spacing:.14em;color:var(--mar-fundo);margin-left:.08em}
 .iosSimbolo{display:block;width:60px;height:52px;margin:4px 0 8px}
 @media (max-width:600px){ #telaProf .escola .marcaAee{width:42px;height:36px} }
+/* ===================== Jogos do estudante ===================== */
+.jeModal{max-width:900px}
+.jeAtalhos{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.jeAtalhos .agSeg{margin:0}
+.jeConta{font-size:.92rem;color:var(--tinta-suave)}
+.jeGrade{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.jeJogo{position:relative;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 10px;border:1.5px solid var(--linha);border-radius:14px;background:#fff;
+  text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:64px;transition:border-color .15s,background .15s}
+.jeJogo .simbolo{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#F4F6F7}
+.jeJogo .simbolo svg{width:30px;height:30px}
+.jeJogo b{display:block;font-weight:600;font-size:.95rem;line-height:1.25}
+.jeJogo small{display:block;font-size:.78rem;color:var(--tinta-suave);line-height:1.3;margin-top:2px}
+.jeJogo::after{content:"";position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;border:1.5px solid #B9C6CB;background:#fff}
+.jeJogo[aria-pressed="true"]{border-color:var(--mar);background:#F0F8F9}
+.jeJogo[aria-pressed="true"]::after{border-color:var(--mar);background:var(--mar) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.jeJogo[aria-pressed="false"] .simbolo{opacity:.55}
+.jeJogo:focus-visible{outline:3px solid rgba(15,122,140,.45);outline-offset:2px}
+.jeJogo span.jeTx{padding-right:22px}
+#gradeJogos .vazio{grid-column:1/-1}
+
+/* ===================== Portfólio =====================
+   captura em três toques grandes; o resto do registro em chips; a linha do tempo em cartões com a foto */
+#telaSemTab .pdTopo h1{display:flex;align-items:center;gap:10px}
+#telaSemTab .pdTopo p b{font-weight:600;color:var(--tinta)}
+.pfAbas{margin:12px 0}
+.pfQt{display:inline-block;min-width:20px;margin-left:7px;padding:1px 6px;border-radius:99px;background:var(--iosPreenchForte);font-size:.76rem;font-weight:600;line-height:1.4;text-align:center}
+.pfQt:empty{display:none}
+.pfCx{margin-top:0}
+.pfCx + .pfCx,.pfCx + .pfMais,.pfMais + .pfMais{margin-top:12px}
+.pfCaptura{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pfCap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:96px;border:0;border-radius:14px;
+  background:var(--mar-claro);color:var(--mar-fundo);font:600 1rem/1.2 var(--disp);cursor:pointer;touch-action:manipulation;
+  transition:transform .12s ease,opacity .12s ease}
+.pfCap svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pfCap.prim{background:var(--mar);color:#fff}
+.pfCap:active{transform:scale(.97);opacity:.75}
+.pfCap:disabled{opacity:.4;cursor:default;transform:none}
+.pfCap:focus-visible{outline:3px solid rgba(15,122,140,.45);outline-offset:2px}
+.pfAnexos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.pfAnexos:empty{display:none}
+.pfAnx{position:relative;background:#fff;border:1px solid var(--linha);border-radius:12px;overflow:hidden}
+.pfMini{position:relative;display:grid;place-items:center;aspect-ratio:4/3;background:#E9EEF0;overflow:hidden}
+.pfMini img{width:100%;height:100%;object-fit:cover;display:block}
+.pfArqIc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;text-align:center;font-size:.8rem;line-height:1.3;color:var(--tinta-suave);word-break:break-word}
+.pfArqIc svg,.pfVerArq svg{width:34px;height:34px;fill:none;stroke:var(--mar);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pfAnx input{display:block;border:0;border-top:1px solid var(--linha);border-radius:0;width:100%;min-height:44px;padding:8px 10px;font-size:.88rem;font-weight:500;background:#fff}
+.pfAviso{display:none;margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--dourado-claro);color:#5E4508;font-size:.88rem;line-height:1.45}
+.pfAviso.on{display:block}
+.pfTira{position:absolute;top:6px;right:6px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(21,48,58,.66);color:#fff;font-weight:700;cursor:pointer;line-height:1}
+.pfBloco + .pfBloco{margin-top:18px;padding-top:16px;border-top:1px solid var(--iosSep)}
+.pfMetaChip{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;max-width:100%}
+.pfMetaChip small{font-size:.72rem;font-weight:500;opacity:.72}
+.pfOutraMeta{margin-top:10px}
+.pfOutraMeta input{flex:1;min-width:160px}
+#stObs{min-height:64px}
+.pfMais{padding-top:0;padding-bottom:0}
+.pfMais summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;cursor:pointer;list-style:none;font-weight:600}
+.pfMais summary::-webkit-details-marker{display:none}
+.pfMais summary::after{content:"";width:8px;height:8px;border-right:2px solid #9AA6AB;border-bottom:2px solid #9AA6AB;transform:rotate(-45deg);margin-left:4px;transition:transform .15s}
+.pfMais[open] summary::after{transform:rotate(45deg)}
+.pfMais summary span:first-child{flex:1}
+.pfResumo{font-weight:400;color:var(--tinta-suave);font-size:.92rem}
+.pfMais[open]{padding-bottom:16px}
+.pfQuandoCampos{align-items:flex-end}
+.pfSalvar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.pfSalvar .apProg{margin:0}
+.pfTempoTopo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pfMes{margin:20px 2px 10px;font-size:1rem;font-weight:600;color:var(--tinta)}
+.pfGrade{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.pfCartao{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:0;border:1px solid var(--linha);border-radius:14px;background:#fff;
+  overflow:hidden;cursor:pointer;font:inherit;color:inherit;transition:transform .12s ease,box-shadow .2s ease}
+.pfCartao:active{transform:scale(.98)}
+.pfCartao:focus-visible{outline:3px solid rgba(15,122,140,.45);outline-offset:2px}
+.pfCartao.novo{box-shadow:0 0 0 3px rgba(15,122,140,.5)}
+.pfMini.semFoto{background:#F1F4F5}
+.pfConta{position:absolute;right:8px;bottom:8px;min-width:24px;padding:2px 7px;border-radius:99px;background:rgba(21,48,58,.72);color:#fff;font-size:.76rem;font-weight:600;text-align:center}
+.pfTx{display:flex;flex-direction:column;gap:3px;padding:10px 12px 12px}
+.pfData{font-size:.8rem;color:var(--tinta-suave)}
+.pfMeta{font-weight:600;font-size:.93rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pfPartTx{font-size:.8rem;color:var(--mar-fundo)}
+.pfDiscreto{color:var(--tinta-suave);font-size:.88rem}
+#pfRecado{margin:12px 0 0}
+/* registro aberto */
+.modal.pfVer{max-width:760px;max-height:92vh;overflow:auto;padding:20px 22px;box-shadow:0 20px 50px rgba(11,45,55,.3)}
+.pfVerTopo{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.pfVerTopo h3{margin:0;font-size:1.2rem;font-weight:600}
+.pfVerTopo p{margin:3px 0 0;color:var(--tinta-suave);font-size:.92rem}
+.pfFechar{width:34px;height:34px;border-radius:50%;border:0;background:var(--iosPreenchForte);color:#3C3C43;font-weight:700;cursor:pointer;flex:none}
+.pfVerAnexos{display:flex;flex-direction:column;gap:14px}
+.pfVerItem{margin:0}
+.pfVerFoto{display:grid;place-items:center;min-height:120px;border-radius:12px;background:#EEF2F3;overflow:hidden}
+.pfVerFoto img{display:block;max-width:100%;width:auto;height:auto;max-height:62vh}
+.pfVerArq{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--linha);border-radius:12px;background:#fff}
+.pfVerArq b{display:block;font-weight:600;word-break:break-word}
+.pfVerArq span{font-size:.84rem;color:var(--tinta-suave)}
+.pfVerItem figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font-size:.92rem;color:var(--tinta-suave)}
+.pfVerItem figcaption .btn{min-height:40px;padding:8px 14px;font-size:.9rem;flex:none}
+.pfDados{margin-top:14px}
+.pfVerAcoes{margin-top:16px;justify-content:flex-end}
+.pfApagar{color:var(--vermelho)}
+@media (max-width:600px){
+  .pfCap{min-height:84px;font-size:.92rem}
+  .pfGrade{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pfAnexos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .modal.pfVer{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){ .pfCap,.pfCartao,.pfMais summary::after{transition:none} }
+/* ===================== Compartilhar (AEE) ===================== */
+.cmAbas{margin:12px 0}
+.cmConta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:12px 16px;border-radius:12px;
+  background:var(--dourado-claro);color:#5E4508;font-size:.92rem;line-height:1.45}
+.cmConta[hidden]{display:none}
+#cmLista .tbLig .s,#cmPdtLista .tbLig .s{width:auto;white-space:nowrap}
+.cmTopoLista{display:flex;justify-content:flex-start;margin:0 0 12px}
+#cmPdtDet{margin-top:12px}
+#cmDet{margin-top:12px}
+.cmDet .apRot{margin-top:4px}
+.cmNome{display:flex;flex-direction:column;gap:2px;margin:0 0 16px;font-size:1.15rem;font-weight:600}
+.cmNome small{font-size:.86rem;font-weight:400;color:var(--tinta-suave)}
+.cmEsp{margin-top:18px!important}
+.cmNota{margin:10px 0 0;font-size:.88rem;color:var(--tinta-suave)}
+#cmRecado{min-height:70px}
+.cmPapel{display:flex;align-items:center;gap:8px;margin-top:14px}
+.cmCod{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:14px 16px;border-radius:12px;background:#F2F6F7}
+.cmCod span{font-size:.86rem;color:var(--tinta-suave)}
+.cmCod b{font:600 1.6rem/1 ui-monospace,"SF Mono","Roboto Mono",Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--tinta)}
+.cmCod small{margin-left:auto}
+.cmAcoes{margin-top:14px;gap:8px}
+.cmPerigo{color:var(--vermelho)}
+#cmGes .cmDet{margin-top:0}
+/* ===================== Família e gestão: leitura ===================== */
+body.papelFam,body.papelGes,body:has(#telaAcesso.on),body:has(#telaLeitura.on){background:#F2F2F7}
+body.papelFam .btnMenuApp,body.papelGes .btnMenuApp{display:none!important}
+.tela.ios .ltCod{letter-spacing:.18em;text-transform:uppercase}
+.tela.ios [hidden]{display:none!important}
+.ltAtual{margin:0 4px 4px;text-align:center;font-size:.86rem;color:var(--i2)}
+.ltAtual:empty{display:none}
+.ltPrevia{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 0;padding:10px 14px;border-radius:12px;background:#FFF4D6;color:#5E4508;font-size:.92rem}
+.ltPrevia[hidden]{display:none}
+.ltPrevia .btn{min-height:38px;padding:8px 14px;font-size:.9rem}
+.ltCartao{background:var(--iC);border-radius:14px;padding:16px 16px 14px;margin:14px 0 0}
+.ltCartao h2{margin:0 0 12px;font-size:1.05rem;font-weight:600;color:var(--iL)}
+.ltCartao h3{margin:14px 0 6px;font-size:.86rem;font-weight:500;color:var(--i2)}
+.ltCartao h3:first-of-type{margin-top:0}
+.ltCartao p{margin:0 0 8px;line-height:1.5}
+.ltRecado{white-space:pre-wrap;font-size:1rem}
+.ltMes{display:grid;grid-template-columns:minmax(84px,auto) 1fr auto;align-items:center;gap:10px;padding:7px 0}
+.ltMes+.ltMes{border-top:1px solid var(--iS)}
+.ltMesN{font-size:.95rem}
+.ltMesQ{font-size:.86rem;color:var(--i2);text-align:right;white-space:nowrap}
+.ltBarra{display:block;height:8px;border-radius:4px;background:#E5E5EA;overflow:hidden}
+.ltBarra i{display:block;height:100%;border-radius:4px;background:var(--iA)}
+.ltNota{margin:10px 0 0!important;font-size:.9rem;color:var(--i2)}
+.ltLista{list-style:none;margin:0;padding:0}
+.ltLista li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0}
+.ltLista li+li{border-top:1px solid var(--iS)}
+.ltLista small{font-size:.86rem;color:var(--i2);white-space:nowrap}
+.ltFotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ltFoto{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.ltFoto img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#E5E5EA;display:block}
+.ltFoto span{font-size:.86rem;line-height:1.35}
+.ltFoto small{display:block;color:var(--i2);font-size:.8rem}
+.ltEventos{list-style:none;margin:0;padding:0}
+.ltEventos li{display:flex;flex-direction:column;gap:2px;padding:10px 0}
+.ltEventos li+li{border-top:1px solid var(--iS)}
+.ltEventos b{font-size:.86rem;font-weight:600;color:var(--iA)}
+.ltEventos small{color:var(--i2);font-size:.86rem}
+.ltEventos p{margin:6px 0 0;font-size:.92rem;white-space:pre-wrap}
+.ltNums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.ltNums div{background:var(--iC);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.ltNums b{font-size:1.7rem;font-weight:700;letter-spacing:-.02em}
+.ltNums span{font-size:.86rem;color:var(--i2);line-height:1.3}
+.ltAceite p{font-size:.95rem}
+.ltNao{background:transparent;color:var(--iA);margin-top:8px}
+#veuLtFoto{background:rgba(0,0,0,.88)}
+.ltFotoG{position:relative;margin:0;max-width:min(960px,100%);display:flex;flex-direction:column;align-items:center;gap:10px}
+.ltFotoG img{max-width:100%;max-height:80vh;border-radius:10px;display:block}
+.ltFotoG figcaption{color:#fff;font-size:.95rem;text-align:center}
+.ltFotoX{position:absolute;top:-8px;right:-8px;background:#fff}
 </style>
 
 <div class="wrap">
@@ -1694,7 +1885,7 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
     </div>
     <div class="linha linhaCapa" style="margin-top:16px">
       <button class="btn soIcone" id="bConfig" aria-label="Ajustes" title="Ajustes">⚙</button>
-      <button class="btn" id="bArea">📋 Área do professor</button>
+      <button class="btn" id="bArea">📋 Área AEE/SRM</button>
       <button class="btn" id="bMeuDia">🗓 Registro do dia</button>
       <button class="btn" id="bPlanejar">🖨 Planejamento</button>
       <button class="btn verde" id="bInstalar" style="display:none">📲 Instalar na tela inicial</button>
@@ -1749,45 +1940,84 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
   </div>
 </section>
 
-<!-- ============ 2b · ATENDIMENTO SEM O TABLET ============ -->
+<!-- ============ 2b · PORTFÓLIO: registro rápido com fotos e arquivos das atividades ============ -->
 <section class="tela" id="telaSemTab">
-  <div class="barraSessao apBarra">
-    <div class="quem"><b id="stAluno">—</b><span id="stQuem">—</span></div>
-    <button class="btn semVoltar" id="stVoltar">◂ Voltar</button>
+  <div class="pdTopo">
+    <div><h1>Portfólio <span class="q" role="button" tabindex="0" data-q="Registro rápido do atendimento feito com material concreto: fotos e arquivos das atividades, o objetivo do PDI ou do PEI trabalhado, a participação e uma anotação curta. Cada registro conta na frequência e entra no PDF do Portfólio, que serve de evidência no acompanhamento do PAEE e do PEI.">?</span></h1>
+      <p><b id="stAluno">—</b> · <span id="stQuem">—</span></p></div>
+    <div class="linha"><button type="button" class="btn" id="stVoltar">Voltar</button></div>
   </div>
-  <div class="caixa" style="margin-top:12px">
-    <div class="linha" style="align-items:flex-end">
-      <div style="flex:1 1 150px"><label class="campo" for="stData">Data</label><input type="date" id="stData"></div>
-      <div style="flex:1 1 110px"><label class="campo" for="stIni">Início</label><input type="time" id="stIni"></div>
-      <div style="flex:1 1 110px"><label class="campo" for="stFim">Fim</label><input type="time" id="stFim"></div>
-      <div style="flex:1 1 110px"><label class="campo">Duração</label><div class="stDur" id="stDur">—</div></div>
+  <div class="agSeg pfAbas" id="pfAbas" role="group" aria-label="Portfólio"><button type="button" data-a="novo" class="on">Novo registro</button><button type="button" data-a="tempo">Linha do tempo<span class="pfQt" id="pfQt"></span></button></div>
+
+  <div id="pfNovo">
+    <div class="caixa pfCx">
+      <div class="pfCaptura">
+        <button type="button" class="pfCap prim" id="bStFoto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.2-1.8c.3-.4.7-.7 1.2-.7h3c.5 0 .9.3 1.2.7L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.4" r="3.4"/></svg>Fotografar</button>
+        <button type="button" class="pfCap" id="bStGaleria"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="9.5" r="1.7"/><path d="M20.5 15.5l-4.6-4.6-8.9 8.6"/></svg>Galeria</button>
+        <button type="button" class="pfCap" id="bPfArq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5l-7.6 7.6a4.6 4.6 0 0 1-6.5-6.5l8-8a3.1 3.1 0 0 1 4.4 4.4l-8 8a1.5 1.5 0 0 1-2.2-2.2l7.3-7.3"/></svg>Arquivo</button>
+        <input type="file" id="stFotoArq" accept="image/*" capture="environment" hidden>
+        <input type="file" id="stGalArq" accept="image/*" multiple hidden>
+        <input type="file" id="pfArqIn" multiple hidden>
+      </div>
+      <div class="pfAnexos" id="stFotos"></div>
+      <p class="pfAviso" id="pfAviso" role="status"></p>
     </div>
-  </div>
-  <div class="caixa" style="margin-top:12px">
-    <div class="rotulo" style="margin-top:0">Atividades realizadas</div>
-    <p class="cfgTxt">Toque na atividade e diga como o estudante participou dela.</p>
-    <div id="stAtivs"></div>
-    <label class="campo" for="stOutra" style="margin-top:14px">Outra atividade</label>
-    <div class="linha">
-      <input type="text" id="stOutra" placeholder="escreva a atividade" autocomplete="off" style="flex:2;min-width:180px">
-      <button class="btn verde" id="bStOutra">＋ Incluir</button>
+
+    <div class="caixa pfCx">
+      <div class="pfBloco">
+        <label class="apRot"><span id="pfMetaRot">Objetivo trabalhado</span> <span class="q" role="button" tabindex="0" data-q="Os objetivos vêm do PDI (Planejamento por área) e dos PEI enviados pelos professores de sala. Enquanto o PDI não tiver objetivos, aparecem as áreas do atendimento. Pode marcar mais de um.">?</span></label>
+        <div class="apChips" id="pfMetas"></div>
+        <div class="linha pfOutraMeta"><input type="text" id="pfOutraMeta" placeholder="Outro objetivo" autocomplete="off" maxlength="160"><button type="button" class="btn" id="bPfMeta">＋ Incluir</button></div>
+      </div>
+      <div class="pfBloco">
+        <label class="apRot">Como participou</label>
+        <div class="apChips" id="pfPart"></div>
+      </div>
+      <div class="pfBloco">
+        <label class="apRot">Onde</label>
+        <div class="apChips" id="pfOnde"></div>
+      </div>
+      <div class="pfBloco">
+        <label class="apRot" for="stObs">Anotação</label>
+        <div class="apAtalhos" id="stAtalhos"></div>
+        <textarea id="stObs" rows="2"></textarea>
+      </div>
     </div>
-    <div id="stExtras"></div>
-  </div>
-  <div class="caixa" style="margin-top:12px">
-    <label class="campo" for="stObs">Observações do atendimento</label>
-    <div class="apAtalhos" id="stAtalhos"></div>
-    <textarea id="stObs" rows="4"></textarea>
-    <p class="apProg" id="stProg"></p>
-    <div class="stFotos" id="stFotos"></div>
-    <div class="linha">
-      <button class="btn verde grande" id="bStSalvar">✓ Registrar o atendimento</button>
-      <button class="btn" id="bStFoto">📷 Câmera</button>
-      <button class="btn" id="bStGaleria">🖼 Galeria</button>
-      <input type="file" id="stFotoArq" accept="image/*" capture="environment" style="display:none">
-      <input type="file" id="stGalArq" accept="image/*" style="display:none">
+
+    <details class="caixa pfMais" id="pfMais">
+      <summary><span>Data e horário</span><span class="pfResumo" id="pfQuando"></span></summary>
+      <div class="linha pfQuandoCampos">
+        <div style="flex:1 1 150px"><label class="campo" for="stData">Data</label><input type="date" id="stData"></div>
+        <div style="flex:1 1 110px"><label class="campo" for="stIni">Início</label><input type="time" id="stIni"></div>
+        <div style="flex:1 1 110px"><label class="campo" for="stFim">Fim</label><input type="time" id="stFim"></div>
+        <div style="flex:1 1 110px"><label class="campo">Duração</label><div class="stDur" id="stDur">—</div></div>
+      </div>
+    </details>
+    <details class="caixa pfMais" id="pfAtivBox">
+      <summary><span>Atividades realizadas</span><span class="pfResumo" id="pfAtivQt"></span></summary>
+      <div id="stAtivs"></div>
+      <label class="campo" for="stOutra" style="margin-top:14px">Outra atividade</label>
+      <div class="linha">
+        <input type="text" id="stOutra" placeholder="escreva a atividade" autocomplete="off" style="flex:2;min-width:180px">
+        <button type="button" class="btn" id="bStOutra">＋ Incluir</button>
+      </div>
+      <div id="stExtras"></div>
+    </details>
+
+    <div class="pfSalvar">
+      <button type="button" class="btn verde grande" id="bStSalvar">✓ Guardar no Portfólio</button>
+      <p class="apProg" id="stProg"></p>
     </div>
     <div class="erroCampo" id="stErro"></div>
+  </div>
+
+  <div id="pfTempo" hidden>
+    <div class="pfTempoTopo">
+      <div class="agSeg" id="pfPeriodo" role="group" aria-label="Período"><button type="button" data-p="tudo" class="on">Tudo</button><button type="button" data-p="mes">Este mês</button><button type="button" data-p="tri">3 meses</button></div>
+      <button type="button" class="btn mar" id="bPfPdf">PDF do Portfólio</button>
+    </div>
+    <p class="apOk" id="pfRecado"></p>
+    <div id="pfLista"></div>
   </div>
 </section>
 
@@ -1817,13 +2047,13 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
     <h1 class="iosTitulo">Encaixe <span class="nmAee">AEE</span></h1>
     <p class="iosSub" id="ctTitulo">Entrar</p>
     <div class="iosSeg" id="ctTroca"><button type="button" data-ct="entrar">Entrar</button><button type="button" data-ct="criar">Criar conta</button><button type="button" data-ct="esqueci">Esqueci a senha</button></div>
-    <div id="ctEntrar">
+    <form id="ctEntrar" autocomplete="on" onsubmit="return false">
       <div class="iosGrupo">
-        <label class="iosCampo"><span>E-mail</span><input type="email" id="ctEmail" autocomplete="username" inputmode="email" placeholder="nome@exemplo.com"></label>
-        <label class="iosCampo"><span>Senha</span><input type="password" id="ctSenha" autocomplete="current-password" placeholder="obrigatória"></label>
+        <label class="iosCampo"><span>E-mail</span><input type="email" id="ctEmail" name="email" autocomplete="username" inputmode="email" placeholder="nome@exemplo.com"></label>
+        <label class="iosCampo"><span>Senha</span><input type="password" id="ctSenha" name="password" autocomplete="current-password" placeholder="obrigatória"></label>
       </div>
-      <button type="button" class="iosBtn" id="ctBtnEntrar">Entrar</button>
-    </div>
+      <button type="submit" class="iosBtn" id="ctBtnEntrar">Entrar</button>
+    </form>
     <div id="ctCriar" hidden>
       <div class="iosGrupo">
         <label class="iosCampo"><span>Nome</span><input type="text" id="ctNome" autocomplete="name" placeholder="nome completo"></label>
@@ -1850,6 +2080,10 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
         <button type="button" class="iosLinha" data-papel2="est"><span class="iosIc" aria-hidden="true">🎒</span><span class="iosTx">Sou estudante</span><span class="q" role="button" data-q="O estudante não precisa de conta: digita o código de 6 números que o professor do AEE mostrar e aparece o próprio nome.">?</span></button>
         <button type="button" class="iosLinha" data-papel2="pdt"><span class="iosIc" aria-hidden="true">👩‍🏫</span><span class="iosTx">Professor(a) da turma</span><span class="q" role="button" data-q="O professor da turma não precisa de conta: digita o código do dia que o professor do AEE mostrar e preenche o nome, o sexo e a turma.">?</span></button>
       </div>
+      <div class="iosGrupo">
+        <button type="button" class="iosLinha" data-papel2="fam"><span class="iosIc" aria-hidden="true">👪</span><span class="iosTx">Família</span><span class="q" role="button" data-q="Para os responsáveis: com o código que o professor do AEE entregar, acompanham a frequência, o resumo do atendimento, as fotos das atividades e os eventos.">?</span></button>
+        <button type="button" class="iosLinha" data-papel2="ges"><span class="iosIc" aria-hidden="true">🏫</span><span class="iosTx">Gestão escolar</span><span class="q" role="button" data-q="Para a direção e a coordenação: com o código que o professor do AEE entregar, veem os números do atendimento da escola, sem nomes de estudantes.">?</span></button>
+      </div>
     </div>
     <button type="button" class="ppSair" id="ctVoltarPapel" style="display:none">Voltar</button>
   </div>
@@ -1868,6 +2102,10 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
       <button type="button" class="iosLinha" data-papel="est"><span class="iosIc" aria-hidden="true">🎒</span><span class="iosTx">Sou estudante</span><span class="q" role="button" data-q="Para o aparelho do estudante: ele digita o código que o professor do AEE mostrar e aparece o próprio nome. Os jogos feitos aqui vão para o tablet do AEE pelo Wi-Fi.">?</span></button>
       <button type="button" class="iosLinha" data-papel="pdt"><span class="iosIc" aria-hidden="true">👩‍🏫</span><span class="iosTx">Professor(a) da turma</span><span class="q" role="button" data-q="Para o professor responsável pela turma: digita o código do dia que o professor do AEE mostrar, faz o cadastro e entra na turma. Lê o PAEE e o PDI dos estudantes atendidos, preenche o levantamento e o PEI, e tudo se sincroniza com o tablet do AEE pelo Wi-Fi.">?</span></button>
     </div>
+    <div class="iosGrupo">
+      <button type="button" class="iosLinha" data-papel="fam"><span class="iosIc" aria-hidden="true">👪</span><span class="iosTx">Família</span><span class="q" role="button" data-q="Para os responsáveis: com o código que o professor do AEE entregar, acompanham a frequência, o resumo do atendimento, as fotos das atividades e os eventos.">?</span></button>
+      <button type="button" class="iosLinha" data-papel="ges"><span class="iosIc" aria-hidden="true">🏫</span><span class="iosTx">Gestão escolar</span><span class="q" role="button" data-q="Para a direção e a coordenação: com o código que o professor do AEE entregar, veem os números do atendimento da escola, sem nomes de estudantes.">?</span></button>
+    </div>
     <p class="sincRec" id="ppRec"></p>
   </div>
 </section>
@@ -1885,6 +2123,7 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
     </div>
     <button type="button" class="iosBtn" id="lgEntrar">Entrar</button>
     <p class="sincRec" id="lgRec"></p>
+    <div class="iosGrupo iosFim" id="lgNetG" hidden><button type="button" class="iosLinha" id="lgNet"><span class="iosIc" aria-hidden="true">🌐</span><span class="iosTx">Tenho um código de acesso pela internet</span></button></div>
   </div>
 </section>
 
@@ -1918,6 +2157,31 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
   </div>
 </section>
 
+<!-- ============ família e gestão: entrada pelo código e leitura ============ -->
+<section class="tela ios" id="telaAcesso">
+  <div class="iosCx">
+    <div class="iosNav"><button type="button" class="iosVolta" id="ltCodVoltar">Voltar</button></div>
+    <h1 class="iosTitulo" id="ltCodTit">Família</h1>
+    <p class="iosSub">Digite o código de acesso <span class="q" role="button" tabindex="0" data-q="O código tem 8 letras e números e é entregue pelo professor do AEE. Ele abre só a área que o professor preparou. Precisa de internet.">?</span></p>
+    <div class="iosGrupo"><input type="text" id="ltCod" class="lgCod ltCod" maxlength="9" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de acesso"></div>
+    <button type="button" class="iosBtn" id="ltEntrar">Entrar</button>
+    <p class="sincRec" id="ltCodRec"></p>
+  </div>
+</section>
+
+<section class="tela ios" id="telaLeitura">
+  <div class="iosCx">
+    <div class="ltPrevia" id="ltPrevia" hidden><span id="ltPreviaTx">Prévia</span><button type="button" class="btn" id="ltPreviaFechar">Fechar a prévia</button></div>
+    <div class="iosNav iosNavDir"><button type="button" class="iosVolta iosSemSeta" id="ltAtualizar">Atualizar</button></div>
+    <div class="iosHero"><span class="iosAvatar" id="ltAv" aria-hidden="true"></span><h1 class="iosTitulo" id="ltTit"></h1><p class="iosSub" id="ltSub"></p></div>
+    <p class="ltAtual" id="ltAtual"></p>
+    <p class="sincRec" id="ltRec"></p>
+    <div id="ltCorpo"></div>
+    <div class="iosGrupo iosFim" id="ltSairG"><button type="button" class="iosLinha iosPerigo" id="ltSair">Sair deste acesso</button></div>
+  </div>
+</section>
+<div class="veu" id="veuLtFoto"><figure class="ltFotoG"><img id="ltFotoImg" alt=""><figcaption id="ltFotoLeg"></figcaption><button type="button" class="pfFechar ltFotoX" id="ltFotoX" aria-label="Fechar">✕</button></figure></div>
+
 <section class="tela ios" id="telaPdtApp">
   <div class="iosCx">
     <div class="iosNav iosNavDir"><button type="button" class="iosVolta iosSemSeta" id="pdAtualizar">Sincronizar</button></div>
@@ -1946,7 +2210,7 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
 
 <div class="veu" id="veuVinc">
   <div class="modal vcModal" role="dialog" aria-modal="true" aria-labelledby="vcTitulo">
-    <h3 id="vcTitulo">Aparelho do estudante</h3>
+    <h3 id="vcTitulo">Acesso do estudante</h3>
     <p class="vcQuem" id="vcQuem"></p>
     <div class="sincCodigo"><b id="vcCodigo">— — —</b><span id="vcEnd"></span><span id="vcFalta"></span></div>
     <p class="sincRec" id="vcRec"></p>
@@ -2001,6 +2265,26 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
     <p class="evSalvo" id="evSalvo" aria-live="polite"></p>
     <div class="evBts"><button type="button" class="btn vermelha" id="evExcluir">Excluir evento</button><button type="button" class="btn mar" id="evDocPdf">Documentação em PDF</button></div>
   </div>
+</section>
+
+<!-- ============ Compartilhar: áreas da família e da gestão escolar (só o AEE tem login) ============ -->
+<section class="tela" id="telaComp">
+  <div class="pdTopo">
+    <div><h1>Compartilhar <span class="q" role="button" tabindex="0" data-q="Só você tem login. Aqui você escolhe o que a família de cada estudante, cada professor de sala e a gestão escolar veem, e gera o código de acesso de cada um.&#10;No aparelho dele, a pessoa toca em Família, Professor(a) da turma ou Gestão escolar e digita o código. Você pode trocar ou desligar o código quando quiser.">?</span></h1>
+      <p>Famílias, professores de sala e gestão escolar</p></div>
+    <div class="linha"><button type="button" class="btn" id="cmVoltar">Voltar</button></div>
+  </div>
+  <div class="agSeg cmAbas" id="cmAbas" role="group" aria-label="Compartilhar"><button type="button" data-a="fam" class="on">Famílias</button><button type="button" data-a="pdt">Professores de sala</button><button type="button" data-a="ges">Gestão escolar</button></div>
+  <div class="cmConta" id="cmConta" hidden></div>
+  <div id="cmFam">
+    <div class="pdPainel" id="cmLista"></div>
+    <div id="cmDet"></div>
+  </div>
+  <div id="cmPdt" hidden>
+    <div id="cmPdtLista"></div>
+    <div id="cmPdtDet"></div>
+  </div>
+  <div id="cmGes" hidden></div>
 </section>
 
 <section class="tela" id="telaProgresso">
@@ -2201,7 +2485,7 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
 
 
     <div class="painelCfg" id="cfgCopia">
-      <div class="rotulo" style="margin-top:0;display:flex;align-items:center">Cópia de segurança<span class="q" role="button" aria-label="Explicação" data-q="Guarda num só arquivo tudo o que está neste tablet: cadastro, fichas (rascunhos e concluídas), registros e atendimentos dos jogos. A cópia sai cifrada com a senha da Área do professor. Envie para o seu Drive e não compartilhe: se o tablet der problema, é só restaurar em outro aparelho.">?</span></div>
+      <div class="rotulo" style="margin-top:0;display:flex;align-items:center">Cópia de segurança<span class="q" role="button" aria-label="Explicação" data-q="Guarda num só arquivo tudo o que está neste tablet: cadastro, fichas (rascunhos e concluídas), registros e atendimentos dos jogos. A cópia sai cifrada com a senha das cópias de segurança (4 números). Envie para o seu Drive e não compartilhe: se o tablet der problema, é só restaurar em outro aparelho.">?</span></div>
       <p class="apUltima" id="apUltima"></p>
       <div class="linha">
         <button class="btn mar" id="apCopia">☁️ Fazer a cópia de segurança</button>
@@ -2240,7 +2524,7 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
         <div class="rotulo">Código dos professores das turmas <span class="q" role="button" data-q="O mesmo código serve para todos os professores das turmas, até o fim do dia. No aparelho dele, o professor toca em Professor(a) da turma, digita o código e preenche o nome completo, o sexo e a turma pela qual é responsável. Depois disso, os dois aparelhos se sincronizam sozinhos sempre que estiverem no mesmo Wi-Fi.">?</span></div>
         <div class="vcFixo"><div class="vcFixoTx"><b id="vcFixoCod">— — —</b><span id="vcFixoAte"></span></div>
           <div class="linha"><button type="button" class="btn mar" id="vcFixoGerar">Mostrar o código de hoje</button><button type="button" class="btn" id="vcFixoParar" hidden>Desativar</button></div></div>
-        <div class="rotulo">Aparelhos ligados <span class="q" role="button" data-q="O aparelho do estudante recebe só o nome dele e devolve os jogos feitos. O professor da turma lê o PAEE e o PDI dos estudantes da turma dele e envia o levantamento e o PEI. Para ligar o aparelho de um estudante, toque no nome dele na tela inicial e escolha Aparelho do estudante.">?</span></div>
+        <div class="rotulo">Aparelhos ligados <span class="q" role="button" data-q="O aparelho do estudante recebe só o nome dele e devolve os jogos feitos. O professor da turma lê o PAEE e o PDI dos estudantes da turma dele e envia o levantamento e o PEI. Para ligar o aparelho de um estudante, toque no nome dele na tela inicial e escolha Acesso do estudante.">?</span></div>
         <div id="vcLista"></div>
       </div>
     </div>
@@ -2269,7 +2553,7 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
 <section class="termoSec"><h4><span aria-hidden="true">🔐</span>O que sai do aparelho, e como</h4>
         <p>Só sai do aparelho aquilo que o professor decide enviar. O estudo de caso e os demais documentos em PDF
           são compartilhados internamente, com quem tem competência para recebê-los. A cópia de segurança sai
-          cifrada (AES de 256 bits) e só se abre com a senha da Área do professor. A sincronização com o
+          cifrada (AES de 256 bits) e só se abre com a senha das cópias de segurança. A sincronização com o
           celular pareado vai direto de um aparelho para o outro, pela rede local, também cifrada, sem passar
           pela internet. Assim, nenhum desses arquivos fica exposto a quem não tem a senha.</p>
         <p>O ditado por voz usa o serviço de reconhecimento de fala do próprio tablet, como o teclado do aparelho.
@@ -2387,7 +2671,7 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
 <!-- ============ ÁREA DO PROFESSOR ============ -->
 <section class="tela" id="telaArea">
   <div class="escola">
-    <div><h1>Área do professor</h1></div>
+    <div><h1>Área AEE/SRM</h1></div>
   </div>
   <div class="apOk" id="apOk"></div>
   <div class="avisoLista" id="apAvisos"></div>
@@ -2500,8 +2784,8 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
   </div>
 
   <div class="linha" style="margin-top:14px">
-    <button class="btn" id="apSair">◂ Sair da Área do professor</button>
-    <button class="btn" id="apTrocar">🔑 Trocar a senha</button>
+    <button class="btn" id="apSair">◂ Sair da Área AEE/SRM</button>
+    <button class="btn" id="apTrocar">🔑 Senha das cópias</button>
     <button class="btn" id="apAvisar">🔔 Avisar neste tablet</button>
   </div>
 </section>
@@ -2897,7 +3181,7 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
 
 <div class="veu" id="veuStop">
   <div class="modal">
-    <h3 style="display:flex;align-items:center;gap:8px">Encerrar antes do tempo <span class="q" role="button" aria-label="Explicação" data-q="O atendimento libera o encerramento depois do tempo mínimo. Para encerrar antes, confirme com o primeiro nome do professor, as iniciais do nome ou a senha da Área do professor.">?</span></h3>
+    <h3 style="display:flex;align-items:center;gap:8px">Encerrar antes do tempo <span class="q" role="button" aria-label="Explicação" data-q="O atendimento libera o encerramento depois do tempo mínimo. Para encerrar antes, confirme com o primeiro nome do professor, as iniciais do nome ou a senha das cópias de segurança.">?</span></h3>
     <input type="text" id="senhaStop" placeholder="primeiro nome do professor ou senha" autocomplete="off">
     <div class="erroCampo" id="erroStop">Não confere com o professor desta sessão.</div>
     <div class="linha" style="margin-top:16px">
@@ -2958,12 +3242,31 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
       <button type="button" class="x" id="meFechar" aria-label="Fechar">✕</button></div>
     <div class="menuEstOps">
       <button type="button" class="princ" data-me="jogos"><span class="ic">🎮</span>Atendimento com jogos</button>
-      <button type="button" data-me="semtab"><span class="ic">📝</span>Atendimento sem tablet</button>
-      <button type="button" data-me="area"><span class="ic">📋</span>Fichas e documentos</button>
+      <button type="button" data-me="jogoslib"><span class="ic">🧩</span>Jogos do estudante</button>
+      <button type="button" data-me="semtab"><span class="ic">🗂</span>Portfólio</button>
+      <button type="button" data-me="area"><span class="ic">📋</span>Fichas e doc.</button>
       <button type="button" data-me="dia"><span class="ic">🗓</span>Registro do dia</button>
       <button type="button" data-me="plan"><span class="ic">🖨</span>Planejamento</button>
-      <button type="button" data-me="aparelho"><span class="ic">📲</span>Aparelho do estudante</button>
+      <button type="button" data-me="aparelho"><span class="ic">🔑</span>Acesso do estudante</button>
     </div>
+  </div>
+</div>
+
+<div class="veu" id="veuJogosEst">
+  <div class="modal pfVer jeModal" role="dialog" aria-modal="true" aria-labelledby="jeTit">
+    <div class="pfVerTopo"><div><h3 id="jeTit">Jogos do estudante</h3><p id="jeSub"></p></div><button type="button" class="pfFechar" id="jeFechar" aria-label="Fechar">✕</button></div>
+    <div class="jeAtalhos"><div class="agSeg"><button type="button" id="jeTodos">Todos</button><button type="button" id="jeNenhum">Nenhum</button></div><span class="jeConta" id="jeConta"></span>
+      <span class="q" role="button" tabindex="0" data-q="Só os jogos marcados aparecem no atendimento deste estudante, no tablet do AEE e no aparelho dele.&#10;No aparelho do estudante, a lista nova chega quando ele abrir o aplicativo perto do tablet do AEE, no mesmo Wi-Fi.">?</span></div>
+    <div class="jeGrade" id="jeGrade" role="group" aria-label="Jogos"></div>
+    <div class="linha pfVerAcoes"><button type="button" class="btn verde" id="jeSalvar">Salvar</button></div>
+  </div>
+</div>
+
+<div class="veu" id="veuPf">
+  <div class="modal pfVer" role="dialog" aria-modal="true" aria-labelledby="pfvTit">
+    <div class="pfVerTopo"><div><h3 id="pfvTit"></h3><p id="pfvSub"></p></div><button type="button" class="pfFechar" id="bPfvFechar" aria-label="Fechar">✕</button></div>
+    <div id="pfvCorpo"></div>
+    <div class="linha pfVerAcoes"><button type="button" class="btn" id="bPfvFam" aria-pressed="false">Mostrar à família</button><button type="button" class="btn" id="bPfvAtend">Registro do atendimento</button><button type="button" class="btn pfApagar" id="bPfvApagar">Apagar</button></div>
   </div>
 </div>
 
@@ -2984,9 +3287,12 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
       <button type="button" data-ir="dia"><span class="ic">🗓</span>Registro do dia</button>
       <button type="button" data-ir="plan"><span class="ic">🖨</span>Planejamento</button>
       <button type="button" data-ir="eventos"><span class="ic">🎉</span>Eventos</button>
-      <button type="button" data-ir="area"><span class="ic">📋</span>Área do professor</button>
+      <button type="button" data-ir="area"><span class="ic">📋</span>Área AEE/SRM</button>
       <button type="button" data-ir="progresso"><span class="ic">📈</span>Progresso em casa</button>
-      <button type="button" data-ir="pei"><span class="ic">📘</span>PEI dos professores de sala</button></div></div>
+      <button type="button" data-ir="pei"><span class="ic">📘</span>Professores de sala</button></div></div>
+    <div class="menuGrupo"><h4>Compartilhar</h4><div class="menuLista">
+      <button type="button" data-ir="compFam"><span class="ic">👪</span>Área da família</button>
+      <button type="button" data-ir="compGes"><span class="ic">🏫</span>Área da gestão</button></div></div>
     <div class="menuGrupo"><h4>Cadastros</h4><div class="menuLista">
       <button type="button" data-ir="prof"><span class="ic">👤</span>Professores</button>
       <button type="button" data-ir="cfgTurmas"><span class="ic">👥</span>Turmas</button>
@@ -3032,7 +3338,7 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
 </div>
 <div class="veu" id="veuPin">
   <div class="modal">
-    <h3 id="pinTit">Área do professor</h3>
+    <h3 id="pinTit">Senha das cópias de segurança</h3>
     <p id="pinTxt"></p>
     <input type="password" inputmode="numeric" maxlength="4" id="pin1" class="apPin" autocomplete="off">
     <input type="password" inputmode="numeric" maxlength="4" id="pin2" class="apPin" autocomplete="off">
@@ -3979,6 +4285,8 @@ function irPara(alvo){
   if(alvo==="progresso") return abrirProgresso();
   if(alvo==="eventos") return abrirEventos();
   if(alvo==="pei") return abrirPei();
+  if(alvo==="compFam") return COMP.abrir("fam");
+  if(alvo==="compGes") return COMP.abrir("ges");
   if(alvo==="prof") return abrirProfCad();
   if(alvo==="tutorial") return abrirTutorial();
   pintarCfg(); const t=$("#telaCfg"); t.classList.add("soUm");
@@ -3990,7 +4298,7 @@ $("#bMenuApp").onclick=abrirMenu;
 $("#bMenuFechar").onclick=fecharMenu;
 $("#bMenuInicio").onclick=irInicio;
 /* o botão do menu aparece no topo de todas as telas do professor do AEE */
-["telaDia","telaSemTab","telaPlanejar","telaPei","telaEventos","telaProgresso","telaRel","telaCfg",
+["telaDia","telaSemTab","telaPlanejar","telaPei","telaEventos","telaProgresso","telaRel","telaCfg","telaComp",
  "telaArea","telaFicha","telaOcorr","telaRoteiros","telaPdt","telaVisita","telaOficio"].forEach(id=>{
   const t=$("#"+id); if(!t) return;
   const topo=t.querySelector(":scope > .barraSessao, :scope > .pdTopo, :scope > .escola"); if(!topo) return;
@@ -4068,6 +4376,31 @@ function abrirMenuEstudante(a){
   $("#veuEst").classList.add("on"); setTimeout(()=>{ try{ $('#veuEst [data-me="jogos"]').focus(); }catch(e){} }, 60);
 }
 function fecharMenuEstudante(){ $("#veuEst").classList.remove("on"); }
+/* escolher os jogos de cada estudante */
+let jeEst=null, jeSel=[];
+function abrirJogosEst(a){
+  jeEst=a; const lib=Array.isArray(a.jogos)? a.jogos : null;
+  jeSel=JOGOS.map(j=>j.nome).filter(n=>!lib || lib.includes(n));
+  $("#jeSub").textContent=nomeBonito(a.nome)+(a.turma? " · "+a.turma : "");
+  pintarJe(); $("#veuJogosEst").classList.add("on");
+}
+function pintarJe(){
+  $("#jeGrade").innerHTML=JOGOS.map(j=>{ const on=jeSel.includes(j.nome);
+    return '<button type="button" class="jeJogo" aria-pressed="'+on+'" data-j="'+escH(j.nome)+'"><span class="simbolo">'+j.icone+'</span><span class="jeTx"><b>'+escH(j.nome)+'</b><small>'+escH(j.area||"")+'</small></span></button>'; }).join("");
+  $("#jeGrade").querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{ const n=b.dataset.j, i=jeSel.indexOf(n); if(i>=0) jeSel.splice(i,1); else jeSel.push(n); pintarJe(); });
+  const n=jeSel.length; $("#jeConta").textContent = n===JOGOS.length? "Todos os "+n+" jogos liberados" : n? n+(n===1? " jogo liberado" : " jogos liberados") : "Nenhum jogo liberado";
+}
+$("#jeTodos").onclick=()=>{ jeSel=JOGOS.map(j=>j.nome); pintarJe(); };
+$("#jeNenhum").onclick=()=>{ jeSel=[]; pintarJe(); };
+function fecharJe(){ $("#veuJogosEst").classList.remove("on"); jeEst=null; }
+$("#jeFechar").onclick=fecharJe;
+$("#veuJogosEst").addEventListener("click", ev=>{ if(ev.target===$("#veuJogosEst")) fecharJe(); });
+$("#jeSalvar").onclick=()=>{
+  if(!jeEst) return; const a=(cfg.estudantes||[]).find(x=>x.nome===jeEst.nome && (x.turma||"")===(jeEst.turma||"")); if(!a) return fecharJe();
+  if(jeSel.length===JOGOS.length) delete a.jogos; else a.jogos=JOGOS.map(j=>j.nome).filter(n=>jeSel.includes(n));
+  a.atualizado=Date.now(); salvar(); try{ marcarMudouApp(); }catch(e){}
+  fecharJe(); if(sessao && sessao.estudante===a.nome && (sessao.turma||"")===(a.turma||"")) pintarJogos();
+};
 $("#meFechar").onclick=fecharMenuEstudante;
 $("#veuEst").addEventListener("click", ev=>{ if(ev.target===$("#veuEst")) fecharMenuEstudante(); });
 document.querySelectorAll("#veuEst [data-me]").forEach(b=>b.onclick=()=>{
@@ -4076,6 +4409,7 @@ document.querySelectorAll("#veuEst [data-me]").forEach(b=>b.onclick=()=>{
   if((o==="jogos"||o==="semtab") && !profEscolhido){
     const P=cfg.professores||[]; if(P.length===1) escolherProf(P[0]); else { $("#erroProf").classList.add("on"); try{ $("#inProf").focus(); }catch(e){} return; } }
   if(o==="aparelho"){ if(window.__papelAbrirCodigoEst) __papelAbrirCodigoEst(a); return; }
+  if(o==="jogoslib") return abrirJogosEst(a);
   if(o==="jogos") return iniciarSessao(a.nome, a.turma);
   if(o==="semtab") return abrirSemTablet(a);
   irPara(o);
@@ -4831,8 +5165,19 @@ function pintarProximo(){
   pintarInicio();
 }
 
-/* ================= 2b · atendimento sem o tablet ================= */
-let semTab=null;
+/* ================= 2b · Portfólio =================
+   Registro rápido do atendimento feito com material concreto: fotos e arquivos das
+   atividades, o objetivo do PDI ou do PEI trabalhado, a participação e uma anotação
+   curta. Fotos e arquivos ficam no aparelho (IndexedDB, mesma base das fotos dos
+   eventos); a lista dos registros fica em aee_portfolio. Cada registro também vira
+   um atendimento (semTablet), para contar na frequência e no relatório do dia. */
+let semTab=null, pfPeriodo="tudo", pfNovo="";
+const CH_PF="aee_portfolio", PF_MAX=6, PF_ARQ_MAX=10*1024*1024;
+const PF_ONDE=["Sala de Recursos","Sala de aula comum","Em casa","Outro espaço"];
+function lerPf(){ try{ const v=JSON.parse(localStorage.getItem(CH_PF)||"[]"); return Array.isArray(v)? v.filter(x=>x && x.id) : []; }catch(e){ return []; } }
+function gravarPf(L){ try{ localStorage.setItem(CH_PF, JSON.stringify(L)); return true; }catch(e){ return false; } }
+const pfMesmo = (x, est) => norm(x.estudante)===norm(est.nome) && norm(x.turma||"")===norm(est.turma||"");
+const pfDoEst = est => lerPf().filter(x=>pfMesmo(x, est)).sort((a,b)=>((b.inicio||0)-(a.inicio||0)) || ((b.criado||0)-(a.criado||0)));
 function hojeISOdia(){ const d=new Date();
   return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function hhmm(d){ return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
@@ -4846,6 +5191,8 @@ function temposSemTab(){
 function calcDur(){
   const t=temposSemTab();
   $("#stDur").textContent = t ? Math.round((t.fim-t.ini)/60000)+" min" : "—";
+  const dia=$("#stData").value, hoje=dia===hojeISOdia();
+  $("#pfQuando").textContent = t ? (hoje? "hoje" : dataBR(t.ini))+", "+$("#stIni").value+" às "+$("#stFim").value : "confira o horário";
 }
 /* o estudante escolhido na tela inicial vale para o resto: Área do professor, ocorrências, visitas, ofícios, PDT */
 let estudanteEscolhido=null;
@@ -4859,18 +5206,48 @@ window.infoEstudanteJogo=function(){
   return {nome, turma, idade};
 };
 function marcarEstudante(nome, turma){ const a=cfg.estudantes.find(x=>x.nome===nome && (x.turma||"")===(turma||"")); estudanteEscolhido = a || (nome? {nome, turma:turma||""} : null); }
-function abrirSemTablet(est){
+
+/* objetivos do estudante: PDI (Planejamento por área, coluna dos objetivos) e PEI dos professores de sala */
+function metasDoPlano(est){
+  const out=[], vistos=new Set();
+  const add=(txt, fonte)=>String(txt||"").split(/\n|;|•/).map(t=>t.replace(/\s+/g," ").trim().replace(/[.;,]+$/,"")).filter(t=>t.length>2).forEach(t=>{
+    const k=chave(t); if(vistos.has(k)) return; vistos.add(k); out.push({txt:t, fonte}); });
+  try{
+    const nE=norm(est.nome), nT=norm(est.turma||"");
+    const arq=AREA.lerArq().filter(x=>x.tipo==="pdi" && norm(x.estudante)===nE && norm(x.turma)===nT).sort((a,b)=>(b.concluidaEm||0)-(a.concluidaEm||0));
+    const F=AREA.lerFichas()["pdi|"+nE+"|"+nT];
+    const f=(F && F.tocada && (!arq[0] || (F.atualizado||0)>(arq[0].concluidaEm||0)))? F : arq[0];
+    if(f && f.r) AREAS_PDI.forEach((ar,li)=>add(f.r["s3c0."+li+".2"], "PDI · "+ar));
+  }catch(e){}
+  try{ AREA.peiTela.lista("aee_pei").filter(o=>o && o.disciplina!=null && norm(o.nome)===norm(est.nome) && norm(o.turma||"")===norm(est.turma||""))
+    .forEach(o=>add(o.objGeral, "PEI · "+(o.disciplina||"sala comum"))); }catch(e){}
+  return out.slice(0,14);
+}
+
+function abrirSemTablet(est, aba){
   marcarEstudante(est.nome, est.turma);
   const agora=new Date(), antes=new Date(agora.getTime()-50*60000);
-  semTab={estudante:est.nome, turma:est.turma||"", convidado:!!est.convidado, itens:[], extras:[], fotos:[]};
+  semTab={estudante:est.nome, turma:est.turma||"", convidado:!!est.convidado, itens:[], extras:[], anexos:[], metas:[], part:"", onde:PF_ONDE[0]};
   $("#stAluno").textContent=nomeBonito(est.nome);
-  $("#stQuem").textContent=(est.turma||"")+(est.convidado? " · estudante convidado" : "")+" · "+nomeBonito(profEscolhido);
+  $("#stQuem").textContent=[est.turma||"", est.convidado? "estudante convidado" : ""].filter(Boolean).join(" · ");
   $("#stData").value=hojeISOdia(); $("#stIni").value=hhmm(antes); $("#stFim").value=hhmm(agora);
-  $("#stObs").value=""; $("#stOutra").value=""; $("#stErro").classList.remove("on");
+  $("#stObs").value=""; $("#stOutra").value=""; $("#pfOutraMeta").value=""; $("#stErro").classList.remove("on"); pfAvisoFoto("");
+  $("#pfMais").open=false; $("#pfAtivBox").open=false; $("#bStSalvar").disabled=false;
   $("#stAtalhos").innerHTML=OBS_ATALHOS.map(a=>'<button type="button" class="atalho" data-obs="'+escH(a)+'">＋ '+escH(a)+'</button>').join("");
-  montarAtivs(); pintarExtras(); pintarFotos(); calcDur(); progSemTab();
+  montarAtivs(); pintarExtras(); pintarAnexos(); pintarMetas(); pintarEscolhas(); calcDur(); progSemTab();
+  pfIr(aba||"novo");
   mostrar("telaSemTab");
 }
+function pfIr(a){
+  document.querySelectorAll("#pfAbas [data-a]").forEach(b=>b.classList.toggle("on", b.dataset.a===a));
+  $("#pfNovo").hidden = a!=="novo"; $("#pfTempo").hidden = a!=="tempo";
+  if(a==="tempo") pintarLinha(); else $("#pfRecado").classList.remove("on");
+  pfContar();
+}
+document.querySelectorAll("#pfAbas [data-a]").forEach(b=>b.onclick=()=>{ if(semTab) pfIr(b.dataset.a); });
+function pfContar(){ if(!semTab) return; const n=pfDoEst({nome:semTab.estudante, turma:semTab.turma}).length; $("#pfQt").textContent = n? String(n) : ""; }
+
+/* ---------- atividades (opcionais, dentro de "Atividades realizadas") ---------- */
 function montarAtivs(){
   const partes = sel => '<div class="stPart"><div class="apChips">'+PARTICIPACAO.map(pp=>
     '<button type="button" class="chip'+(sel===pp?" on":"")+'" data-part="'+escH(pp)+'">'+escH(pp)+'</button>').join("")+'</div></div>';
@@ -4917,37 +5294,87 @@ $("#bStOutra").onclick=()=>{
   $("#stOutra").value=""; pintarExtras(); progSemTab();
 };
 $("#stOutra").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); $("#bStOutra").click(); } });
-function pintarFotos(){
-  $("#stFotos").innerHTML=semTab.fotos.map((f,i)=>'<div class="stFoto"><img src="'+f.src+'" alt="Foto da atividade">'+
-    '<input type="text" placeholder="legenda (opcional)" value="'+escH(f.leg||"")+'" data-leg="'+i+'" autocomplete="off">'+
-    '<button type="button" class="x" data-remf="'+i+'">✕ Tirar esta foto</button></div>').join("");
-  $("#stFotos").querySelectorAll("[data-remf]").forEach(b=>b.onclick=()=>{ semTab.fotos.splice(+b.dataset.remf,1); pintarFotos(); progSemTab(); });
-  $("#stFotos").querySelectorAll("[data-leg]").forEach(i=>i.oninput=()=>{ semTab.fotos[+i.dataset.leg].leg=i.value; });
-  const cheio=semTab.fotos.length>=2;
-  $("#bStFoto").disabled=cheio; $("#bStGaleria").disabled=cheio;
+
+/* ---------- objetivo, participação e lugar ---------- */
+function pintarMetas(){
+  const M=metasDoPlano({nome:semTab.estudante, turma:semTab.turma});
+  const base = M.length? M : ATIV_AEE.map(g=>({txt:g.area, fonte:""}));
+  const extras=semTab.metas.filter(m=>!base.some(x=>x.txt===m)).map(m=>({txt:m, fonte:""}));
+  $("#pfMetaRot").textContent = M.length? "Objetivo trabalhado" : "Área trabalhada";
+  $("#pfOutraMeta").placeholder = M.length? "Outro objetivo" : "Outra área ou objetivo";
+  $("#pfMetas").innerHTML=base.concat(extras).map(m=>{ const on=semTab.metas.includes(m.txt);
+    return '<button type="button" class="chip pfMetaChip'+(on?" on":"")+'" aria-pressed="'+on+'" data-meta="'+escH(m.txt)+'"><span>'+escH(m.txt)+'</span>'+
+      (m.fonte? '<small>'+escH(m.fonte)+'</small>' : '')+'</button>'; }).join("");
+  $("#pfMetas").querySelectorAll("[data-meta]").forEach(b=>b.onclick=()=>{
+    const t=b.dataset.meta, i=semTab.metas.indexOf(t);
+    if(i>=0) semTab.metas.splice(i,1); else semTab.metas.push(t);
+    b.classList.toggle("on", i<0); b.setAttribute("aria-pressed", String(i<0)); progSemTab(); });
+}
+$("#bPfMeta").onclick=()=>{
+  const t=$("#pfOutraMeta").value.replace(/\s+/g," ").trim(); if(!t || !semTab) return;
+  if(!semTab.metas.includes(t)) semTab.metas.push(t);
+  $("#pfOutraMeta").value=""; pintarMetas(); progSemTab();
+};
+$("#pfOutraMeta").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); $("#bPfMeta").click(); } });
+function pintarEscolhas(){
+  const chips=(L, v, k)=>L.map(x=>'<button type="button" class="chip'+(v===x?" on":"")+'" aria-pressed="'+(v===x)+'" data-'+k+'="'+escH(x)+'">'+escH(x)+'</button>').join("");
+  $("#pfPart").innerHTML=chips(PARTICIPACAO, semTab.part, "pp");
+  $("#pfOnde").innerHTML=chips(PF_ONDE, semTab.onde, "on");
+  $("#pfPart").querySelectorAll("[data-pp]").forEach(b=>b.onclick=()=>{ semTab.part = semTab.part===b.dataset.pp? "" : b.dataset.pp; pintarEscolhas(); progSemTab(); });
+  $("#pfOnde").querySelectorAll("[data-on]").forEach(b=>b.onclick=()=>{ semTab.onde = semTab.onde===b.dataset.on? "" : b.dataset.on; pintarEscolhas(); });
+}
+
+/* ---------- fotos e arquivos ---------- */
+const PF_SVG_DOC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7.5A2 2 0 0 0 5.5 5.5v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5M8.5 12.5h7M8.5 16h5"/></svg>';
+const PF_SVG_NOTA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.5h13v15h-13z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg>';
+const pfKb = kb => kb>=1024? (kb/1024).toFixed(1).replace(".",",")+" MB" : Math.max(1,Math.round(kb))+" KB";
+function pfArqHTML(a){ return '<div class="pfArqIc">'+PF_SVG_DOC+'<span>'+escH(a.nome||"arquivo")+'</span></div>'; }
+function pintarAnexos(){
+  const cx=$("#stFotos");
+  cx.innerHTML=semTab.anexos.map((a,i)=>'<div class="pfAnx">'+
+    '<div class="pfMini">'+(a.tipo==="img"? '<img src="'+a.src+'" alt="">' : pfArqHTML(a))+'</div>'+
+    '<input type="text" placeholder="Legenda" value="'+escH(a.leg||"")+'" data-leg="'+i+'" autocomplete="off" maxlength="140" aria-label="Legenda do anexo '+(i+1)+'">'+
+    '<button type="button" class="pfTira" data-remf="'+i+'" aria-label="Tirar este anexo">✕</button></div>').join("");
+  cx.querySelectorAll("[data-remf]").forEach(b=>b.onclick=()=>{ semTab.anexos.splice(+b.dataset.remf,1); pintarAnexos(); progSemTab(); });
+  cx.querySelectorAll("[data-leg]").forEach(i=>i.oninput=()=>{ semTab.anexos[+i.dataset.leg].leg=i.value; });
+  const cheio=semTab.anexos.length>=PF_MAX;
+  ["#bStFoto","#bStGaleria","#bPfArq"].forEach(s=>$(s).disabled=cheio);
 }
 function autorizaFoto(){
   try{ return AREA.autorizacoes({nome:semTab.estudante, turma:semTab.turma}); }catch(e){ return {tem:false}; }
 }
+function pfAvisar(txt, bom){ const e=$("#stErro"); e.textContent=txt; e.classList.toggle("bom", !!bom); e.classList.add("on"); }
+/* recados sobre as fotos ficam logo abaixo delas */
+function pfAvisoFoto(txt){ const e=$("#pfAviso"); e.textContent=txt||""; e.classList.toggle("on", !!txt); }
 function novaFoto(f){
-  if(!f || !semTab || semTab.fotos.length>=2) return;
-  const e=$("#stErro"), au=autorizaFoto();
-  if(au.tem && au.foto===false){
-    e.textContent="No termo de autorização, a família não autorizou o uso de fotografias deste estudante.";
-    e.classList.add("on"); return;
-  }
-  lerImagem(f, 900, .72, im=>{
-    semTab.fotos.push(im); pintarFotos(); progSemTab();
-    if(!au.tem){ e.textContent="Atenção: ainda não há termo de autorização registrado para este estudante. "+
-      "A foto entra no relatório, mas o ideal é colher a autorização da família antes. O termo fica na Área do professor.";
-      e.classList.add("on"); }
-    else e.classList.remove("on");
-  }, ()=>{ e.textContent="Não consegui abrir esta imagem."; e.classList.add("on"); });
+  if(!f || !semTab) return;
+  if(semTab.anexos.length>=PF_MAX){ pfAvisoFoto("Cada registro guarda até "+PF_MAX+" anexos. Faça outro registro para os demais."); return; }
+  const au=autorizaFoto();
+  if(au.tem && au.foto===false){ pfAvisoFoto("No termo de autorização, a família não autorizou o uso de fotografias deste estudante."); return; }
+  lerImagem(f, 1280, .72, im=>{
+    if(!semTab || semTab.anexos.length>=PF_MAX) return;
+    semTab.anexos.push({tipo:"img", src:im.src, w:im.w, h:im.h, mime:"image/jpeg", leg:""}); pintarAnexos(); progSemTab();
+    pfAvisoFoto(au.tem? "" : "Ainda não há termo de autorização registrado para este estudante. O ideal é colher a autorização da família antes de guardar fotos. O termo fica em Fichas e doc., no menu do estudante.");
+  }, ()=>pfAvisoFoto("Não consegui abrir esta imagem."));
+}
+function novoArquivo(f){
+  if(!f || !semTab) return;
+  if(/^image\//.test(f.type||"")) return novaFoto(f);
+  if(semTab.anexos.length>=PF_MAX){ pfAvisoFoto("Cada registro guarda até "+PF_MAX+" anexos. Faça outro registro para os demais."); return; }
+  if(f.size>PF_ARQ_MAX){ pfAvisoFoto("O arquivo "+f.name+" passa de 10 MB. Escolha um arquivo menor."); return; }
+  const r=new FileReader();
+  r.onload=()=>{ if(!semTab || semTab.anexos.length>=PF_MAX) return;
+    semTab.anexos.push({tipo:"arq", src:String(r.result), nome:f.name||"arquivo", mime:f.type||"application/octet-stream", kb:f.size/1024, leg:""});
+    pintarAnexos(); progSemTab(); };
+  r.onerror=()=>pfAvisoFoto("Não consegui abrir o arquivo "+(f.name||"")+".");
+  r.readAsDataURL(f);
 }
 $("#bStFoto").onclick=()=>$("#stFotoArq").click();
 $("#bStGaleria").onclick=()=>$("#stGalArq").click();
-$("#stFotoArq").onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=""; novaFoto(f); };
-$("#stGalArq").onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=""; novaFoto(f); };
+$("#bPfArq").onclick=()=>$("#pfArqIn").click();
+$("#stFotoArq").onchange=e=>{ const L=[...(e.target.files||[])]; e.target.value=""; L.forEach(novaFoto); };
+$("#stGalArq").onchange=e=>{ const L=[...(e.target.files||[])]; e.target.value=""; L.forEach(novaFoto); };
+$("#pfArqIn").onchange=e=>{ const L=[...(e.target.files||[])]; e.target.value=""; L.forEach(novoArquivo); };
 $("#stAtalhos").addEventListener("click", e=>{
   const b=e.target.closest("[data-obs]"); if(!b) return;
   const t=$("#stObs"), frase=b.dataset.obs, atual=t.value.trim();
@@ -4957,28 +5384,268 @@ $("#stAtalhos").addEventListener("click", e=>{
 });
 ["#stData","#stIni","#stFim"].forEach(id=>$(id).addEventListener("input", ()=>{ calcDur(); progSemTab(); }));
 $("#stObs").addEventListener("input", progSemTab);
-$("#stVoltar").onclick=()=>{ semTab=null; pintarProximo(); pintarBlocoAluno(); mostrar("telaProf"); };
+$("#stVoltar").onclick=()=>{ semTab=null; $("#veuPf").classList.remove("on"); pintarProximo(); pintarBlocoAluno(); mostrar("telaProf"); };
 function progSemTab(){
   if(!semTab) return;
-  const n=semTab.itens.length+semTab.extras.length, semPart=semTab.itens.concat(semTab.extras).filter(x=>!x.part).length;
-  $("#stProg").textContent = (n? n+(n===1? " atividade marcada" : " atividades marcadas") : "Nenhuma atividade marcada ainda")+
-    (semPart? " · "+semPart+" sem a forma de participação" : "")+
-    (semTab.fotos.length? " · "+semTab.fotos.length+(semTab.fotos.length===1? " foto" : " fotos") : "")+".";
+  const n=semTab.itens.length+semTab.extras.length, a=semTab.anexos.length;
+  $("#pfAtivQt").textContent = n? n+(n===1? " marcada" : " marcadas") : "opcional";
+  $("#stProg").textContent = [a && a+(a===1? " anexo" : " anexos"), semTab.metas.length && semTab.metas.length+(semTab.metas.length===1? " objetivo" : " objetivos"),
+    n && n+(n===1? " atividade" : " atividades"), semTab.part].filter(Boolean).join(" · ");
 }
-$("#bStSalvar").onclick=()=>{
-  if(!semTab) return;
-  const e=$("#stErro"); e.classList.remove("on");
+
+/* miniatura de 360 px para a linha do tempo (a foto inteira só abre no registro) */
+function pfMiniDe(src){ return new Promise(ok=>{ const img=new Image();
+  img.onload=()=>{ try{ const k=Math.min(1, 360/Math.max(img.width,img.height)), w=Math.max(1,Math.round(img.width*k)), h=Math.max(1,Math.round(img.height*k));
+    const c=document.createElement("canvas"); c.width=w; c.height=h; const g=c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,w,h); g.drawImage(img,0,0,w,h);
+    ok(c.toDataURL("image/jpeg",.7)); }catch(e){ ok(""); } };
+  img.onerror=()=>ok(""); img.src=src; }); }
+$("#bStSalvar").onclick=async()=>{
+  if(!semTab || semTab.salvando) return;
+  $("#stErro").classList.remove("on");
   const t=temposSemTab();
-  if(!t){ e.textContent="Confira a data e o horário: o fim precisa ser depois do início."; e.classList.add("on"); return; }
+  if(!t){ $("#pfMais").open=true; pfAvisar("Confira a data e o horário: o fim precisa ser depois do início."); return; }
   const itens=semTab.itens.concat(semTab.extras), obs=$("#stObs").value.trim();
-  if(!itens.length && !obs){ e.textContent="Marque ao menos uma atividade ou escreva uma observação."; e.classList.add("on"); return; }
-  const s={orientador:profEscolhido, estudante:semTab.estudante, turma:semTab.turma, inicio:t.ini, fim:t.fim,
-    atividades:{}, ordem:[], encerradaAntes:false, inst:(instAtual()||{}).id||"", semTablet:true,
-    convidado:semTab.convidado, itens, obs, fotos:semTab.fotos.map(f=>({src:f.src,w:f.w,h:f.h,leg:(f.leg||"").trim()}))};
-  sessoes.unshift(s); salvar();
-  semTab=null;
-  pintarRelatorio(s); mostrar("telaRel");
+  if(!semTab.anexos.length && !itens.length && !obs){ pfAvisar("Junte uma foto ou um arquivo, ou escreva uma anotação."); return; }
+  semTab.salvando=true; $("#bStSalvar").disabled=true;
+  const id="pf"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), anexos=[]; let falhou=0;
+  for(let i=0;i<semTab.anexos.length;i++){ const a=semTab.anexos[i], aid=id+"_"+i;
+    try{ await FOTOS.gravar({id:aid, src:a.src, w:a.w||0, h:a.h||0, mime:a.mime||"", nome:a.nome||"", pf:id});
+      anexos.push({id:aid, tipo:a.tipo, nome:a.nome||"", mime:a.mime||"", w:a.w||0, h:a.h||0, kb:Math.round(a.kb||a.src.length*.74/1024), leg:(a.leg||"").trim()}); }
+    catch(er){ falhou++; } }
+  const img1=semTab.anexos.find(a=>a.tipo==="img");
+  if(img1){ const m=await pfMiniDe(img1.src); if(m) try{ await FOTOS.gravar({id:id+"_m", src:m, pf:id}); }catch(er){} }
+  if(falhou && !anexos.length){ semTab.salvando=false; $("#bStSalvar").disabled=false;
+    pfAvisar("Não consegui guardar os anexos neste aparelho. Libere espaço no tablet e tente de novo."); return; }
+  const reg={id, estudante:semTab.estudante, turma:semTab.turma, prof:profEscolhido, inst:(instAtual()||{}).id||"", inicio:t.ini, fim:t.fim,
+    metas:semTab.metas.slice(), part:semTab.part, onde:semTab.onde, obs, itens, anexos, convidado:semTab.convidado, criado:Date.now(), atualizado:Date.now()};
+  const L=lerPf(); L.push(reg);
+  if(!gravarPf(L)){ anexos.forEach(a=>FOTOS.apagar(a.id).catch(()=>{})); FOTOS.apagar(id+"_m").catch(()=>{});
+    semTab.salvando=false; $("#bStSalvar").disabled=false;
+    pfAvisar("A memória do aplicativo está cheia. Faça a cópia de segurança e apague registros antigos antes de continuar."); return; }
+  const fotos=semTab.anexos.filter(a=>a.tipo==="img").slice(0,2).map(a=>({src:a.src, w:a.w, h:a.h, leg:(a.leg||"").trim()}));
+  sessoes.unshift({orientador:profEscolhido, estudante:reg.estudante, turma:reg.turma, inicio:t.ini, fim:t.fim,
+    atividades:{}, ordem:[], encerradaAntes:false, inst:reg.inst, semTablet:true, portfolio:id,
+    convidado:reg.convidado, itens, obs, fotos, metas:reg.metas, part:reg.part, onde:reg.onde, anexos:anexos.length});
+  salvar(); try{ marcarMudouApp(); }catch(e){}
+  const est={nome:reg.estudante, turma:reg.turma, convidado:reg.convidado};
+  pfNovo=id; pfPeriodo="tudo";
+  abrirSemTablet(est, "tempo");
+  const r=$("#pfRecado"); r.textContent="✓ Guardado no Portfólio."+(falhou? " "+falhou+(falhou===1? " anexo não coube" : " anexos não couberam")+" na memória do tablet." : "");
+  r.classList.add("on"); clearTimeout(pfIr.t); pfIr.t=setTimeout(()=>r.classList.remove("on"), 6000);
 };
+
+/* ---------- linha do tempo ---------- */
+function pfFiltrados(est){
+  const L=pfDoEst(est); if(pfPeriodo==="tudo") return L;
+  const d=new Date(); d.setHours(0,0,0,0); if(pfPeriodo==="mes") d.setDate(1); else d.setMonth(d.getMonth()-3);
+  return L.filter(x=>(x.inicio||0)>=d.getTime());
+}
+const pfDiaCurto = ts => { const ds=DIAS_SEM[new Date(ts).getDay()]; return ds.charAt(0).toUpperCase()+ds.slice(1,3)+", "+dataBR(ts); };
+/* a miniatura guardada; sem ela (registros antigos), a primeira foto */
+async function pfMini(reg){
+  try{ const m=await FOTOS.ler(reg.id+"_m"); if(m && m.src) return m.src; }catch(e){}
+  const a=(reg.anexos||[]).find(x=>x.tipo==="img"); if(!a) return "";
+  try{ const f=await FOTOS.ler(a.id); if(f && f.src){ const m=await pfMiniDe(f.src); if(m) FOTOS.gravar({id:reg.id+"_m", src:m, pf:reg.id}).catch(()=>{}); return m||f.src; } }catch(e){}
+  return "";
+}
+function pintarLinha(){
+  if(!semTab) return;
+  const est={nome:semTab.estudante, turma:semTab.turma}, L=pfFiltrados(est), tot=pfDoEst(est).length;
+  document.querySelectorAll("#pfPeriodo [data-p]").forEach(b=>b.classList.toggle("on", b.dataset.p===pfPeriodo));
+  $("#bPfPdf").disabled=!L.length;
+  const cx=$("#pfLista");
+  if(!L.length){ cx.innerHTML='<div class="vazio">'+(tot? "Nenhum registro neste período." : "Nenhum registro ainda. Em Novo registro, fotografe a atividade e guarde.")+'</div>'; return; }
+  const grupos=[]; L.forEach(r=>{ const d=new Date(r.inicio), k=d.getFullYear()+"-"+d.getMonth();
+    let g=grupos.find(x=>x.k===k); if(!g){ g={k, rot:MESES_EXT[d.getMonth()].replace(/^./,c=>c.toUpperCase())+" de "+d.getFullYear(), L:[]}; grupos.push(g); } g.L.push(r); });
+  cx.innerHTML=grupos.map(g=>'<h3 class="pfMes">'+escH(g.rot)+'</h3><div class="pfGrade">'+g.L.map(r=>{
+    const A=r.anexos||[], img=A.some(a=>a.tipo==="img"), arq=A.find(a=>a.tipo!=="img");
+    const titulo=(r.metas&&r.metas[0]) || (r.itens&&r.itens[0]&&r.itens[0].nome) || r.obs || "Registro do atendimento";
+    return '<button type="button" class="pfCartao'+(r.id===pfNovo?" novo":"")+'" data-pf="'+escH(r.id)+'">'+
+      '<span class="pfMini'+(img?"":" semFoto")+'"'+(img? ' data-mini="'+escH(r.id)+'"' : '')+'>'+(img? "" : (arq? pfArqHTML(arq) : '<span class="pfArqIc">'+PF_SVG_NOTA+'<span>Anotação</span></span>'))+
+        (A.length>1? '<span class="pfConta">'+A.length+'</span>' : '')+'</span>'+
+      '<span class="pfTx"><span class="pfData">'+escH(pfDiaCurto(r.inicio))+(r.familia? " · família" : "")+'</span><span class="pfMeta">'+escH(titulo)+'</span>'+
+        (r.part? '<span class="pfPartTx">'+escH(r.part)+'</span>' : '')+'</span></button>'; }).join("")+'</div>').join("");
+  cx.querySelectorAll("[data-pf]").forEach(b=>b.onclick=()=>abrirPfReg(b.dataset.pf));
+  const regs=lerPf();
+  cx.querySelectorAll("[data-mini]").forEach(async el=>{ const r=regs.find(x=>x.id===el.dataset.mini); const src=r? await pfMini(r) : "";
+    if(src) el.insertAdjacentHTML("afterbegin", '<img src="'+src+'" alt="">'); else el.classList.add("semFoto"); });
+  if(pfNovo){ const n=cx.querySelector(".pfCartao.novo"); pfNovo=""; if(n) setTimeout(()=>{ try{ n.focus({preventScroll:true}); }catch(e){} }, 50); }
+}
+document.querySelectorAll("#pfPeriodo [data-p]").forEach(b=>b.onclick=()=>{ pfPeriodo=b.dataset.p; pintarLinha(); });
+
+/* ---------- um registro aberto ---------- */
+function pfBlob(src){
+  const i=src.indexOf(","), cab=src.slice(0,i), tipo=(/data:([^;,]+)/.exec(cab)||[])[1]||"application/octet-stream";
+  const b=atob(src.slice(i+1)), u=new Uint8Array(b.length); for(let k=0;k<b.length;k++) u[k]=b.charCodeAt(k);
+  return new Blob([u],{type:tipo});
+}
+async function pfEnviar(src, nome){
+  let blob; try{ blob=pfBlob(src); }catch(e){ return; }
+  const arq=new File([blob], nome, {type:blob.type});
+  if(comoCompartilha(arq)==="ok"){
+    try{ await navigator.share({files:[arq], title:nome}); return; }
+    catch(e){ if(e && e.name==="AbortError") return; }
+  }
+  baixar(blob, nome);
+}
+let pfAberto="";
+async function abrirPfReg(id){
+  const r=lerPf().find(x=>x.id===id); if(!r) return;
+  pfAberto=id;
+  const A=r.anexos||[], ses=sessoes.find(s=>s.portfolio===id);
+  $("#pfvTit").textContent=pfDiaCurto(r.inicio);
+  $("#pfvSub").textContent=[horaBR(r.inicio)+" às "+horaBR(r.fim), r.onde].filter(Boolean).join(" · ");
+  const lin=(rot,v)=>v? '<div><dt>'+escH(rot)+'</dt><dd>'+v+'</dd></div>' : '';
+  const ativ=(r.itens||[]).map(x=>escH(x.nome)+(x.part? ' <span class="pfDiscreto">('+escH(x.part.toLowerCase())+')</span>' : '')).join("<br>");
+  $("#pfvCorpo").innerHTML=
+    (A.length? '<div class="pfVerAnexos">'+A.map((a,i)=>'<figure class="pfVerItem" data-i="'+i+'">'+
+      (a.tipo==="img"? '<div class="pfVerFoto"></div>' : '<div class="pfVerArq">'+PF_SVG_DOC+'<div><b>'+escH(a.nome||"arquivo")+'</b><span>'+pfKb(a.kb||0)+'</span></div></div>')+
+      '<figcaption>'+(a.leg? '<span>'+escH(a.leg)+'</span>' : '<span></span>')+'<button type="button" class="btn" data-env="'+i+'" disabled>'+(a.tipo==="img"? "Enviar foto" : "Abrir")+'</button></figcaption></figure>').join("")+'</div>' : '')+
+    '<div class="docRO pfDados"><dl>'+
+      lin(r.metas&&r.metas.length>1? "Objetivos trabalhados" : "Objetivo trabalhado", (r.metas||[]).map(escH).join("<br>"))+
+      lin("Participação", escH(r.part||""))+lin("Atividades", ativ)+lin("Anotação", escH(r.obs||""))+
+      lin("Professor(a) do AEE", escH(nomeBonito(r.prof||"")))+'</dl></div>';
+  $("#bPfvAtend").hidden=!ses;
+  pfPintarFam(r);
+  $("#veuPf").classList.add("on");
+  for(let i=0;i<A.length;i++){ const a=A[i], fig=$("#pfvCorpo").querySelector('[data-i="'+i+'"]'); if(!fig) continue;
+    let f=null; try{ f=await FOTOS.ler(a.id); }catch(e){}
+    if(pfAberto!==id) return;
+    const bt=fig.querySelector("[data-env]");
+    if(!f || !f.src){ if(a.tipo==="img") fig.querySelector(".pfVerFoto").innerHTML='<span class="pfDiscreto">Foto guardada em outro aparelho.</span>'; else bt.textContent="Em outro aparelho"; continue; }
+    if(a.tipo==="img") fig.querySelector(".pfVerFoto").innerHTML='<img src="'+f.src+'" alt="'+escH(a.leg||"Foto da atividade")+'">';
+    const ext=a.tipo==="img"? ".jpg" : "";
+    const nome=a.nome || ("Portfólio - "+nomeBonito(r.estudante)+" - "+dataBR(r.inicio).replace(/\//g,"-")+" - "+(i+1)+ext).replace(/[\\/:*?"<>|]/g,"-");
+    bt.disabled=false; bt.onclick=()=>pfEnviar(f.src, nome);
+  }
+}
+function fecharPfReg(){ pfAberto=""; $("#veuPf").classList.remove("on"); }
+/* o registro marcado entra nas fotos da área da família (Compartilhar), se o termo permitir fotos */
+function pfPintarFam(r){
+  const b=$("#bPfvFam"), semFoto=(()=>{ try{ return AREA.autorizacoes({nome:r.estudante, turma:r.turma}).foto===false; }catch(e){ return false; } })();
+  const temFoto=(r.anexos||[]).some(a=>a.tipo==="img");
+  b.hidden=!temFoto; b.disabled=semFoto; b.title= semFoto? "No termo de autorização, a família não autorizou fotografias." : "";
+  b.classList.toggle("casaOn", !!r.familia); b.setAttribute("aria-pressed", String(!!r.familia));
+  b.textContent = r.familia? "✓ Aparece para a família" : "Mostrar à família";
+}
+$("#bPfvFam").onclick=()=>{ const L=lerPf(), r=L.find(x=>x.id===pfAberto); if(!r) return;
+  r.familia=!r.familia; r.atualizado=Date.now(); gravarPf(L); try{ marcarMudouApp(); }catch(e){} pfPintarFam(r); pintarLinha(); };
+$("#bPfvFechar").onclick=fecharPfReg;
+$("#veuPf").addEventListener("click", ev=>{ if(ev.target===$("#veuPf")) fecharPfReg(); });
+$("#bPfvAtend").onclick=()=>{ const s=sessoes.find(x=>x.portfolio===pfAberto); if(!s) return; fecharPfReg(); semTab=null; pintarRelatorio(s); mostrar("telaRel"); };
+$("#bPfvApagar").onclick=()=>{
+  const id=pfAberto; if(!id) return;
+  $("#cfTit").textContent="Apagar este registro do Portfólio?";
+  $("#cfTxt").textContent="As fotos e os arquivos deste registro saem do tablet. O atendimento continua contado na frequência.";
+  $("#cfSim").textContent="Apagar";
+  $("#cfSim").onclick=()=>{ $("#veuConfirma").classList.remove("on");
+    const L=lerPf(), r=L.find(x=>x.id===id); if(!r) return;
+    (r.anexos||[]).forEach(a=>FOTOS.apagar(a.id).catch(()=>{})); FOTOS.apagar(id+"_m").catch(()=>{});
+    gravarPf(L.filter(x=>x.id!==id)); try{ marcarMudouApp(); }catch(e){}
+    fecharPfReg(); pintarLinha(); pfContar(); };
+  $("#veuConfirma").classList.add("on");
+};
+
+/* ---------- PDF do Portfólio: evidências do período para o acompanhamento do PAEE e do PEI ---------- */
+function gerarPdfPortfolio(est, L, midia){
+  const TINTA=[.086,.196,.235], CINZA=[.29,.41,.45], CLARO=[.973,.965,.945], LINHA=[.86,.84,.80];
+  const d=PDF.criar(), U=PDF.UTIL, INST=instDe((L[0]&&L[0].inst)||"");
+  const cod=emGrupos(soNumeros(embaralhar([est.nome,est.turma,L.map(r=>r.id).join(",")].join("|")),12),4);
+  d.rodape("Sala de Recursos Multifuncionais · Atendimento Educacional Especializado");
+  d.rodapeInst(contatosInst(INST));
+  d.selo("Documento nº "+cod);
+  cabecalhoInst(d, INST);
+  d.texto("Portfólio do estudante",{tam:16,negrito:true,cor:TINTA,depois:2});
+  d.texto("Registros das atividades realizadas no Atendimento Educacional Especializado.",{tam:8.6,cor:CINZA,depois:10});
+  const ini=Math.min(...L.map(r=>r.inicio)), fim=Math.max(...L.map(r=>r.inicio));
+  const nF=L.reduce((s,r)=>s+(r.anexos||[]).filter(a=>a.tipo==="img").length,0), nA=L.reduce((s,r)=>s+(r.anexos||[]).filter(a=>a.tipo!=="img").length,0);
+  const profs=[...new Set(L.map(r=>nomeBonito(r.prof||"")).filter(Boolean))].join(", ");
+  d.ficha([
+    [ ["Estudante", nomeBonito(est.nome), .6], ["Turma", est.turma||"", .4] ],
+    [ ["Professor(a) do AEE", profs, .6], ["Período", dataBR(ini)+(dataBR(ini)!==dataBR(fim)? " a "+dataBR(fim) : ""), .4] ],
+    [ ["Registros", String(L.length), .3], ["Fotos", String(nF), .3], ["Arquivos", String(nA), .4] ]
+  ]);
+  /* quantas vezes cada objetivo apareceu: ajuda a ver o que foi trabalhado e o que ficou de fora */
+  const cont={}; L.forEach(r=>(r.metas||[]).forEach(m=>{ const c=cont[m]=cont[m]||{n:0,ult:0}; c.n++; c.ult=Math.max(c.ult, r.inicio); }));
+  const ks=Object.keys(cont).sort((a,b)=>cont[b].n-cont[a].n);
+  if(ks.length){
+    d.secao("Objetivos trabalhados no período");
+    const l=[U*.64,U*.14,U*.22];
+    d.linhaTab(["OBJETIVO","REGISTROS","ÚLTIMO REGISTRO"],l,{tam:7.2,negrito:true,cor:CINZA,padV:3,bordas:true,fundo:[.93,.93,.93]});
+    ks.forEach(k=>d.linhaTab([k, String(cont[k].n), dataBR(cont[k].ult)],l,{tam:9,cor:TINTA,padV:3.5,bordas:true}));
+  }
+  d.secao("Registros");
+  L.slice().sort((a,b)=>a.inicio-b.inicio).forEach((r,ri)=>{
+    const fotos=(r.anexos||[]).filter(a=>a.tipo==="img" && midia[a.id] && midia[a.id].src), arqs=(r.anexos||[]).filter(a=>a.tipo!=="img");
+    const p0=d.pagina; d.reservar(fotos.length? 230 : 70);
+    if(ri && d.pagina===p0){ d.pular(4); d.regua(LINHA,.6); d.pular(2); }
+    const ds=DIAS_SEM[new Date(r.inicio).getDay()];
+    d.texto(dataBR(r.inicio)+" ("+ds+"), "+horaBR(r.inicio)+" às "+horaBR(r.fim)+(r.onde? " · "+r.onde : ""),{tam:10.2,negrito:true,cor:TINTA,depois:3});
+    const linha=(rot,v)=>{ if(v) d.texto(rot+": "+v,{tam:9,cor:TINTA,entre:1.4,depois:2}); };
+    linha((r.metas||[]).length>1? "Objetivos trabalhados" : "Objetivo trabalhado", (r.metas||[]).join("; "));
+    linha("Participação", r.part);
+    linha("Atividades", (r.itens||[]).map(x=>x.nome+(x.part? " ("+x.part.toLowerCase()+")" : "")).join("; "));
+    linha("Anotação", r.obs? arrumarTexto(r.obs) : "");
+    linha("Arquivos anexados", arqs.map(a=>(a.nome||"arquivo")+(a.leg? " ("+a.leg+")" : "")).join("; "));
+    for(let i=0;i<fotos.length;i+=2){
+      const par=fotos.slice(i,i+2).map(a=>Object.assign({}, a, midia[a.id]));
+      const larg=(U-16)/2; let alt=0;
+      par.forEach(f=>{ alt=Math.max(alt, Math.min(160, larg*f.h/f.w)); });
+      d.pular(4); d.reservar(alt+26);
+      const topo=d.y;
+      par.forEach((f,j)=>{ const w=Math.min(larg, alt*f.w/f.h), h=w*f.h/f.w;
+        d.imagem(f.src, f.w, f.h, PDF.MARGEM+j*(larg+16)+(larg-w)/2, topo, w, h); });
+      d.irPara(topo-alt-4);
+      par.forEach((f,j)=>{ if(!f.leg) return; d.texto(f.leg,{tam:8,cor:CINZA,x:PDF.MARGEM+j*(larg+16),larg,alinha:"c",depois:0}); d.irPara(topo-alt-4); });
+      d.irPara(topo-alt-(par.some(f=>f.leg)? 18 : 6));
+    }
+  });
+  d.reservar(110); d.pular(26);
+  d.assinaturas(["Professor(a) do AEE"],{cor:CINZA, nomes:[profs.split(", ")[0]||""]});
+  d.pular(10);
+  d.texto("Documento gerado pelo aplicativo Encaixe AEE em "+dataBR(Date.now())+" às "+horaBR(Date.now())+".",{tam:7.4,cor:CINZA,alinha:"c"});
+  return d.blob();
+}
+$("#bPfPdf").onclick=async()=>{
+  if(!semTab) return;
+  const est={nome:semTab.estudante, turma:semTab.turma}, L=pfFiltrados(est); if(!L.length) return;
+  const b=$("#bPfPdf"), r=$("#pfRecado"); b.disabled=true; const t0=b.textContent; b.textContent="Montando o PDF…";
+  const midia={};
+  for(const reg of L) for(const a of (reg.anexos||[])) if(a.tipo==="img"){ try{ const f=await FOTOS.ler(a.id); if(f && f.src) midia[a.id]={src:f.src, w:f.w||a.w, h:f.h||a.h}; }catch(e){} }
+  let blob; try{ blob=gerarPdfPortfolio(est, L, midia); }catch(e){ b.disabled=false; b.textContent=t0; r.textContent="Não consegui montar o PDF agora."; r.classList.add("on"); return; }
+  b.disabled=false; b.textContent=t0;
+  const nome=("Portfólio - "+nomeBonito(est.nome)+" - "+(est.turma||"")+" - "+dataBR(Date.now()).replace(/\//g,"-")).replace(/[\\/:*?"<>|]/g,"-")+".pdf";
+  await enviarPdf(blob, nome, "Portfólio do AEE · "+nomeBonito(est.nome), t=>{ r.textContent=t; r.classList.add("on"); });
+};
+
+/* ---------- cópia de segurança: as fotos e os arquivos do Portfólio vão junto ---------- */
+window.PORTFOLIO={
+  async midiaParaCopia(){ const out={};
+    for(const r of lerPf()) for(const a of (r.anexos||[])){ try{ const f=await FOTOS.ler(a.id); if(f && f.src) out[a.id]={src:f.src, w:f.w||0, h:f.h||0, mime:f.mime||"", nome:f.nome||"", pf:r.id}; }catch(e){} }
+    return out; },
+  restaurarMidia(M){ if(!M || typeof M!=="object") return;
+    Object.keys(M).forEach(id=>{ const f=M[id]; if(!f || !f.src) return;
+      FOTOS.ler(id).then(x=>{ if(!x) return FOTOS.gravar(Object.assign({id}, f)); }).catch(()=>{}); }); }
+};
+
+/* os registros antigos do "atendimento sem tablet" entram no Portfólio uma única vez */
+(function trazerAntigos(){
+  try{
+    if(localStorage.getItem("aee_pf_antigos")) return;
+    const L=lerPf(); let mudou=false;
+    sessoes.forEach(s=>{
+      if(!s || !s.semTablet || s.portfolio || !s.inicio) return;
+      const id="pf"+s.inicio.toString(36)+"a", F=(s.fotos||[]).filter(f=>f && f.src);
+      F.forEach((f,i)=>FOTOS.gravar({id:id+"_"+i, src:f.src, w:f.w||0, h:f.h||0, mime:"image/jpeg", pf:id}).catch(()=>{}));
+      L.push({id, estudante:s.estudante, turma:s.turma||"", prof:s.orientador||"", inst:s.inst||"", inicio:s.inicio, fim:s.fim||s.inicio,
+        metas:[], part:"", onde:"", obs:s.obs||"", itens:s.itens||[], convidado:!!s.convidado, criado:s.inicio, atualizado:s.inicio,
+        anexos:F.map((f,i)=>({id:id+"_"+i, tipo:"img", nome:"", mime:"image/jpeg", w:f.w||0, h:f.h||0, kb:Math.round(f.src.length*.74/1024), leg:f.leg||""}))});
+      s.portfolio=id; mudou=true;
+    });
+    if(mudou){ gravarPf(L); gravarSessoes(); }
+    localStorage.setItem("aee_pf_antigos","1");
+  }catch(e){}
+})();
 
 /* ================= 2c · planejamento: folha impressa e material concreto =================
    Regra do AEE: nada de atividade nem de jogo antes de conhecer o estudante.
@@ -5330,7 +5997,7 @@ function pintarPlanejar(){
         '<b>Conhecer o estudante primeiro</b>'+
         '<p>Ainda não há ficha de observação concluída para este estudante. Comece pela observação dos desafios e das '+
         'potencialidades: a folha e o material entram depois, escolhidos a partir do que foi observado.</p>'+
-        '<button class="btn mar" data-obs="'+i+'">📋 Ir para a Área do professor</button></div></div>';
+        '<button class="btn mar" data-obs="'+i+'">📋 Ir para a Área AEE/SRM</button></div></div>';
     }
     return '<div class="plCartao">'+cab+
       '<div class="plSug"><h5>Folha para imprimir</h5><b>'+escH(sug.ativ.nome)+'</b>'+
@@ -5599,8 +6266,17 @@ function tique(){
     : reta ? "Falta menos de um minuto para liberar o encerramento."
     : "";
 }
+/* jogos liberados para cada estudante: sem escolha, todos. No aparelho do estudante, a lista vem do tablet do AEE */
+function jogosDoEst(nome, turma){
+  if(typeof papelAtual==="function" && papelAtual()==="est"){ const p=papelInfo()||{}; return Array.isArray(p.jogos)? p.jogos : null; }
+  const a=(cfg.estudantes||[]).find(x=>x.nome===nome && (x.turma||"")===(turma||""));
+  return a && Array.isArray(a.jogos)? a.jogos : null;
+}
 function pintarJogos(){
-  $("#gradeJogos").innerHTML=JOGOS.map((j,i)=>{
+  const lib=sessao? jogosDoEst(sessao.estudante, sessao.turma) : null;
+  const vis=JOGOS.map((j,i)=>[j,i]).filter(([j])=>!lib || lib.includes(j.nome));
+  if(!vis.length){ $("#gradeJogos").innerHTML='<div class="vazio">Nenhum jogo liberado para este estudante. No menu do estudante, toque em Jogos do estudante.</div>'; return; }
+  $("#gradeJogos").innerHTML=vis.map(([j,i])=>{
     const a=sessao && sessao.atividades[j.nome];
     return '<button class="cartaoJogo" data-i="'+i+'" style="--c:'+j.cor+'" title="'+j.rel+'">'+
       '<span class="simbolo">'+j.icone+'</span>'+
@@ -5854,12 +6530,15 @@ function pintarRelatorio(s){
   $("#relTabela").style.display = s.semTablet? "none" : "";
   $("#relSemTab").innerHTML="";
   if(s.semTablet){
-    $("#relCabeca").innerHTML=relCabecalho(s, "atendimento off-line"+(s.convidado? " · estudante convidado" : ""));
+    $("#relCabeca").innerHTML=relCabecalho(s, (s.portfolio? "registro do Portfólio" : "atendimento off-line")+(s.convidado? " · estudante convidado" : ""));
     $("#relResumo").innerHTML=
       relQuadro("⏱", Math.max(1,Math.round(dur/60000))+" min", "Duração", "")+
       relQuadro("📝", (s.itens||[]).length, "Atividades", "")+
-      relQuadro("📷", (s.fotos||[]).length, "Fotos", "");
-    $("#relSemTab").innerHTML='<div class="relLista">'+((s.itens||[]).map(x=>
+      (s.anexos!=null? relQuadro("📎", s.anexos, "Anexos", "") : relQuadro("📷", (s.fotos||[]).length, "Fotos", ""));
+    const pfLin=(r,v)=>v? '<div class="relItem"><b>'+escH(v)+'</b><span>'+escH(r)+'</span></div>' : '';
+    $("#relSemTab").innerHTML=((s.metas&&s.metas.length)||s.part||s.onde? '<div class="relLista">'+
+        pfLin(s.metas&&s.metas.length>1? "Objetivos trabalhados" : "Objetivo trabalhado", (s.metas||[]).join("; "))+pfLin("Participação", s.part)+pfLin("Onde", s.onde)+'</div>' : '')+
+      '<div class="relLista">'+((s.itens||[]).map(x=>
       '<div class="relItem"><b>'+escH(x.nome)+'</b><span>'+escH(x.area||"")+(x.part? ' · '+escH(x.part) : '')+'</span></div>').join("")
       || '<div class="vazio">Nenhuma atividade marcada.</div>')+'</div>'+
       (s.obs? '<p class="relObs">'+escH(s.obs)+'</p>' : '')+
@@ -6003,7 +6682,7 @@ function gerarPdfSemTablet(s){
   d.selo("Documento nº "+CODIGO);
   cabecalhoInst(d, INST);
   d.texto("Registro de atendimento",{tam:16,negrito:true,cor:TINTA,depois:2});
-  d.texto("Atendimento realizado com atividades pedagógicas, sem o uso do tablet.",{tam:8.6,cor:CINZA,depois:10});
+  d.texto(s.portfolio? "Atividades pedagógicas registradas no Portfólio do estudante." : "Atendimento realizado com atividades pedagógicas, sem o uso do tablet.",{tam:8.6,cor:CINZA,depois:10});
 
   const meia=U/2;
   d.ficha(fichaAtendimento(s, Math.max(1, Math.round((s.fim-s.inicio)/60000))+" min", CODIGO));
@@ -6013,6 +6692,12 @@ function gerarPdfSemTablet(s){
             {tam:8.4,negrito:true,cor:ROXO,depois:2});
   }
 
+  if((s.metas&&s.metas.length) || s.part || s.onde){
+    d.pular(4);
+    const lin=(r,v)=>{ if(v) d.texto(r+": "+v,{tam:9.2,cor:TINTA,entre:1.4,depois:2}); };
+    lin(s.metas&&s.metas.length>1? "Objetivos trabalhados" : "Objetivo trabalhado", (s.metas||[]).join("; "));
+    lin("Participação", s.part); lin("Onde", s.onde);
+  }
   const itens=s.itens||[];
   d.secao("Atividades realizadas");
   if(itens.length){
@@ -8264,9 +8949,8 @@ const AUTO = (()=>{
 /* ================= 7 · área do professor ================= */
 const AREA = (()=>{
   const CH_PIN="aee_pin", CH_FICHAS="aee_fichas", CH_PROF="aee_area_prof";
-  const TRAVA_FORA = 5*60*1000;      // fora do aplicativo por mais que isso, pede a senha de novo
   let aberta=false, aluno=null, ficha=null, pdf=null;
-  let modoPin="entrar", erros=0, travadoAte=0, saiuEm=0, tSalvar=null, pinDaVez="";
+  let modoPin="entrar", erros=0, travadoAte=0, tSalvar=null, pinDaVez="", depoisPin=null;
 
   const esc = t => String(t==null?"":t).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -8295,10 +8979,10 @@ const AREA = (()=>{
     $("#pin1").value=""; $("#pin2").value="";
     $("#pin2").style.display = criar? "" : "none";
     $("#pinEsqueci").style.display = criar? "none" : "";
-    $("#pinTit").textContent = modo==="criar" ? "Crie a senha da Área do professor"
-                             : modo==="trocar" ? "Nova senha" : "Área do professor";
+    $("#pinTit").textContent = modo==="criar" ? "Crie a senha das cópias de segurança"
+                             : modo==="trocar" ? "Nova senha das cópias" : "Senha das cópias de segurança";
     $("#pinTxt").textContent = criar
-      ? "Escolha 4 números e digite duas vezes. A senha protege as fichas dos estudantes neste tablet. Guarde-a em lugar seguro."
+      ? "Escolha 4 números e digite duas vezes. A cópia de segurança sai cifrada e só abre com esta senha. Guarde-a em lugar seguro."
       : "Digite a senha de 4 números.";
     $("#pin1").placeholder = criar? "nova senha" : "senha";
     $("#pin2").placeholder = "repita a senha";
@@ -8314,7 +8998,8 @@ const AREA = (()=>{
       if(a!==b){ $("#pin2").value=""; return erroPin("As duas senhas não são iguais. Digite de novo."); }
       try{ definirPin(a); pinDaVez=a; }catch(e){ return erroPin("Não consegui guardar a senha neste aparelho."); }
       $("#veuPin").classList.remove("on");
-      if(modoPin==="criar") entrar(); else recado("Senha trocada.");
+      const f=depoisPin; depoisPin=null;
+      if(f) f(); else recado(modoPin==="criar"? "Senha criada." : "Senha trocada. As próximas cópias saem com ela.");
       return;
     }
     if(Date.now()<travadoAte)
@@ -8326,7 +9011,7 @@ const AREA = (()=>{
     erroPin("Senha errada. Tente de novo.");
   }
   $("#pinOk").onclick=okPin;
-  $("#pinCancela").onclick=()=>$("#veuPin").classList.remove("on");
+  $("#pinCancela").onclick=()=>{ depoisPin=null; $("#veuPin").classList.remove("on"); };
   ["#pin1","#pin2"].forEach(s=>{
     $(s).addEventListener("input", e=>{ e.target.value=e.target.value.replace(/\D/g,"").slice(0,4);
       if(modoPin==="entrar" && e.target.value.length===4) okPin(); });
@@ -8357,7 +9042,8 @@ const AREA = (()=>{
   }
 
   /* ---------- entrar e sair ---------- */
-  function pedir(){ abrirPin(lerPin()? "entrar" : "criar"); }
+  /* a Área AEE/SRM abre direto: quem protege os dados agora é a conta do professor */
+  function pedir(){ entrar(); }
   function entrar(){ aberta=true; $("#apBusca").value="";
     const ja=estudanteEscolhido && cfg.estudantes.find(a=>norm(a.nome)===norm(estudanteEscolhido.nome) && norm(a.turma)===norm(estudanteEscolhido.turma));
     if(ja) aluno=ja;
@@ -8721,7 +9407,7 @@ const AREA = (()=>{
   }
 
   /* ---------- cópia de segurança ---------- */
-  const CHAVES_COPIA=["aee_cfg","aee_sessoes","aee_fichas","aee_arquivo","aee_fichas_feitas","aee_sug_ocultas","aee_area_lembrar","aee_area_prof","aee_diario","aee_ocorrencias","aee_quadro","aee_pdt","aee_visitas","aee_oficios","aee_anotacoes","aee_pei","aee_relsala","aee_sugestoes","aee_pei_info","aee_eventos"];
+  const CHAVES_COPIA=["aee_cfg","aee_sessoes","aee_fichas","aee_arquivo","aee_fichas_feitas","aee_sug_ocultas","aee_area_lembrar","aee_area_prof","aee_diario","aee_ocorrencias","aee_quadro","aee_pdt","aee_visitas","aee_oficios","aee_anotacoes","aee_pei","aee_relsala","aee_sugestoes","aee_pei_info","aee_eventos","aee_portfolio","aee_compartilhar"];
   function pintarCopia(){
     const ult=+localStorage.getItem(CH_COPIA)||0, mud=+localStorage.getItem(CH_MUDOU)||0;
     $("#apUltima").innerHTML = ult ? "Última cópia: <b>"+dataBR(ult)+", às "+horaBR(ult)+"</b>."
@@ -8761,11 +9447,14 @@ const AREA = (()=>{
   }
   async function fazerCopia(){
     if(temCifra() && !pinDaVez){
-      pedirSenha("Senha da cópia", "Digite a senha da Área do professor. A cópia sai cifrada e só abre com ela.",
+      if(!lerPin()){ depoisPin=fazerCopia; abrirPin("criar"); return; }
+      pedirSenha("Senha da cópia", "Digite a senha das cópias de segurança. A cópia sai cifrada e só abre com ela.",
         async s=>{ if(!confere(s)) return false; pinDaVez=s; fazerCopia(); return true; });
       return;
     }
     const dados={}; CHAVES_COPIA.forEach(k=>{ const v=localStorage.getItem(k); if(v!=null) dados[k]=v; });
+    /* as fotos e os arquivos do Portfólio ficam fora do localStorage: entram na cópia à parte */
+    try{ const M=await window.PORTFOLIO.midiaParaCopia(); if(Object.keys(M).length) dados.aee_portfolio_midia=JSON.stringify(M); }catch(e){}
     let txt;
     if(temCifra()){
       try{ const c=await cifrarCopia(JSON.stringify(dados), pinDaVez);
@@ -8797,7 +9486,7 @@ const AREA = (()=>{
       const abrir=async s=>{ try{ const D=JSON.parse(await decifrarCopia(c, s)); c=Object.assign({}, c, {dados:D}); return true; }catch(e){ return false; } };
       const seguir=()=>restaurarCopia(c);
       if(pinDaVez && await abrir(pinDaVez)){ seguir(); return; }
-      pedirSenha("Cópia cifrada", "Digite a senha da Área do professor que valia quando a cópia foi feita.", async s=>{ const ok=await abrir(s); if(ok) setTimeout(seguir, 50); return ok; });
+      pedirSenha("Cópia cifrada", "Digite a senha das cópias de segurança que valia quando a cópia foi feita.", async s=>{ const ok=await abrir(s); if(ok) setTimeout(seguir, 50); return ok; });
       return;
     }
     restaurarCopia(c);
@@ -8858,7 +9547,7 @@ const AREA = (()=>{
       if(i<0) q1.push(x); else if((x.atualizada||0)>(q1[i].atualizada||0)) q1[i]=x; });
     gravarOcor(q1);
     /* levantamentos do PDT, visitas e ofícios: mesma regra das ocorrências */
-    [["aee_pdt"],["aee_visitas"],["aee_oficios"],["aee_pei"],["aee_relsala"],["aee_sugestoes"],["aee_pei_info"],["aee_eventos"]].forEach(([ch])=>{
+    [["aee_pdt"],["aee_visitas"],["aee_oficios"],["aee_pei"],["aee_relsala"],["aee_sugestoes"],["aee_pei_info"],["aee_eventos"],["aee_portfolio"]].forEach(([ch])=>{
       const r1=(()=>{ try{ const v=JSON.parse(localStorage.getItem(ch)||"[]"); return Array.isArray(v)? v : []; }catch(e){ return []; } })();
       const r2=J(ch);
       if(!Array.isArray(r2)) return;
@@ -8879,6 +9568,8 @@ const AREA = (()=>{
         if(i<0) d1[k].push(x); else if(!d1[k][i].status && x.status) d1[k][i]=x; });
     });
     gravarJSON("aee_diario", d1);
+    try{ if(D.aee_portfolio_midia && window.PORTFOLIO) PORTFOLIO.restaurarMidia(J("aee_portfolio_midia")); }catch(e){}
+    try{ if(D.aee_compartilhar && !localStorage.getItem("aee_compartilhar")) localStorage.setItem("aee_compartilhar", D.aee_compartilhar); }catch(e){}
     /* anotações da tela inicial: fica a mais recente */
     try{ const an1=JSON.parse(localStorage.getItem("aee_anotacoes")||"null"), an2=J("aee_anotacoes");
       /* sincronização: se os dois aparelhos escreveram depois da última vez, as duas anotações ficam, a mais antiga em cima */
@@ -9716,9 +10407,9 @@ const AREA = (()=>{
   };
 
   /* ---------- botões da área ---------- */
-  $("#bArea").onclick=pedir;
+  $("#bArea").onclick=entrar;
   $("#apSair").onclick=sair;
-  $("#apTrocar").onclick=()=>abrirPin("trocar");
+  $("#apTrocar").onclick=()=>abrirPin(lerPin()? "trocar" : "criar");
   $("#apAvisar") && ($("#apAvisar").onclick=async()=>{
     const r=await avisarNoTablet(true);
     recado(r==="ok"      ? "Pronto: os avisos aparecem na barra do tablet quando você fechar o aplicativo."
@@ -9727,11 +10418,8 @@ const AREA = (()=>{
          : "Não consegui ligar os avisos agora.");
   });
 
-  /* fora do aplicativo por muito tempo: volta a pedir a senha */
-  addEventListener("visibilitychange", ()=>{
-    if(document.hidden){ saiuEm=Date.now(); if(ficha) salvarAgora(); return; }
-    if(aberta && saiuEm && Date.now()-saiuEm>TRAVA_FORA) sair();
-  });
+  /* saindo do aplicativo, a ficha aberta fica salva */
+  addEventListener("visibilitychange", ()=>{ if(document.hidden && ficha) salvarAgora(); });
 
 
   /* =====================================================================
@@ -12320,7 +13008,7 @@ const AREA = (()=>{
   function contarAvisosNaCapa(){
     const b=$("#bArea"); if(!b) return;
     let n=0; try{ n=listaAvisos().length; }catch(e){}
-    b.innerHTML = "📋 Área do professor" + (n? ' <span class="conta">'+n+'</span>' : "");
+    b.innerHTML = "📋 Área AEE/SRM" + (n? ' <span class="conta">'+n+'</span>' : "");
     /* o mesmo número aparece no botão do menu e no item da Área do professor */
     document.querySelectorAll(".btnMenuApp").forEach(m=>{ if(n) m.dataset.n=n>9?"9+":String(n); else delete m.dataset.n; });
     const it=document.querySelector('#veuMenu [data-ir="area"]');
@@ -12565,7 +13253,7 @@ function virarAjuda(p){
   let b=[...cx.children].find(x=>x.matches && x.matches(".q.canto"));
   if(!b){ b=document.createElement("button"); b.type="button"; b.className="q canto"; b.textContent="?"; b.setAttribute("aria-label","Explicação");
     b.dataset.q=""; cx.classList.add("temQ"); cx.insertBefore(b, cx.firstChild); }
-  if(!b.dataset.q.includes(txt)) b.dataset.q=(b.dataset.q? b.dataset.q+" " : "")+txt;
+  if(!b.dataset.q.includes(txt)) b.dataset.q=(b.dataset.q? b.dataset.q+"\n" : "")+txt;
   if(p.classList.contains("apAtencao")) b.classList.add("atencao");
   const pai=p.parentElement; p.remove();
   if(pai && pai.classList.contains("caixa") && !pai.querySelector(":scope > :not(.q)")) pai.remove();
@@ -12576,6 +13264,17 @@ new MutationObserver(ms=>{ for(const m of ms) for(const n of m.addedNodes){
   if(n.nodeType!==1) continue;
   if(n.matches(AJUDA_SEL)) virarAjuda(n); else if(n.querySelector(AJUDA_SEL)) varrerAjudas(n); } })
   .observe(document.body, {childList:true, subtree:true});
+/* explicação longa em parágrafos curtos: quebra nas linhas marcadas e, se ainda ficar grande, a cada duas ou três frases */
+function paragrafosAjuda(txt){
+  const out=[];
+  String(txt||"").split(/\n+/).map(s=>s.trim()).filter(Boolean).forEach(bl=>{
+    if(bl.length<=230){ out.push(bl); return; }
+    const fr=bl.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9"“(])/); let atual="";
+    fr.forEach(f=>{ if(atual && (atual+" "+f).length>200){ out.push(atual); atual=f; } else atual = atual? atual+" "+f : f; });
+    if(atual) out.push(atual);
+  });
+  return out.length? out : [String(txt||"")];
+}
 (()=>{
   const balao=document.createElement("div"); balao.id="balaoQ"; balao.setAttribute("role","status");
   document.body.appendChild(balao);
@@ -12586,14 +13285,16 @@ new MutationObserver(ms=>{ for(const m of ms) for(const n of m.addedNodes){
     if(!b){ fecha(); return; }
     e.preventDefault(); e.stopPropagation();
     if(balao.classList.contains("on") && balao.dataset.de===b.dataset.q){ fecha(); return; }
-    balao.textContent=b.dataset.q; balao.dataset.de=b.dataset.q;
+    balao.replaceChildren(...paragrafosAjuda(b.dataset.q).map(t=>{ const p=document.createElement("p"); p.textContent=t; return p; }));
+    balao.dataset.de=b.dataset.q;
     balao.classList.toggle("atencao", b.classList.contains("atencao"));
-    const w=Math.min(340, innerWidth-24); balao.style.width=w+"px";
-    balao.classList.add("on");
-    const r=b.getBoundingClientRect(), h=balao.offsetHeight;
-    balao.style.left=Math.min(Math.max(12, r.left+r.width/2-w/2), innerWidth-w-12)+"px";
-    let y=r.bottom+8; if(y+h>innerHeight-8) y=Math.max(8, r.top-h-8);
-    balao.style.top=y+"px";
+    const w=Math.min(b.dataset.q.length>260? 400 : 340, innerWidth-24); balao.style.width=w+"px";
+    balao.classList.remove("acima","abaixo"); balao.classList.add("on");
+    const r=b.getBoundingClientRect(), h=balao.offsetHeight, x=Math.min(Math.max(12, r.left+r.width/2-w/2), innerWidth-w-12);
+    balao.style.left=x+"px";
+    let y=r.bottom+10, lado="abaixo"; if(y+h>innerHeight-8){ y=Math.max(8, r.top-h-10); lado="acima"; }
+    balao.style.top=y+"px"; balao.classList.add(lado);
+    balao.style.setProperty("--setaX", Math.min(Math.max(18, r.left+r.width/2-x), w-18)+"px");
     clearTimeout(t); t=setTimeout(fecha, Math.min(14000, 3500+b.dataset.q.length*45));
   }, true);
   addEventListener("scroll", fecha, {passive:true});
@@ -12739,7 +13440,33 @@ function vinculoDe(id){ return vinculos()[id] || null; }
 
   /* ---------------- pedidos de mão dupla (aparelho do estudante ou do PDT → tablet do AEE) ---------------- */
   const pend={}; let fila=Promise.resolve();
+  const pelaNet=()=>!!(papelInfo()||{}).net;
+  /* professor da turma com código do AEE: lê a área dele no servidor e deixa os envios na caixa de entrada do AEE */
+  async function pedirNet(obj){
+    const p=papelInfo()||{};
+    if(!window.COMP || !COMP.servidorAtivo()) return {st:"sem"};
+    if(navigator.onLine===false) return {st:"rede"};
+    try{
+      if(obj.tipo==="quem" || obj.tipo==="turma"){
+        const d=await COMP.lerDoc(p.net); if(!d) return {st:"ok", r:{ok:false, erro:"sem-vinculo"}};
+        let D=null; try{ D=JSON.parse(COMP.campo(d,"dados")||"null"); }catch(x){}
+        if(!D || !D.quem || !D.turma) return {st:"ok", r:{ok:false, erro:"sem-vinculo"}};
+        const q=D.quem, p2=papelInfo()||{};
+        if(p2.net===p.net){ Object.assign(p2, {turma:q.turma||p2.turma, turmas:q.turmasPdt||p2.turmas, disciplinas:q.disciplinas||[], nome:q.nome||p2.nome, sexo:q.sexo||""}); gravarPapel(p2); }
+        return {st:"ok", r: obj.tipo==="quem"? q : D.turma};
+      }
+      if(["pei","relsala","sugestao","levantamento"].includes(obj.tipo)){
+        let r; try{ r=await fetch(COMP.BASE()+p.net+"/envios?key="+encodeURIComponent(SERVIDOR.apiKey), {method:"POST", headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({fields:{pedido:{stringValue:JSON.stringify(Object.assign({app:"AEE-papel", versao:1}, obj))}, em:{integerValue:String(Date.now())}}})}); }
+        catch(x){ return {st:"rede"}; }
+        if(r.status===403 || r.status===404) return {st:"ok", r:{ok:false, erro:"sem-vinculo"}};
+        return r.ok? {st:"ok", r:{ok:true}} : {st:"erro"};
+      }
+      return {st:"ok", r:{ok:false, erro:"pedido"}};
+    }catch(x){ return {st: x && x.cod==="SEM_INTERNET"? "rede" : "erro"}; }
+  }
   function pedir(obj){
+    if(pelaNet()) return fila = fila.then(()=>pedirNet(obj));
     return fila = fila.then(()=>new Promise(res=>{
       const p=papelInfo(); if(!p || !p.aee || !temRede()){ res({st:"sem"}); return; }
       let req=""; try{ req=AndroidAEE.syncEnviar(p.aee, JSON.stringify(Object.assign({app:"AEE-papel", versao:1}, obj))); }catch(e){ res({st:"erro"}); return; }
@@ -12751,7 +13478,10 @@ function vinculoDe(id){ return vinculos()[id] || null; }
     let r=null; if(st==="ok"){ try{ r=JSON.parse(AndroidAEE.syncPegar(req)||"null"); }catch(e){} }
     res({st, r}); return true;
   };
-  const msgRede=st=> st==="rede"? "Não encontrei o tablet do AEE. Os dois aparelhos precisam estar no mesmo Wi-Fi, com o aplicativo aberto."
+  const msgRede=st=> pelaNet()? (st==="rede"? "Sem internet agora. O que você fizer fica guardado neste aparelho e vai sozinho depois."
+      : st==="desconhecido"? "O professor do AEE desligou ou trocou este código. Peça o código novo a ele."
+      : st==="sem"? "Isto funciona no aplicativo instalado." : "Não deu para falar com o servidor agora.")
+    : st==="rede"? "Não encontrei o tablet do AEE. Os dois aparelhos precisam estar no mesmo Wi-Fi, com o aplicativo aberto."
     : st==="ocupado"? "O tablet do AEE está ocupado. Tente de novo em instantes."
     : st==="desconhecido"||st==="negado"? "O tablet do AEE não reconheceu este aparelho. Peça um novo código ao professor do AEE."
     : "Não deu para falar com o tablet do AEE agora.";
@@ -12761,7 +13491,7 @@ function vinculoDe(id){ return vinculos()[id] || null; }
   function abrirCodigo(v){
     if(!temRede()){ recado("A ligação com outros aparelhos funciona no aplicativo instalado (APK)."); return; }
     pendente=Object.assign({}, v);
-    $("#vcTitulo").textContent = v.papel==="est" ? "Aparelho de "+nomeBonito(v.nome) : "Professor(a) da turma "+v.turma;
+    $("#vcTitulo").textContent = v.papel==="est" ? "Acesso de "+nomeBonito(v.nome) : "Professor(a) da turma "+v.turma;
     $("#vcQuem").textContent = v.papel==="est" ? "Abra o aplicativo no aparelho do estudante, toque em Sou estudante e digite:"
       : "Abra o aplicativo no aparelho de "+nomeBonito(v.pdt)+", toque em Professor(a) da turma e digite:";
     $("#vcRec").textContent=""; $("#vcRec").className="sincRec";
@@ -12825,7 +13555,7 @@ function vinculoDe(id){ return vinculos()[id] || null; }
       if(c.tipo==="quem"){
         if(v.papel==="est"){ const a=acharEst(v.nome, v.turma)||{nome:v.nome, turma:v.turma};
           return R({ok:true, papel:"est", nome:a.nome, turma:a.turma||"", curto:nomeCurto(a)||nomeBonito(a.nome).split(" ")[0],
-                    prof:nomeBonito((cfg.professores||[])[0]||""), nasc:a.nasc||""}); }
+                    prof:nomeBonito((cfg.professores||[])[0]||""), nasc:a.nasc||"", jogos:Array.isArray(a.jogos)? a.jogos : null}); }
         return R(quemPdt(v));
       }
       if(v.papel==="pdt" && c.tipo==="cadastro"){
@@ -12878,7 +13608,7 @@ function vinculoDe(id){ return vinculos()[id] || null; }
     const ids=Object.keys(V);
     cx.innerHTML = ids.length ? '<table class="tbLig"><thead><tr><th>Perfil</th><th>Nome</th><th>Turma</th><th class="s">Última conversa</th><th class="x"></th></tr></thead><tbody>'+
       ids.map(id=>{ const v=V[id], p=vis[id]||{};
-        return '<tr><td>'+(v.papel==="est"? "Estudante" : "PDT")+'</td><td>'+escH(v.papel==="est"? nomeBonito(v.nome) : v.pdt? nomeBonito(v.pdt) : "Aguardando o cadastro")+'</td>'+
+        return '<tr><td>'+(v.papel==="est"? "Estudante" : v.net? "PDT (internet)" : "PDT")+'</td><td>'+escH(v.papel==="est"? nomeBonito(v.nome) : v.pdt? nomeBonito(v.pdt) : "Aguardando o cadastro")+'</td>'+
           '<td>'+escH((Array.isArray(v.turmas)&&v.turmas.length? v.turmas : [v.turma||""]).join(", "))+'</td><td class="s">'+(p.ultimo? dataBR(p.ultimo)+", "+horaBR(p.ultimo) : "—")+'</td>'+
           '<td class="x"><button type="button" class="x estX" style="position:static" data-vcx="'+escH(id)+'" aria-label="Desligar este aparelho">✕</button></td></tr>'; }).join("")+'</tbody></table>'
       : '<div class="vazio">Nenhum aparelho de estudante ou de professor da turma ligado.</div>';
@@ -12896,6 +13626,7 @@ function vinculoDe(id){ return vinculos()[id] || null; }
   function irLigar(papel){
     modoLigar=papel;
     $("#lgTitulo").textContent = papel==="est"? "Sou estudante" : "Professor(a) da turma";
+    $("#lgNetG").hidden = papel!=="pdt";
     $("#lgCod").value=""; $("#lgEnd").value=""; $("#lgRec").textContent=""; $("#lgRec").className="sincRec";
     $("#lgEntrar").disabled=false;
     mostrar("telaLigar"); setTimeout(()=>{ try{ $("#lgCod").focus(); }catch(e){} }, 80);
@@ -12914,7 +13645,7 @@ function vinculoDe(id){ return vinculos()[id] || null; }
         gravarPapel({papel:modoLigar}); try{ AndroidAEE.syncEsquecer(id); }catch(e){}
         lgRec(r && r.ok && r.papel!==modoLigar ? "Este código foi feito para outro perfil. Peça um novo código ao professor do AEE." : msgRede(st), "erro"); return; }
       const p=Object.assign({papel:modoLigar, aee:id, aparelhoAee:nome||"", desde:Date.now()}, r.papel==="est"
-        ? {nome:r.nome, turma:r.turma, curto:r.curto, prof:r.prof, nasc:r.nasc||""} : {turma:r.turma, nome:r.nome, sexo:r.sexo});
+        ? {nome:r.nome, turma:r.turma, curto:r.curto, prof:r.prof, nasc:r.nasc||"", jogos:Array.isArray(r.jogos)? r.jogos : null} : {turma:r.turma, nome:r.nome, sexo:r.sexo});
       delete p.ok; gravarPapel(p); modoLigar="";
       if(r.papel==="pdt" && !r.cadastrado){ abrirCadastro(r); return; }
       iniciarPapel();
@@ -12929,12 +13660,16 @@ function vinculoDe(id){ return vinculos()[id] || null; }
     try{ AndroidAEE.syncParear(c, $("#lgEnd").value.trim()); }catch(e){ $("#lgEntrar").disabled=false; lgRec("Não deu para procurar agora.","erro"); }
   };
   $("#lgCod").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); $("#lgEntrar").click(); } });
+  $("#lgNet").onclick=()=>{ modoLigar=""; LEITURA.pedirCodigo("pdt"); };
+  window.__aeeIrLigar=irLigar;
   $("#lgVoltar").onclick=()=>{ modoLigar=""; gravarPapel(null); try{ localStorage.removeItem(CH_PAPEL); }catch(e){} iniciarPapel(); };
 
   /* ---------- escolha do perfil ---------- */
-  document.querySelectorAll("#telaPapel [data-papel]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#telaPapel [data-papel]").forEach(b=>b.onclick=ev=>{
+    if(ev && ev.target.closest(".q")) return;
     const p=b.dataset.papel;
     if(p==="aee"){ gravarPapel({papel:"aee", desde:Date.now()}); iniciarPapel(); return; }
+    if(p==="fam" || p==="ges"){ LEITURA.pedirCodigo(p); return; }
     if(!temRede()){ const r=$("#ppRec"); r.textContent="Este perfil funciona no aplicativo instalado no tablet ou no celular."; r.className="sincRec erro"; return; }
     irLigar(p);
   });
@@ -12965,7 +13700,7 @@ function vinculoDe(id){ return vinculos()[id] || null; }
   $("#eaSair").onclick=()=>{
     const b=$("#eaSair");
     if(b.dataset.conf!=="1"){ b.dataset.conf="1"; b.textContent="Toque de novo para desligar este aparelho"; setTimeout(()=>{ b.dataset.conf=""; pintarEstApp(); },4000); return; }
-    const p=papelInfo()||{}; try{ if(p.aee) AndroidAEE.syncEsquecer(p.aee); }catch(e){}
+    const p=papelInfo()||{}; try{ if(p.aee && !p.net) AndroidAEE.syncEsquecer(p.aee); }catch(e){}
     try{ localStorage.removeItem(CH_PAPEL); localStorage.removeItem("aee_cfg"); }catch(e){}
     cfg.estudantes=[]; cfg.professores=[]; iniciarPapel();
   };
@@ -12995,7 +13730,18 @@ function vinculoDe(id){ return vinculos()[id] || null; }
       if($("#telaEstApp").classList.contains("on")) pintarEstApp(avisar? "Suas atividades ficaram guardadas e vão quando o tablet do AEE estiver no mesmo Wi-Fi." : "");
     });
   }
+  /* o tablet do AEE pode ter mudado os jogos liberados: confere quando o aplicativo abre */
+  function conferirEst(){
+    if(papelAtual()!=="est" || !temRede()) return;
+    pedir({tipo:"quem"}).then(({st, r})=>{
+      if(st!=="ok" || !r || !r.ok || r.papel!=="est") return;
+      const p=papelInfo()||{}; if(p.papel!=="est") return;
+      p.jogos=Array.isArray(r.jogos)? r.jogos : null; if(r.curto) p.curto=r.curto; gravarPapel(p);
+      if(sessao && $("#telaMenu").classList.contains("on")) pintarJogos();
+    });
+  }
   setInterval(()=>{ if(!document.hidden) enviarFila(false); }, 60000);
+  document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) setTimeout(conferirEst, 2500); });
   document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) setTimeout(()=>enviarFila(false), 2000); });
 
   /* ---------- professor da turma (professor de sala) ---------- */
@@ -13132,13 +13878,14 @@ function vinculoDe(id){ return vinculos()[id] || null; }
   function pintarStatus(){
     const n=pendentes().length, el=$("#pdRec"), s2=$("#peSalvo");
     let t, cls="";
-    if(sincronizando) t="Sincronizando com o tablet do AEE…";
+    const alvo=pelaNet()? "o AEE" : "o tablet do AEE";
+    if(sincronizando) t="Sincronizando com "+alvo+"…";
     else if(falha){ t=msgRede(falha)+(n? " "+(n===1? "Uma alteração está guardada" : n+" alterações estão guardadas")+" neste aparelho." : ""); cls="erro"; }
-    else if(n) t=(n===1? "Uma alteração" : n+" alterações")+" esperando para ir ao tablet do AEE.";
-    else if(ultimaSinc){ t="Sincronizado com o tablet do AEE às "+horaBR(ultimaSinc)+"."; cls="ok"; }
+    else if(n) t=(n===1? "Uma alteração" : n+" alterações")+" esperando para ir a"+alvo.slice(1)+".";
+    else if(ultimaSinc){ t="Sincronizado com "+alvo+" às "+horaBR(ultimaSinc)+"."; cls="ok"; }
     else t="";
     if(el){ el.textContent=t; el.className="sincRec"+(cls? " "+cls : ""); }
-    if(s2){ s2.textContent= n? "Guardado neste aparelho. Vai para o tablet do AEE sozinho." : ultimaSinc? "✓ Sincronizado às "+horaBR(ultimaSinc) : ""; }
+    if(s2){ s2.textContent= n? "Guardado neste aparelho. Vai para "+alvo+" sozinho." : ultimaSinc? "✓ Sincronizado às "+horaBR(ultimaSinc) : ""; }
   }
   async function sincronizar(){
     const p=papelInfo(); if(!p || p.papel!=="pdt" || !p.aee || !p.turma) return;
@@ -13160,7 +13907,7 @@ function vinculoDe(id){ return vinculos()[id] || null; }
     if(!falha){
       const {st, r}=await pedir({tipo:"turma"});
       if(st==="ok" && r && r.ok){ turmaD=r; papelGravarJ(CH_TCACHE, r); ultimaSinc=Date.now(); juntarDoAee(); }
-      else if(r && r.erro==="sem-cadastro"){ sincronizando=false; abrirCadastro(null); return; }
+      else if(r && r.erro==="sem-cadastro" && !pelaNet()){ sincronizando=false; abrirCadastro(null); return; }
       else falha = r && r.erro==="sem-vinculo"? "desconhecido" : st;
     }
     sincronizando=false; pintarStatus();
@@ -13191,7 +13938,8 @@ function vinculoDe(id){ return vinculos()[id] || null; }
     $("#pdQuem").textContent=tratamento()+" "+nomeBonito(p.nome||"")+(minhasDisc().length? " · "+minhasDisc().join(", ") : "");
     $("#pdTurma").textContent= T.length>1? "Minhas turmas" : "Turma "+(T[0]||"");
     const cx=$("#pdLista");
-    if(!turmaD){ cx.innerHTML='<div class="iosGrupo"><div class="vazio">A turma aparece quando este aparelho e o tablet do AEE estiverem no mesmo Wi-Fi.</div></div>'; pintarStatus(); return; }
+    $("#pdTrocar").hidden=pelaNet();
+    if(!turmaD){ cx.innerHTML='<div class="iosGrupo"><div class="vazio">'+(pelaNet()? "A turma aparece quando o professor do AEE atualizar a sua área." : "A turma aparece quando este aparelho e o tablet do AEE estiverem no mesmo Wi-Fi.")+'</div></div>'; pintarStatus(); return; }
     const L=turmaD.estudantes||[], porT={};
     L.forEach((a,i)=>{ (porT[a.turma]=porT[a.turma]||[]).push(i); });
     const st=(r,h)=>'<span>'+r+' '+h+'</span>';
@@ -13374,7 +14122,7 @@ function vinculoDe(id){ return vinculos()[id] || null; }
   $("#pdSair").onclick=()=>{
     const b=$("#pdSair");
     if(b.dataset.conf!=="1"){ b.dataset.conf="1"; b.textContent="Toque de novo para desligar"; setTimeout(()=>{ b.dataset.conf=""; b.textContent="Desligar este aparelho"; },4000); return; }
-    const p=papelInfo()||{}; try{ if(p.aee) AndroidAEE.syncEsquecer(p.aee); }catch(e){}
+    const p=papelInfo()||{}; try{ if(p.aee && !p.net) AndroidAEE.syncEsquecer(p.aee); }catch(e){}
     try{ localStorage.removeItem(CH_PAPEL); localStorage.removeItem(CH_ITENS); localStorage.removeItem(CH_TCACHE); localStorage.removeItem("aee_pdt_rascunhos"); }catch(e){}
     turmaD=null; iniciarPapel();
   };
@@ -13386,25 +14134,29 @@ function vinculoDe(id){ return vinculos()[id] || null; }
     if(!p && temDados()){ p={papel:"aee", desde:Date.now()}; gravarPapel(p); }
     document.body.classList.toggle("papelEst", !!p && p.papel==="est");
     document.body.classList.toggle("papelPdt", !!p && p.papel==="pdt");
+    document.body.classList.toggle("papelFam", !!p && p.papel==="fam");
+    document.body.classList.toggle("papelGes", !!p && p.papel==="ges");
     document.body.classList.toggle("papelEscolha", !p);
     if(!p && window.CONTA && CONTA.ativo()){ CONTA.abrirLogin("entrar"); return; }
     if(!p){ $("#ppRec").textContent=""; mostrar("telaPapel"); return; }
     if(p.papel==="aee"){
       if(window.CONTA && CONTA.precisa()){ CONTA.abrirLogin("entrar"); return; }
       if(!$("#telaProf").classList.contains("on") && !sessao) mostrar("telaProf"); try{ pintarCapa(); }catch(e){}
-      if(window.CONTA && CONTA.ativo()){ CONTA.aplicarProf(); setTimeout(()=>CONTA.conferir(), 3000); }
+      if(window.CONTA && CONTA.ativo()){ CONTA.aplicarProf(); setTimeout(()=>CONTA.conferir(), 3000); setTimeout(()=>{ try{ COMP.autoAtualizar(); }catch(x){} }, 9000); }
       setTimeout(()=>{ try{ tutorialTalvez(); }catch(x){} }, 900);
       return; }
+    if(p.papel==="fam" || p.papel==="ges"){ LEITURA.abrir(); return; }
     if(!p.aee){ irLigar(p.papel); return; }
     if(p.papel==="est"){
       $("#veuFim h3").textContent="Terminou por hoje?"; $("#bFimOk").textContent="Terminar e enviar"; $("#bFimNao").textContent="Continuar";
       if(sessao && !sessao.fim) return;            // atendimento em curso continua de onde parou
-      pintarEstApp(); mostrar("telaEstApp"); setTimeout(()=>enviarFila(false), 1500); return; }
+      pintarEstApp(); mostrar("telaEstApp"); setTimeout(()=>enviarFila(false), 1500); setTimeout(conferirEst, 2500); return; }
     if(p.papel==="pdt"){ if(!p.turma){ abrirCadastro(null); return; } carregarCache(); pintarPdtApp(); mostrar("telaPdtApp"); sincronizar(); }
   }
   window.iniciarPapel=iniciarPapel; window.temDadosApp=temDados; window.__papelIrLigar=irLigar;
   /* Voltar do aparelho nas telas dos perfis */
   window.__papelVoltar=()=>{
+    { const r=window.LEITURA && LEITURA.voltar(); if(r) return r; }
     if($("#veuVinc").classList.contains("on")){ fecharCodigo(); return true; }
     if($("#telaPdtEst").classList.contains("on")){ $("#peVoltar").click(); return true; }
     if($("#telaPdtCad").classList.contains("on") && (papelInfo()||{}).turma){ mostrar("telaPdtApp"); return true; }
@@ -13526,8 +14278,9 @@ const CONTA=window.CONTA=(function(){
     p.aparelhos=p.aparelhos.filter(a=>a.id!==id); await gravarPerfil(c, p); return p;
   }
   /* ---------- conferência ao abrir e a cada 6 horas ---------- */
+  /* entrou uma vez, fica conectado até tocar em Sair da conta (ou o aparelho ser tirado da conta em outro aparelho) */
   function precisa(){ if(!ativo() || papelAtual()!=="aee") return false;
-    const c=ler(); return !c || !c.uid || !c.validado || Date.now()-c.validado>PRAZO; }
+    const c=ler(); return !c || !c.uid || !c.refreshToken; }
   async function conferir(){
     const c=ler(); if(!ativo() || !c || !c.uid || !navigator.onLine) return;
     try{
@@ -13557,6 +14310,7 @@ const CONTA=window.CONTA=(function(){
     $("#ctTroca").hidden = modo==="limite";
     rec(aviso||"", aviso? "erro" : "");
     $("#ctOutros").style.display = modo==="entrar"? "" : "none";
+    try{ const em=localStorage.getItem("aee_conta_email"); if(em && !$("#ctEmail").value) $("#ctEmail").value=em; }catch(x){}
     mostrar("telaConta");
   }
   document.querySelectorAll("#telaConta [data-ct]").forEach(b=>b.onclick=()=>abrirLogin(b.dataset.ct));
@@ -13579,7 +14333,7 @@ const CONTA=window.CONTA=(function(){
     const email=$("#ctEmail").value.trim().toLowerCase(), senha=$("#ctSenha").value;
     if(!emailOk(email)) return rec("Confira o e-mail.","erro"); if(!senha) return rec("Digite a senha.","erro");
     const b=$("#ctBtnEntrar"); ocupar(b,true); rec("Entrando…");
-    try{ await entrar(email, senha); $("#ctSenha").value=""; depoisDeEntrar(); }
+    try{ await entrar(email, senha); try{ localStorage.setItem("aee_conta_email", email); }catch(x){} $("#ctSenha").value=""; depoisDeEntrar(); }
     catch(e){ if(e.cod==="LIMITE") mostrarLimite(e.perfil); else rec(msg(e),"erro"); }
     ocupar(b,false);
   };
@@ -13606,7 +14360,8 @@ const CONTA=window.CONTA=(function(){
   /* estudante e professor da turma entram sem conta, pelo código */
   document.querySelectorAll("#telaConta [data-papel2]").forEach(b=>b.onclick=ev=>{
     if(ev.target.closest(".q")) return;
-    if(typeof temDadosApp==="function" && temDadosApp()){ rec("Este aparelho já guarda os dados de um professor do AEE. Use o perfil de estudante ou de professor da turma em outro aparelho.","erro"); return; }
+    if(typeof temDadosApp==="function" && temDadosApp()){ rec("Este aparelho já guarda os dados de um professor do AEE. Use os outros perfis em outro aparelho.","erro"); return; }
+    if(b.dataset.papel2==="fam" || b.dataset.papel2==="ges"){ LEITURA.pedirCodigo(b.dataset.papel2); return; }
     if(!(window.AndroidAEE && AndroidAEE.syncEnviar)){ rec("Este perfil funciona no aplicativo instalado no tablet ou no celular.","erro"); return; }
     if(window.__papelIrLigar) __papelIrLigar(b.dataset.papel2);
   });
@@ -13658,8 +14413,587 @@ const CONTA=window.CONTA=(function(){
     const ab=document.querySelector('#abasCfg [data-p="cfgProf"]');
     if(ab && ab.classList.contains("on")){ const ins=document.querySelector('#abasCfg [data-p="cfgInst"]'); if(ins) ins.click(); }
   }
-  return { ativo, precisa, abrirLogin, conferir, ler, aparelhoId, aplicarProf };
+  /* chave de acesso atual, para o Compartilhar gravar no servidor em nome do professor */
+  async function token(){ const c=ler(); if(!c || !c.uid || !c.refreshToken) throw {cod:"SEM_CONTA"}; await renovar(c); return {uid:c.uid, idToken:c.idToken}; }
+  return { ativo, precisa, abrirLogin, conferir, ler, aparelhoId, aplicarProf, token };
 })();
+/* ================= Compartilhar: áreas da família e da gestão escolar =================
+   Só o professor do AEE tem login. Ele escolhe o que a família de cada estudante e a gestão
+   veem, gera um código de 8 caracteres e entrega a quem deve ver. O documento no servidor
+   fica em acessos/{resumo do código}: quem tem o código lê, ninguém lista, só o AEE dono grava
+   e apaga (regras em firestore.rules). Para a família, nada além do nome abreviado sobe antes
+   do aceite no aplicativo dela ou do termo em papel marcado aqui. A gestão recebe só números. */
+function perguntar(tit, txt, sim, fn){
+  $("#cfTit").textContent=tit; $("#cfTxt").textContent=txt; $("#cfSim").textContent=sim||"Sim";
+  $("#cfSim").onclick=()=>{ $("#veuConfirma").classList.remove("on"); fn(); };
+  $("#veuConfirma").classList.add("on");
+}
+const COMP=window.COMP=(function(){
+  const CH="aee_compartilhar", CH_AUTO="aee_comp_auto", LETRAS="ABCDEFGHJKLMNPQRSTUVWXYZ23456789", MAX_FOTOS=12, DIA=86400000;
+  const ITENS={familia:[["freq","Frequência"],["acomp","Acompanhamento"],["fotos","Fotos do Portfólio"],["eventos","Eventos para as famílias"]],
+               gestao:[["atend","Atendimentos por mês"],["freq","Frequência geral"],["turmas","Estudantes por turma"],["docs","Documentos concluídos"],["eventos","Eventos realizados"]],
+               pdt:[["paee","PAEE"],["pdi","Avanços do PAEE"],["rel","Relatório"],["diag","Observação pedagógica"]]};
+  const padrao=tipo=>({itens:Object.fromEntries(ITENS[tipo].map(([k])=>[k,true])), recado:"", papel:0});
+  const ler=()=>{ const v=papelLerJ(CH, null)||{}; v.familias=v.familias||{}; v.pdts=v.pdts||{}; return v; };
+  const gravar=v=>papelGravarJ(CH, v);
+  const chaveEst=est=>norm(est.nome)+"|"+norm(est.turma||"");
+  /* "est" é o estudante (família), nada (gestão) ou o id do professor de sala ("net:…") */
+  const pega=(v, tipo, est)=> tipo==="familia"? v.familias[chaveEst(est)] : tipo==="pdt"? v.pdts[est] : v.gestao;
+  function poe(v, tipo, est, e){ if(tipo==="familia") v.familias[chaveEst(est)]=e; else if(tipo==="pdt") v.pdts[est]=e; else v.gestao=e; }
+  function entrada(tipo, est){ return pega(ler(), tipo, est); }
+  function mudar(tipo, est, fn){ const v=ler(); let e=pega(v, tipo, est);
+    if(!e){ e=padrao(tipo); poe(v, tipo, est, e); }
+    fn(e); gravar(v); try{ marcarMudouApp(); }catch(x){} return e; }
+  function novoCodigo(){ return Array.from(crypto.getRandomValues(new Uint8Array(8)), x=>LETRAS[x%32]).join(""); }
+  const mostraCod=c=>c? c.slice(0,4)+"-"+c.slice(4) : "";
+  async function idDoCodigo(c){ const h=await crypto.subtle.digest("SHA-256", new TextEncoder().encode("encaixe-aee|"+c));
+    return Array.from(new Uint8Array(h), x=>x.toString(16).padStart(2,"0")).join("").slice(0,32); }
+  function nomeCurto(n){ const p=nomeBonito(n||"").split(/\s+/).filter(Boolean); if(p.length<2) return p[0]||"";
+    return p[0]+" "+p[p.length-1].charAt(0).toUpperCase()+"."; }
+  const profNome=()=>{ let n=""; try{ n=(window.CONTA && CONTA.ler && (CONTA.ler()||{}).nome)||""; }catch(x){} return nomeBonito(n || profEscolhido || ""); };
+  const autoriz=est=>{ try{ return AREA.autorizacoes(est)||{}; }catch(x){ return {}; } };
+
+  /* ---------- o que vai para cada área ---------- */
+  const diaKey=ts=>{ const d=new Date(ts); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+  const REALIZ=/^(Atendimento realizado|Realizado|Avaliação realizada|Realizada com)/;
+  function diasDoEst(est){
+    const pres=new Set(), falt=new Set(), G=cfg.grade||[];
+    const mesmo=(n,t)=>norm(n)===norm(est.nome) && norm(t||"")===norm(est.turma||"");
+    (sessoes||[]).forEach(s=>{ if(s && s.inicio && s.origem!=="aparelho" && mesmo(s.estudante, s.turma)) pres.add(diaKey(s.inicio)); });
+    const D=lerDiario();
+    Object.keys(D).forEach(iso=>(Array.isArray(D[iso])? D[iso] : []).forEach(x=>{
+      if(!x) return; const g=x.ref? G.find(y=>y.id===x.ref) : null;
+      const tipo=x.tipo||(g&&g.tipo), nome=x.nome||(g&&g.nome), turma=x.turma!=null? x.turma : (g&&g.turma);
+      if(!nome || !["atend","urg","aval"].includes(tipo) || !mesmo(nome, turma)) return;
+      if(REALIZ.test(x.status||"")) pres.add(iso); else if(x.status==="Falta do estudante") falt.add(iso); }));
+    pres.forEach(d=>falt.delete(d));
+    return {pres, falt};
+  }
+  function ultMeses(n){ const out=[], h=new Date(); h.setDate(1);
+    for(let i=n-1;i>=0;i--){ const d=new Date(h.getFullYear(), h.getMonth()-i, 1);
+      out.push({k:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),
+        rot:MESES_EXT[d.getMonth()].replace(/^./,c=>c.toUpperCase())+(d.getFullYear()!==new Date().getFullYear()? " de "+d.getFullYear() : "")}); }
+    return out; }
+  function conteudoFamilia(est, e){
+    const it=e.itens||{}, out={v:1}, agora=Date.now();
+    if(it.freq){ const {pres,falt}=diasDoEst(est), P=[...pres], F=[...falt];
+      out.freq=ultMeses(6).map(m=>({m:m.rot, p:P.filter(d=>d.startsWith(m.k)).length, f:F.filter(d=>d.startsWith(m.k)).length}));
+      out.ultimos=P.sort().slice(-5).reverse(); }
+    if(it.acomp){
+      const R=pfDoEst(est).filter(r=>r.inicio>=agora-90*DIA), cont={}, part={};
+      R.forEach(r=>{ (r.metas||[]).forEach(m=>cont[m]=(cont[m]||0)+1); if(r.part) part[r.part]=(part[r.part]||0)+1; });
+      out.objetivos=Object.keys(cont).sort((a,b)=>cont[b]-cont[a]).slice(0,8).map(t=>({t, n:cont[t]}));
+      out.part=PARTICIPACAO.filter(p=>part[p]).map(p=>({t:p, n:part[p]}));
+      const S=(sessoes||[]).filter(s=>s && s.origem==="aparelho" && s.inicio>=agora-30*DIA && norm(s.estudante)===norm(est.nome));
+      if(S.length) out.casa={dias:new Set(S.map(s=>diaKey(s.inicio))).size, min:Math.round(S.reduce((x,s)=>x+Math.max(0,(s.fim||s.inicio)-s.inicio),0)/60000)}; }
+    if(it.eventos){ const lim=diaKey(agora-30*DIA);
+      out.eventos=lerEventos().filter(v=>v.familias && v.data && v.data>=lim).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,8)
+        .map(v=>({t:v.titulo||"Evento", d:v.data, h:v.ini||"", l:v.local||"", c:String(v.comunicado||"").slice(0,700)})); }
+    if(e.recado && String(e.recado).trim()) out.recado=String(e.recado).trim().slice(0,1200);
+    return out;
+  }
+  function reduzirImg(src, max, q){ return new Promise(ok=>{ const img=new Image();
+    img.onload=()=>{ try{ const k=Math.min(1, max/Math.max(img.width,img.height)), w=Math.max(1,Math.round(img.width*k)), h=Math.max(1,Math.round(img.height*k));
+      const c=document.createElement("canvas"); c.width=w; c.height=h; const g=c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,w,h); g.drawImage(img,0,0,w,h);
+      ok(c.toDataURL("image/jpeg", q)); }catch(x){ ok(""); } };
+    img.onerror=()=>ok(""); img.src=src; }); }
+  async function fotosFamilia(est){
+    if(autoriz(est).foto===false) return [];
+    const out=[];
+    for(const r of pfDoEst(est).filter(r=>r.familia)) for(const a of (r.anexos||[]).filter(a=>a.tipo==="img")){
+      if(out.length>=MAX_FOTOS) return out;
+      try{ const f=await FOTOS.ler(a.id); if(f && f.src){ const src=await reduzirImg(f.src, 900, .62); if(src) out.push({src, leg:a.leg||"", d:r.inicio}); } }catch(x){}
+    }
+    return out;
+  }
+  function conteudoGestao(e){
+    const it=e.itens||{}, out={v:1}, E=cfg.estudantes||[];
+    out.est={n:E.filter(a=>!a.convidado).length, conv:E.filter(a=>a.convidado).length};
+    if(it.turmas){ const T={}; E.filter(a=>!a.convidado).forEach(a=>{ const t=a.turma||"Sem turma"; T[t]=(T[t]||0)+1; });
+      out.turmas=Object.keys(T).sort((a,b)=>a.localeCompare(b,"pt-BR",{numeric:true})).map(t=>({t, n:T[t]})); }
+    if(it.atend || it.freq){ let P=0, F=0; const M=ultMeses(6).map(m=>({m:m.rot, k:m.k, p:0, f:0}));
+      E.forEach(a=>{ const {pres,falt}=diasDoEst(a);
+        pres.forEach(d=>{ const x=M.find(m=>d.startsWith(m.k)); if(x){ x.p++; P++; } });
+        falt.forEach(d=>{ const x=M.find(m=>d.startsWith(m.k)); if(x){ x.f++; F++; } }); });
+      if(it.atend) out.meses=M.map(({m,p,f})=>({m,p,f}));
+      if(it.freq) out.freq = P+F? Math.round(P*100/(P+F)) : null; }
+    if(it.docs){ const C={}; try{ AREA.lerArq().forEach(x=>{ const n=(FICHAS[x.tipo]||{}).nome||x.tipo; C[n]=(C[n]||0)+1; }); }catch(x){}
+      out.docs=Object.keys(C).sort((a,b)=>a.localeCompare(b,"pt-BR")).map(t=>({t, n:C[t]})); }
+    if(it.eventos){ const lim=diaKey(Date.now()-180*DIA), hoje=hojeISOdia();
+      out.eventos=lerEventos().filter(v=>v.data && v.data>=lim && v.data<=hoje).sort((a,b)=>b.data.localeCompare(a.data)).slice(0,12).map(v=>({t:v.titulo||"Evento", d:v.data})); }
+    return out;
+  }
+
+  /* professor de sala: as mesmas respostas que ele recebe pelo Wi-Fi ("quem" e "turma"), sem campos de saúde nem de contato */
+  const TIRAR=/diagn[oó]stic|\bcid\b|laudo|endere[cç]o|telefone|celular|whats|\bcpf\b|\brg\b|\bnis\b|cart[aã]o do sus|medica|rem[eé]dio/i;
+  function limpaDoc(d){ if(!d) return null;
+    return Object.assign({}, d, {secoes:(d.secoes||[]).map(s=>Object.assign({}, s, {itens:(s.itens||[]).filter(it=>!TIRAR.test(it.rot||""))})).filter(s=>s.itens.length)}); }
+  function conteudoPdt(vid, e){
+    const v=vinculoDe(vid); if(!v || !v.pdt || !((v.turmas||[]).length || v.turma)) return null;
+    const P=t=>{ try{ return JSON.parse(window.__aeePapelResponder(JSON.stringify({app:"AEE-papel", versao:1, tipo:t}), vid)||"null"); }catch(x){ return null; } };
+    const quem=P("quem"), turma=P("turma"); if(!quem || !quem.ok || !turma || !turma.ok) return null;
+    const it=e.itens||{};
+    turma.estudantes=(turma.estudantes||[]).map(a=>{ const b=Object.assign({}, a); ["paee","pdi","rel","diag"].forEach(k=>{ b[k]= it[k]? limpaDoc(a[k]) : null; }); return b; });
+    return {quem, turma};
+  }
+  function turmasComAee(){ const L=[]; (cfg.estudantes||[]).forEach(a=>{ if(a.turma && !L.includes(a.turma)) L.push(a.turma); });
+    return L.sort((a,b)=>a.localeCompare(b,"pt-BR",{numeric:true})); }
+
+  /* ---------- servidor (Firestore pelas APIs REST) ---------- */
+  const BASE=()=>"https://firestore.googleapis.com/v1/projects/"+SERVIDOR.projectId+"/databases/(default)/documents/acessos/";
+  const S=v=>({stringValue:String(v==null?"":v)}), I=v=>({integerValue:String(Math.round(v||0))}), B=v=>({booleanValue:!!v});
+  function campo(d, k){ const f=d && d.fields && d.fields[k]; if(!f) return null;
+    return f.stringValue!=null? f.stringValue : f.integerValue!=null? +f.integerValue : f.booleanValue!=null? f.booleanValue : null; }
+  async function req(url, op){
+    let r; try{ r=await fetch(url, op||{}); }catch(x){ throw {cod:"SEM_INTERNET"}; }
+    if(r.status===404) return null;
+    const j=await r.json().catch(()=>({})); if(!r.ok) throw {cod:(j.error&&j.error.status)||("HTTP_"+r.status)}; return j;
+  }
+  const servidorAtivo=()=>!!(SERVIDOR.apiKey && SERVIDOR.projectId);
+  const logado=()=>{ try{ return servidorAtivo() && window.CONTA && !!(CONTA.ler()||{}).uid; }catch(x){ return false; } };
+  async function token(){ if(!servidorAtivo()) throw {cod:"SEM_SERVIDOR"}; if(!logado()) throw {cod:"SEM_CONTA"}; return CONTA.token(); }
+  function gravarDoc(caminho, campos, tk){ const q=Object.keys(campos).map(k=>"updateMask.fieldPaths="+k).join("&");
+    return req(BASE()+caminho+"?"+q, {method:"PATCH", headers:{"Content-Type":"application/json", Authorization:"Bearer "+tk.idToken}, body:JSON.stringify({fields:campos})}); }
+  const apagarDoc=(caminho, tk)=>req(BASE()+caminho, {method:"DELETE", headers:{Authorization:"Bearer "+tk.idToken}});
+  const lerDoc=caminho=>req(BASE()+caminho+"?key="+encodeURIComponent(SERVIDOR.apiKey));
+  const MSG={SEM_SERVIDOR:"O envio pela internet funciona no aplicativo instalado, com a sua conta.", SEM_CONTA:"Entre na sua conta do Encaixe AEE para enviar.",
+    SEM_INTERNET:"Sem internet agora. Tente de novo quando o tablet estiver conectado.", PERMISSION_DENIED:"O servidor recusou o envio. Confira se as regras do Firebase foram atualizadas.",
+    TOKEN_EXPIRED:"Entre de novo na sua conta.", INVALID_REFRESH_TOKEN:"Entre de novo na sua conta.",
+    GRANDE:"As informações passaram do limite do servidor. Desmarque algum documento e tente de novo.", SEM_PROFESSOR:"Confira o nome e as turmas do professor."};
+  const msg=e=>MSG[e&&e.cod]||"Não deu certo agora ("+((e&&e.cod)||"erro")+"). Tente de novo.";
+  /* depois de cada envio, só os campos de estado mudam (o resto pode ter sido editado no meio do caminho) */
+  function estado(tipo, est, campos){ const v=ler(), e=pega(v, tipo, est); if(!e) return; Object.assign(e, campos); gravar(v); }
+
+  async function publicar(tipo, est){
+    const e=entrada(tipo, est); if(!e || !e.cod) return;
+    const tk=await token();
+    try{
+      const id=e.id || await idDoCodigo(e.cod), inst=instAtual()||{};
+      let aceite=e.aceite||0, criado=!!e.criado;
+      if(tipo==="familia" && !aceite && criado){ const d=await lerDoc(id); if(d) aceite=campo(d,"aceite")||0; else criado=false; }
+      if(tipo==="pdt" && criado) try{ await receberEnvios(est, id, tk); }catch(x){}
+      const libera= tipo!=="familia" || !!aceite || !!e.papel;
+      const dados= !libera? null : tipo==="familia"? conteudoFamilia(est, e) : tipo==="pdt"? conteudoPdt(est, e) : conteudoGestao(e);
+      if(tipo==="pdt" && !dados) throw {cod:"SEM_PROFESSOR"};
+      if(dados && JSON.stringify(dados).length>900000) throw {cod:"GRANDE"};
+      const fotos= libera && tipo==="familia" && (e.itens||{}).fotos? await fotosFamilia(est) : [];
+      const campos={tipo:S(tipo), dono:S(tk.uid), versao:I(1),
+        titulo:S(tipo==="familia"? nomeCurto(est.nome) : tipo==="pdt"? nomeBonito((vinculoDe(est)||{}).pdt||"") : (inst.nome||"Escola")),
+        escola:S(inst.nome||""), prof:S(profNome()), atualizado:I(Date.now()), papel:B(!!e.papel), dados:S(dados? JSON.stringify(dados) : ""), nfotos:I(fotos.length)};
+      if(!criado) campos.aceite=I(0);
+      await gravarDoc(id, campos, tk);
+      estado(tipo, est, {id, criado:true});
+      for(let i=0;i<fotos.length;i++) await gravarDoc(id+"/fotos/f"+i, {src:S(fotos[i].src), leg:S(fotos[i].leg), d:I(fotos[i].d)}, tk);
+      for(let i=fotos.length;i<(e.nfotos||0);i++) try{ await apagarDoc(id+"/fotos/f"+i, tk); }catch(x){}
+      estado(tipo, est, {aceite, nfotos:fotos.length, publicado:Date.now(), liberado:libera, erro:""});
+    }catch(x){ estado(tipo, est, {erro:x.cod||"erro"}); throw x; }
+  }
+  async function desligar(tipo, est){
+    const e=entrada(tipo, est); if(!e || !e.cod) return;
+    if(e.criado && e.id){ const tk=await token();
+      if(tipo==="pdt") try{ await receberEnvios(est, e.id, tk); }catch(x){}
+      for(let i=0;i<(e.nfotos||0);i++) try{ await apagarDoc(e.id+"/fotos/f"+i, tk); }catch(x){}
+      await apagarDoc(e.id, tk); }
+    mudar(tipo, est, x=>{ ["cod","id","criado","aceite","nfotos","publicado","liberado","erro"].forEach(k=>delete x[k]); });
+  }
+  async function gerar(tipo, est){
+    await token();
+    const cod=novoCodigo(), id=await idDoCodigo(cod);
+    mudar(tipo, est, x=>Object.assign(x, {cod, id, criado:false, aceite:0, nfotos:0, liberado:false, erro:""}));
+    await publicar(tipo, est);
+  }
+  /* o que o professor de sala mandou pela internet (PEI, relatório, sugestão, indicação) entra como se viesse pelo Wi-Fi */
+  const TIPOS_ENVIO=["pei","relsala","sugestao","levantamento"];
+  async function receberEnvios(vid, id, tk){
+    const r=await req(BASE()+id+"/envios?pageSize=100", {headers:{Authorization:"Bearer "+tk.idToken}});
+    const L=(r && r.documents)||[]; let n=0;
+    for(const d of L){
+      const cam=String(d.name||"").split("/documents/acessos/")[1]; if(!cam) continue;
+      let ped=null; try{ ped=JSON.parse(campo(d,"pedido")||"null"); }catch(x){}
+      if(ped && ped.app==="AEE-papel" && TIPOS_ENVIO.includes(ped.tipo)){
+        try{ const resp=JSON.parse(window.__aeePapelResponder(JSON.stringify(ped), vid)||"null"); if(resp && resp.ok) n++; }catch(x){} }
+      try{ await apagarDoc(cam, tk); }catch(x){}
+    }
+    if(n) estado("pdt", vid, {recebidos:((entrada("pdt", vid)||{}).recebidos||0)+n, ultimoEnvio:Date.now()});
+    return n;
+  }
+  /* aceites que chegaram e envio automático: ao abrir esta tela e, no máximo, a cada 6 horas */
+  async function conferirAceites(){
+    if(!logado() || !navigator.onLine) return 0; const v=ler(); let n=0;
+    for(const k of Object.keys(v.pdts)){ const e=v.pdts[k]; if(!e.cod || !e.criado || !vinculoDe(k)) continue;
+      try{ const tk=await token(); if(await receberEnvios(k, e.id, tk)){ await publicar("pdt", k); n++; } }catch(x){} }
+    for(const k of Object.keys(v.familias)){ const e=v.familias[k]; if(!e.cod || !e.criado || e.liberado) continue;
+      const est=(cfg.estudantes||[]).find(a=>chaveEst(a)===k); if(!est) continue;
+      try{ const d=await lerDoc(e.id); if(d && campo(d,"aceite")){ await publicar("familia", est); n++; } }catch(x){} }
+    return n;
+  }
+  async function autoAtualizar(){
+    if(!logado() || !navigator.onLine) return;
+    const ult=+papelLerJ(CH_AUTO, 0)||0;
+    if(Date.now()-ult < 6*3600000){ if(await conferirAceites()) repintar(); return; }
+    papelGravarJ(CH_AUTO, Date.now());
+    const v=ler();
+    for(const k of Object.keys(v.familias)){ if(!v.familias[k].cod) continue; const est=(cfg.estudantes||[]).find(a=>chaveEst(a)===k);
+      if(est) try{ await publicar("familia", est); }catch(x){ if(x.cod==="SEM_INTERNET") return; } }
+    if(v.gestao && v.gestao.cod) try{ await publicar("gestao", null); }catch(x){}
+    for(const k of Object.keys(v.pdts)) if(v.pdts[k].cod && vinculoDe(k)) try{ await publicar("pdt", k); }catch(x){}
+    repintar();
+  }
+
+  /* ---------- tela ---------- */
+  let aba="fam", aberto="", ocupado=false;
+  function abrir(a){ aba=a||aba; aberto=""; pintar(); mostrar("telaComp"); conferirAceites().then(n=>{ if(n) repintar(); }).catch(()=>{}); }
+  function repintar(){ if($("#telaComp").classList.contains("on") && !ocupado) pintar(); }
+  function rec(t, cls){ const r=$("#cmRec"); if(!r) return; r.textContent=t||""; r.className="sincRec"+(cls? " "+cls : ""); }
+  function situacao(e){
+    if(!e || !e.cod) return {t:"Desligado", c:""};
+    if(e.erro) return {t:"Não atualizou", c:"alto"};
+    if(!e.criado) return {t:"Código ainda não enviado", c:"pend"};
+    if(!e.liberado) return {t:"Esperando o aceite da família", c:"pend"};
+    return {t:"Ligado · atualizado em "+dataBR(e.publicado).slice(0,5), c:"ok"};
+  }
+  function pintar(){
+    document.querySelectorAll("#cmAbas [data-a]").forEach(b=>b.classList.toggle("on", b.dataset.a===aba));
+    $("#cmFam").hidden = aba!=="fam"; $("#cmGes").hidden = aba!=="ges"; $("#cmPdt").hidden = aba!=="pdt";
+    const cx=$("#cmConta");
+    if(logado()) cx.hidden=true;
+    else{ cx.hidden=false;
+      cx.innerHTML = servidorAtivo()? '<span>'+escH(MSG.SEM_CONTA)+'</span><button type="button" class="btn mar" id="cmEntrar">Entrar na conta</button>'
+                                    : '<span>'+escH(MSG.SEM_SERVIDOR)+' Aqui dá para preparar tudo e ver a prévia.</span>';
+      const b=$("#cmEntrar"); if(b) b.onclick=()=>CONTA.abrirLogin("entrar"); }
+    if(aba==="fam") pintarFam(); else if(aba==="pdt") pintarPdt(); else pintarGes();
+  }
+  /* professores de sala com acesso pela internet: o AEE cadastra, escolhe as turmas e entrega o código */
+  let novoPdt=false;
+  const turmasV=vv=>Array.isArray(vv.turmas)&&vv.turmas.length? vv.turmas : (vv.turma? [vv.turma] : []);
+  function pintarPdt(){
+    const v=ler(), V=vinculos(), ids=Object.keys(V).filter(k=>V[k] && V[k].net).sort((a,b)=>chave(V[a].pdt||"").localeCompare(chave(V[b].pdt||"")));
+    const lista=$("#cmPdtLista");
+    lista.innerHTML='<div class="cmTopoLista"><button type="button" class="btn mar" id="cmNovoPdt">＋ Professor(a) de sala</button></div>'+
+      (ids.length? '<div class="pdPainel"><table class="tbLig tbPg"><thead><tr><th>Professor(a)</th><th class="pgT">Turmas</th><th class="s">Situação</th></tr></thead><tbody>'+
+        ids.map(k=>{ const s=situacao(v.pdts[k]);
+          return '<tr data-k="'+escH(k)+'" role="button" tabindex="0"'+(k===aberto?' class="on"':'')+'><td class="n">'+escH(nomeBonito(V[k].pdt||""))+'</td><td class="pgT">'+escH(turmasV(V[k]).join(", "))+'</td>'+
+            '<td class="s"><span class="sit'+(s.c? " "+s.c : "")+'">'+escH(s.t)+'</span></td></tr>'; }).join("")+'</tbody></table></div>'
+        : (novoPdt? '' : '<div class="vazio">Nenhum professor de sala com acesso pela internet.</div>'));
+    $("#cmNovoPdt").onclick=()=>{ novoPdt=true; aberto=""; pintarPdt(); setTimeout(()=>{ const n=$("#cmPNome"); if(n){ n.focus(); n.scrollIntoView({behavior:"smooth",block:"center"}); } }, 60); };
+    lista.querySelectorAll("[data-k]").forEach(tr=>{ const ir=()=>{ novoPdt=false; aberto = aberto===tr.dataset.k? "" : tr.dataset.k; pintarPdt();
+        if(aberto) setTimeout(()=>{ const d=$("#cmPdtDet"); if(d) d.scrollIntoView({behavior:"smooth",block:"start"}); }, 50); };
+      tr.onclick=ir; tr.onkeydown=ev=>{ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); ir(); } }; });
+    if(novoPdt) formPdt(null); else if(aberto && V[aberto] && V[aberto].net) formPdt(aberto); else $("#cmPdtDet").innerHTML="";
+  }
+  function formPdt(vid){
+    const alvo=$("#cmPdtDet"), V=vinculos(), vv=vid? V[vid] : {pdt:"", sexo:"", turmas:[], disciplinas:[]};
+    const e=(vid && entrada("pdt", vid))||padrao("pdt"), TP=turmasComAee();
+    const tmp={sexo:vv.sexo||"", turmas:turmasV(vv).slice()};
+    const chips=(L, sel, attr)=>L.map(([val,rot])=>'<button type="button" class="chip'+(sel(val)?" on":"")+'" aria-pressed="'+!!sel(val)+'" '+attr+'="'+escH(val)+'">'+escH(rot)+'</button>').join("");
+    alvo.innerHTML='<div class="caixa cmDet">'+
+      '<h3 class="cmNome">'+(vid? escH(nomeBonito(vv.pdt)) : "Novo professor de sala")+(vid? '<small>'+escH(turmasV(vv).join(", "))+'</small>' : '')+'</h3>'+
+      '<label class="apRot" for="cmPNome">Nome completo</label><input type="text" id="cmPNome" value="'+escH(nomeBonito(vv.pdt||""))+'" autocomplete="off" maxlength="80">'+
+      '<label class="apRot cmEsp">Tratamento</label><div class="apChips" id="cmPSexo">'+chips([["F","Professora"],["M","Professor"]], x=>tmp.sexo===x, "data-sx")+'</div>'+
+      '<label class="apRot cmEsp">Turmas</label><div class="apChips" id="cmPTurmas">'+(TP.length? chips(TP.map(t=>[t,t]), x=>tmp.turmas.includes(x), "data-tm") : '<span class="cmNota">Cadastre estudantes com turma.</span>')+'</div>'+
+      '<label class="apRot cmEsp" for="cmPDisc">Disciplinas</label><input type="text" id="cmPDisc" value="'+escH((vv.disciplinas||[]).join(", "))+'" placeholder="Separadas por vírgula" autocomplete="off" maxlength="300">'+
+      (vid? '<label class="apRot cmEsp">O que o professor vê</label><div class="apChips">'+ITENS.pdt.map(([k,r])=>{ const on=!!(e.itens||{})[k];
+          return '<button type="button" class="chip'+(on?" on":"")+'" aria-pressed="'+on+'" data-it="'+k+'">'+escH(r)+'</button>'; }).join("")+'</div>'+
+        (e.recebidos? '<p class="cmNota">Recebidos pela internet: '+e.recebidos+(e.ultimoEnvio? ", o último em "+dataBR(e.ultimoEnvio)+"." : ".")+'</p>' : '')+
+        (e.cod? '<div class="cmCod"><span>Código de acesso</span><b>'+mostraCod(e.cod)+'</b><small class="sit '+situacao(e).c+'">'+escH(situacao(e).t)+'</small></div>' : '')+
+        '<div class="linha cmAcoes">'+(e.cod?
+          '<button type="button" class="btn mar" data-ac="enviar">Enviar ao professor</button><button type="button" class="btn" data-ac="atualizar">Atualizar agora</button>'+
+          '<button type="button" class="btn" data-ac="trocar">Trocar código</button><button type="button" class="btn cmPerigo" data-ac="desligar">Desligar</button>'
+          : '<button type="button" class="btn mar" data-ac="gerar">Gerar código de acesso</button><button type="button" class="btn cmPerigo" data-ac="remover">Remover professor</button>')+'</div>'
+       : '<div class="linha cmAcoes"><button type="button" class="btn mar" id="cmPSalvar">Salvar</button><button type="button" class="btn" id="cmPCancelar">Cancelar</button></div>')+
+      '<p class="sincRec" id="cmRec"></p></div>';
+    const lerForm=()=>({nome:$("#cmPNome").value.replace(/\s+/g," ").trim(), sexo:tmp.sexo, turmas:tmp.turmas.slice(),
+      disciplinas:$("#cmPDisc").value.split(/[,;]/).map(x=>x.trim()).filter(Boolean).slice(0,15)});
+    const valida=f=> f.nome.split(" ").length<2? "Escreva o nome completo do professor." : !f.turmas.length? "Escolha pelo menos uma turma." : "";
+    const guardar=()=>{ if(!vid) return; const f=lerForm(); if(valida(f)) return;
+      const V2=vinculos(); V2[vid]=Object.assign(V2[vid]||{}, {papel:"pdt", net:true, pdt:f.nome.toUpperCase(), sexo:f.sexo, turma:f.turmas[0], turmas:f.turmas, disciplinas:f.disciplinas, cadastro:Date.now()});
+      papelGravarJ(CH_VINC, V2); try{ marcarMudouApp(); }catch(x){} };
+    alvo.querySelectorAll("[data-sx]").forEach(b=>b.onclick=()=>{ tmp.sexo = tmp.sexo===b.dataset.sx? "" : b.dataset.sx;
+      alvo.querySelectorAll("[data-sx]").forEach(x=>{ x.classList.toggle("on", x.dataset.sx===tmp.sexo); x.setAttribute("aria-pressed", String(x.dataset.sx===tmp.sexo)); }); guardar(); });
+    alvo.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{ const i=tmp.turmas.indexOf(b.dataset.tm); if(i>=0) tmp.turmas.splice(i,1); else tmp.turmas.push(b.dataset.tm);
+      b.classList.toggle("on", i<0); b.setAttribute("aria-pressed", String(i<0));
+      if(vid && !tmp.turmas.length) rec("Escolha pelo menos uma turma.", "erro"); else { rec(""); guardar(); } });
+    $("#cmPNome").onchange=()=>{ const f=lerForm(); if(vid && valida(f)) rec(valida(f), "erro"); else { rec(""); guardar(); } };
+    $("#cmPDisc").onchange=guardar;
+    alvo.querySelectorAll("[data-it]").forEach(b=>b.onclick=()=>{ mudar("pdt", vid, x=>{ x.itens=x.itens||{}; x.itens[b.dataset.it]=!x.itens[b.dataset.it]; });
+      const on=!!entrada("pdt", vid).itens[b.dataset.it]; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+    const sv=$("#cmPSalvar");
+    if(sv) sv.onclick=()=>{ const f=lerForm(), erro=valida(f); if(erro){ rec(erro, "erro"); return; }
+      const id="net:"+Array.from(crypto.getRandomValues(new Uint8Array(6)), x=>x.toString(16).padStart(2,"0")).join("");
+      const V2=vinculos(); V2[id]={papel:"pdt", net:true, pdt:f.nome.toUpperCase(), sexo:f.sexo, turma:f.turmas[0], turmas:f.turmas, disciplinas:f.disciplinas, aparelho:"internet", desde:Date.now(), cadastro:Date.now()};
+      papelGravarJ(CH_VINC, V2); mudar("pdt", id, ()=>{}); novoPdt=false; aberto=id; pintarPdt(); rec("Professor cadastrado. Agora gere o código de acesso.", "ok"); };
+    const cc=$("#cmPCancelar"); if(cc) cc.onclick=()=>{ novoPdt=false; pintarPdt(); };
+    alvo.querySelectorAll("[data-ac]").forEach(b=>b.onclick=()=>acao("pdt", vid, b.dataset.ac, alvo));
+  }
+  function pintarFam(){
+    const v=ler(), E=(cfg.estudantes||[]).slice().sort((a,b)=>chave(a.nome).localeCompare(chave(b.nome)));
+    const lista=$("#cmLista");
+    if(!E.length){ lista.innerHTML='<div class="vazio">Nenhum estudante cadastrado.</div>'; $("#cmDet").innerHTML=""; return; }
+    lista.innerHTML='<table class="tbLig tbPg"><thead><tr><th>Estudante</th><th class="pgT">Turma</th><th class="s">Situação</th></tr></thead><tbody>'+
+      E.map(a=>{ const k=chaveEst(a), s=situacao(v.familias[k]);
+        return '<tr data-k="'+escH(k)+'" role="button" tabindex="0"'+(k===aberto?' class="on"':'')+'><td class="n">'+escH(nomeBonito(a.nome))+'</td><td class="pgT">'+escH(a.turma||"")+'</td>'+
+          '<td class="s"><span class="sit'+(s.c? " "+s.c : "")+'">'+escH(s.t)+'</span></td></tr>'; }).join("")+'</tbody></table>';
+    lista.querySelectorAll("[data-k]").forEach(tr=>{ const ir=()=>{ aberto = aberto===tr.dataset.k? "" : tr.dataset.k; pintarFam();
+        if(aberto) setTimeout(()=>{ const d=$("#cmDet"); if(d) d.scrollIntoView({behavior:"smooth",block:"start"}); }, 50); };
+      tr.onclick=ir; tr.onkeydown=ev=>{ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); ir(); } }; });
+    const est=E.find(a=>chaveEst(a)===aberto);
+    if(!est){ $("#cmDet").innerHTML=""; return; }
+    pintarDet("familia", est, $("#cmDet"));
+  }
+  function pintarGes(){ pintarDet("gestao", null, $("#cmGes")); }
+  function pintarDet(tipo, est, alvo){
+    const e=entrada(tipo, est)||padrao(tipo), fam=tipo==="familia", au=fam? autoriz(est) : {}, semFoto=fam && au.foto===false;
+    const quem=fam? "família" : "gestão";
+    alvo.innerHTML='<div class="caixa cmDet">'+
+      (fam? '<h3 class="cmNome">'+escH(nomeBonito(est.nome))+'<small>'+escH(est.turma||"")+'</small></h3>'
+          : '<h3 class="cmNome">'+escH((instAtual()||{}).nome||"Escola")+'<small>Só números, sem nomes de estudantes</small></h3>')+
+      '<label class="apRot">O que a '+quem+' vê</label><div class="apChips" id="cmItens">'+ITENS[tipo].map(([k,r])=>{
+        const on=!!(e.itens||{})[k] && !(k==="fotos" && semFoto);
+        return '<button type="button" class="chip'+(on?" on":"")+'" aria-pressed="'+on+'" data-it="'+k+'"'+(k==="fotos" && semFoto? " disabled" : "")+'>'+escH(r)+'</button>'; }).join("")+'</div>'+
+      (semFoto? '<p class="cmNota">No termo de autorização, a família não autorizou fotografias.</p>' : '')+
+      (fam? '<label class="apRot cmEsp" for="cmRecado">Recado do professor</label><textarea id="cmRecado" rows="3" maxlength="1200" placeholder="Opcional">'+escH(e.recado||"")+'</textarea>'+
+        '<div class="cmPapel"><button type="button" class="chip'+(e.papel?" on":"")+'" id="cmPapel" aria-pressed="'+!!e.papel+'">'+
+          (e.papel? "✓ Termo em papel assinado em "+dataBR(e.papel) : "Termo em papel assinado pela família")+'</button>'+
+          '<span class="q" role="button" tabindex="0" data-q="Marque quando a família assinou, em papel, a autorização da área da família. Sem isso, as informações só sobem depois que a família aceitar no aplicativo dela, ao digitar o código.">?</span></div>' : '')+
+      (e.cod? '<div class="cmCod"><span>Código de acesso</span><b>'+mostraCod(e.cod)+'</b><small class="sit '+situacao(e).c+'">'+escH(situacao(e).t)+'</small></div>' : '')+
+      '<div class="linha cmAcoes">'+(e.cod?
+        '<button type="button" class="btn mar" data-ac="enviar">Enviar à '+quem+'</button><button type="button" class="btn" data-ac="atualizar">Atualizar agora</button>'+
+        '<button type="button" class="btn" data-ac="previa">Ver como a '+quem+' vê</button><button type="button" class="btn" data-ac="trocar">Trocar código</button><button type="button" class="btn cmPerigo" data-ac="desligar">Desligar</button>'
+        : '<button type="button" class="btn mar" data-ac="gerar">Gerar código de acesso</button><button type="button" class="btn" data-ac="previa">Ver como a '+quem+' vê</button>')+'</div>'+
+      '<p class="sincRec" id="cmRec"></p></div>';
+    alvo.querySelectorAll("[data-it]").forEach(b=>b.onclick=()=>{ mudar(tipo, est, x=>{ x.itens=x.itens||{}; x.itens[b.dataset.it]=!x.itens[b.dataset.it]; });
+      const on=!!entrada(tipo, est).itens[b.dataset.it]; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+    const rc=alvo.querySelector("#cmRecado"); let t=0;
+    if(rc) rc.oninput=()=>{ clearTimeout(t); t=setTimeout(()=>mudar(tipo, est, x=>{ x.recado=rc.value; }), 400); };
+    const pp=alvo.querySelector("#cmPapel");
+    if(pp) pp.onclick=()=>{ mudar(tipo, est, x=>{ x.papel = x.papel? 0 : Date.now(); }); pintarDet(tipo, est, alvo); };
+    alvo.querySelectorAll("[data-ac]").forEach(b=>b.onclick=()=>acao(tipo, est, b.dataset.ac, alvo));
+  }
+  async function trabalhar(tipo, est, alvo, txt, fn, ok){
+    if(ocupado) return; ocupado=true;
+    alvo.querySelectorAll("[data-ac]").forEach(b=>b.disabled=true); rec(txt);
+    try{ await fn(); ocupado=false; pintar(); rec(ok, "ok"); }
+    catch(x){ ocupado=false; pintar(); rec(msg(x), "erro"); }
+  }
+  function acao(tipo, est, ac, alvo){
+    if(tipo==="pdt") return acaoPdt(est, ac, alvo);
+    const fam=tipo==="familia", quem=fam? "família" : "gestão";
+    if(ac==="previa") return previa(tipo, est);
+    if(ac==="enviar") return enviarTexto(tipo, est);
+    if(ac==="gerar") return trabalhar(tipo, est, alvo, "Gerando o código…", ()=>gerar(tipo, est),
+      fam? "Código pronto. Envie à família: as informações sobem depois do aceite dela ou do termo em papel." : "Código pronto. Envie à gestão.");
+    if(ac==="atualizar") return trabalhar(tipo, est, alvo, "Enviando…", ()=>publicar(tipo, est), "✓ Área "+(fam? "da família" : "da gestão")+" atualizada.");
+    if(ac==="trocar") return perguntar("Trocar o código?", "O código atual para de funcionar. Depois, entregue o novo a quem deve ver.", "Trocar",
+      ()=>trabalhar(tipo, est, alvo, "Trocando o código…", async()=>{ await desligar(tipo, est); await gerar(tipo, est); }, "Código novo pronto. Envie à "+quem+"."));
+    if(ac==="desligar") return perguntar("Desligar o código?", "Quem tem este código deixa de ver a área "+(fam? "da família" : "da gestão")+", e as informações saem do servidor.", "Desligar",
+      ()=>trabalhar(tipo, est, alvo, "Desligando…", ()=>desligar(tipo, est), "Código desligado. Nada desta área fica no servidor."));
+  }
+  function acaoPdt(vid, ac, alvo){
+    if(ac==="enviar") return enviarTexto("pdt", vid);
+    if(ac==="gerar") return trabalhar("pdt", vid, alvo, "Gerando o código…", ()=>gerar("pdt", vid), "Código pronto. Envie ao professor.");
+    if(ac==="atualizar") return trabalhar("pdt", vid, alvo, "Enviando…", ()=>publicar("pdt", vid), "✓ Área do professor de sala atualizada.");
+    if(ac==="trocar") return perguntar("Trocar o código?", "O código atual para de funcionar. Depois, entregue o novo ao professor.", "Trocar",
+      ()=>trabalhar("pdt", vid, alvo, "Trocando o código…", async()=>{ await desligar("pdt", vid); await gerar("pdt", vid); }, "Código novo pronto. Envie ao professor."));
+    if(ac==="desligar") return perguntar("Desligar o código?", "O professor deixa de ver a turma pela internet, e as informações saem do servidor. O que ele já enviou fica aqui.", "Desligar",
+      ()=>trabalhar("pdt", vid, alvo, "Desligando…", ()=>desligar("pdt", vid), "Código desligado."));
+    if(ac==="remover") return perguntar("Remover este professor?", "Ele sai da lista. Os PEI e relatórios que ele já enviou continuam no tablet.", "Remover", ()=>{
+      const V=vinculos(); delete V[vid]; papelGravarJ(CH_VINC, V); const v=ler(); delete v.pdts[vid]; gravar(v); aberto=""; pintarPdt(); });
+  }
+  async function enviarTexto(tipo, est){
+    const e=entrada(tipo, est); if(!e || !e.cod) return;
+    const p=profNome(), ass=p? " Um abraço, "+p+" (AEE)." : "";
+    const vv= tipo==="pdt"? (vinculoDe(est)||{}) : null;
+    const t= tipo==="pdt"
+      ? "Olá, "+(vv.sexo==="F"? "professora " : vv.sexo==="M"? "professor " : "")+nomeBonito(vv.pdt||"").split(" ")[0]+"! Os estudantes da sua turma atendidos no AEE estão no aplicativo Encaixe AEE. No aplicativo, toque em Professor(a) da turma, depois em Tenho um código de acesso, e digite o código "+mostraCod(e.cod)+". Por lá, você acompanha o PAEE e preenche o PEI de cada estudante. Conto com a sua parceria!"+ass
+      : tipo==="familia"
+      ? "Olá! Preparei uma área no aplicativo Encaixe AEE para a família acompanhar o atendimento de "+nomeCurto(est.nome)+". No aplicativo, toque em Família e digite o código "+mostraCod(e.cod)+". Fico à disposição para conversarmos."+ass
+      : "Olá! Os números do Atendimento Educacional Especializado da escola estão no aplicativo Encaixe AEE. No aplicativo, toque em Gestão escolar e digite o código "+mostraCod(e.cod)+"."+ass;
+    try{ if(typeof navigator.share==="function"){ await navigator.share({text:t}); return; } }catch(x){ if(x && x.name==="AbortError") return; }
+    try{ await navigator.clipboard.writeText(t); rec("Mensagem copiada. Cole no WhatsApp ou no e-mail.", "ok"); }catch(x){ rec(t); }
+  }
+  async function previa(tipo, est){
+    const e=entrada(tipo, est)||padrao(tipo), inst=instAtual()||{};
+    const dados= tipo==="familia"? conteudoFamilia(est, e) : conteudoGestao(e);
+    const fotos= tipo==="familia" && (e.itens||{}).fotos? await fotosFamilia(est) : [];
+    LEITURA.mostrar({tipo, titulo: tipo==="familia"? nomeCurto(est.nome) : (inst.nome||"Escola"), escola:inst.nome||"", prof:profNome(),
+      atualizado:Date.now(), aceite:1, papel:true, dados}, fotos, {previa:"Prévia: é assim que a "+(tipo==="familia"? "família" : "gestão")+" vê"});
+  }
+  document.querySelectorAll("#cmAbas [data-a]").forEach(b=>b.onclick=()=>{ aba=b.dataset.a; aberto=""; pintar(); });
+  $("#cmVoltar").onclick=()=>{ aberto=""; mostrar("telaProf"); };
+  return {abrir, autoAtualizar, idDoCodigo, lerDoc, campo, BASE, nomeCurto, mostraCod, servidorAtivo};
+})();
+
+/* ================= leitura pelo código: família e gestão escolar =================
+   Sem conta e sem senha: o código abre só a área que o professor do AEE preparou.
+   A última leitura fica guardada no aparelho, para abrir mesmo sem internet. */
+const LEITURA=window.LEITURA=(function(){
+  const CH="aee_leitura";
+  let modo="", previa=null, fotosVis=[];
+  const rec=(t, cls)=>{ const r=$("#ltRec"); r.textContent=t||""; r.className="sincRec"+(cls? " "+cls : ""); };
+  const recCod=(t, cls)=>{ const r=$("#ltCodRec"); r.textContent=t||""; r.className="sincRec"+(cls? " "+cls : ""); };
+  function pedirCodigo(tipo){
+    modo=tipo; $("#ltCodTit").textContent= tipo==="fam"? "Família" : tipo==="pdt"? "Professor(a) da turma" : "Gestão escolar";
+    $("#ltCod").value=""; recCod(""); $("#ltEntrar").disabled=false; mostrar("telaAcesso");
+    setTimeout(()=>{ try{ $("#ltCod").focus(); }catch(x){} }, 80);
+  }
+  $("#ltCod").addEventListener("input", ()=>{ const el=$("#ltCod"), c=el.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);
+    el.value = c.length>4? c.slice(0,4)+"-"+c.slice(4) : c; });
+  $("#ltCod").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); $("#ltEntrar").click(); } });
+  $("#ltCodVoltar").onclick=()=>{ const m=modo; modo=""; try{ localStorage.removeItem(CH_PAPEL); }catch(x){} if(m==="pdt" && window.__aeeIrLigar) __aeeIrLigar("pdt"); else iniciarPapel(); };
+  $("#ltEntrar").onclick=async()=>{
+    const c=$("#ltCod").value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+    if(c.length!==8){ recCod("O código tem 8 letras e números.", "erro"); return; }
+    if(!COMP.servidorAtivo()){ recCod("Isto funciona no aplicativo instalado, com internet.", "erro"); return; }
+    $("#ltEntrar").disabled=true; recCod("Procurando…");
+    try{
+      const id=await COMP.idDoCodigo(c), d=await COMP.lerDoc(id), quer= modo==="fam"? "familia" : modo==="pdt"? "pdt" : "gestao";
+      if(!d){ recCod("Código não encontrado. Confira com o professor do AEE.", "erro"); $("#ltEntrar").disabled=false; return; }
+      const tem=COMP.campo(d,"tipo");
+      if(tem!==quer){ recCod("Este código é da área "+(tem==="familia"? "da família" : tem==="pdt"? "do professor da turma" : "da gestão escolar")+".", "erro"); $("#ltEntrar").disabled=false; return; }
+      if(quer==="pdt"){
+        let D=null; try{ D=JSON.parse(COMP.campo(d,"dados")||"null"); }catch(x){}
+        const q=(D&&D.quem)||{};
+        papelGravarJ(CH_PAPEL, {papel:"pdt", aee:"net", net:id, desde:Date.now(), turma:q.turma||"", turmas:q.turmasPdt||[], disciplinas:q.disciplinas||[], nome:q.nome||"", sexo:q.sexo||""});
+        iniciarPapel(); return;
+      }
+      papelGravarJ(CH_PAPEL, {papel:modo, id, desde:Date.now()});
+      await guardarDoc(id, d);
+      iniciarPapel();
+    }catch(x){ $("#ltEntrar").disabled=false; recCod(x && x.cod==="SEM_INTERNET"? "Sem internet agora. Conecte o aparelho e tente de novo." : "Não deu certo agora. Tente de novo.", "erro"); }
+  };
+  async function guardarDoc(id, d){
+    const campo=k=>COMP.campo(d,k), antes=papelLerJ(CH, null);
+    const meta={id, tipo:campo("tipo"), titulo:campo("titulo")||"", escola:campo("escola")||"", prof:campo("prof")||"", atualizado:campo("atualizado")||0,
+      aceite:campo("aceite")||0, papel:!!campo("papel"), nfotos:campo("nfotos")||0};
+    let dados=null; try{ dados=JSON.parse(campo("dados")||"null"); }catch(x){}
+    let fotos=[];
+    if(antes && antes.meta && antes.meta.id===id && antes.meta.atualizado===meta.atualizado) fotos=antes.fotos||[];
+    else for(let i=0;i<meta.nfotos;i++){ try{ const f=await COMP.lerDoc(id+"/fotos/f"+i); if(f) fotos.push({src:COMP.campo(f,"src")||"", leg:COMP.campo(f,"leg")||"", d:COMP.campo(f,"d")||0}); }catch(x){} }
+    const L={meta, dados, fotos:fotos.filter(f=>f.src), lido:Date.now()};
+    if(!papelGravarJ(CH, L)) papelGravarJ(CH, Object.assign({}, L, {fotos:[]}));
+    return L;
+  }
+  /* abre a área deste aparelho: primeiro o que está guardado, depois o que vier do servidor */
+  async function abrir(){
+    previa=null; const p=papelInfo()||{};
+    if(!p.id){ pedirCodigo(p.papel||"fam"); return; }
+    const L=papelLerJ(CH, null);
+    if(L && L.meta && L.meta.id===p.id) mostrar_(L.meta, L.dados, L.fotos, L.lido); else { mostrar_({tipo:p.papel==="ges"? "gestao" : "familia", titulo:""}, null, [], 0); }
+    mostrar("telaLeitura");
+    atualizar();
+  }
+  async function atualizar(){
+    const p=papelInfo()||{}; if(previa || !p.id) return;
+    if(!navigator.onLine){ rec("Sem internet: mostrando a última atualização guardada."); return; }
+    rec("Atualizando…");
+    try{ const d=await COMP.lerDoc(p.id);
+      if(!d){ papelGravarJ(CH, null); mostrarDesligado(); return; }
+      const L=await guardarDoc(p.id, d); rec(""); mostrar_(L.meta, L.dados, L.fotos, L.lido); }
+    catch(x){ rec(x && x.cod==="SEM_INTERNET"? "Sem internet: mostrando a última atualização guardada." : "Não deu para atualizar agora.", "erro"); }
+  }
+  function mostrarDesligado(){
+    $("#ltAv").textContent="🔒"; $("#ltTit").textContent="Acesso desligado"; $("#ltSub").textContent=""; $("#ltAtual").textContent=""; rec("");
+    $("#ltCorpo").innerHTML='<div class="ltCartao"><p>O professor do AEE desligou ou trocou este código. Peça o código novo a ele.</p>'+
+      '<button type="button" class="iosBtn" id="ltOutro">Digitar outro código</button></div>';
+    $("#ltOutro").onclick=()=>{ const p=papelInfo()||{}; pedirCodigo(p.papel||"fam"); };
+  }
+  /* prévia, a partir da tela Compartilhar do AEE */
+  function mostrarPrevia(meta, fotos, op){
+    previa=op||{}; $("#ltPrevia").hidden=false; $("#ltPreviaTx").textContent=previa.previa||"Prévia";
+    mostrar_(meta, meta.dados, fotos||[], Date.now());
+    mostrar("telaLeitura");
+  }
+  const cx=(tit, corpo)=>'<section class="ltCartao"><h2>'+escH(tit)+'</h2>'+corpo+'</section>';
+  const dataCurta=iso=>dataBRdia(iso).slice(0,5);
+  function mostrar_(meta, D, fotos, lido){
+    if(!previa) $("#ltPrevia").hidden=true;
+    $("#ltAtualizar").hidden=!!previa; $("#ltSairG").hidden=!!previa;
+    const fam=meta.tipo!=="gestao";
+    $("#ltAv").textContent = fam? ((meta.titulo||"?").trim().charAt(0)||"?").toUpperCase() : "🏫";
+    $("#ltTit").textContent = meta.titulo || (fam? "Família" : "Gestão escolar");
+    $("#ltSub").textContent = [fam? meta.escola : "", meta.prof? "AEE: "+meta.prof : ""].filter(Boolean).join(" · ");
+    $("#ltAtual").textContent = meta.atualizado? "Atualizado em "+dataBR(meta.atualizado)+", às "+horaBR(meta.atualizado) : "";
+    const c=$("#ltCorpo"); fotosVis=fotos||[];
+    if(fam && !meta.aceite && !meta.papel && !previa){ c.innerHTML=htmlAceite(meta); ligarAceite(); return; }
+    if(!D){ c.innerHTML= meta.titulo? cx("Quase pronto", '<p>'+(meta.aceite? "Aceite registrado em "+dataBR(meta.aceite)+". " : "")+'As informações aparecem aqui quando o professor do AEE atualizar.</p>') : ""; return; }
+    c.innerHTML = fam? htmlFamilia(D, fotosVis) : htmlGestao(D);
+    c.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{ const f=fotosVis[+b.dataset.f]; if(!f) return;
+      $("#ltFotoImg").src=f.src; $("#ltFotoLeg").textContent=[f.leg, f.d? dataBR(f.d) : ""].filter(Boolean).join(" · "); $("#veuLtFoto").classList.add("on"); });
+  }
+  function htmlAceite(meta){
+    return '<section class="ltCartao ltAceite"><h2>Antes de abrir</h2>'+
+      '<p>O professor do AEE preparou esta área para a família de <b>'+escH(meta.titulo)+'</b> acompanhar o atendimento. Aparece aqui só o que ele escolher: frequência, resumo do acompanhamento, fotos das atividades e eventos da escola.</p>'+
+      '<p>Essas informações ficam guardadas no servidor do aplicativo enquanto o código estiver ligado. A família pode pedir ao professor, a qualquer momento, que desligue o código e apague tudo (Lei nº 13.709/2018, Lei Geral de Proteção de Dados).</p>'+
+      '<button type="button" class="iosBtn iosBtnG" id="ltConcordo">Concordo</button>'+
+      '<button type="button" class="iosBtn ltNao" id="ltAgoraNao">Agora não</button></section>';
+  }
+  function ligarAceite(){
+    $("#ltAgoraNao").onclick=()=>{ papelGravarJ(CH, null); try{ localStorage.removeItem(CH_PAPEL); }catch(x){} iniciarPapel(); };
+    $("#ltConcordo").onclick=async()=>{
+      const p=papelInfo()||{}, b=$("#ltConcordo"); b.disabled=true; rec("Enviando o aceite…");
+      try{
+        const r=await fetch(COMP.BASE()+p.id+"?updateMask.fieldPaths=aceite&key="+encodeURIComponent(SERVIDOR.apiKey), {method:"PATCH",
+          headers:{"Content-Type":"application/json"}, body:JSON.stringify({fields:{aceite:{integerValue:String(Date.now())}}})});
+        if(!r.ok) throw {cod:"HTTP_"+r.status};
+        rec("Obrigado! O professor do AEE recebe o seu aceite.", "ok"); atualizar();
+      }catch(x){ b.disabled=false; rec("Não deu para enviar agora. Confira a internet e tente de novo.", "erro"); }
+    };
+  }
+  function htmlFamilia(D, fotos){
+    let h="";
+    if(D.recado) h+=cx("Recado do professor", '<p class="ltRecado">'+escH(D.recado)+'</p>');
+    if(D.freq){
+      h+=cx("Frequência", D.freq.map(m=>{ const t=m.p+m.f;
+        return '<div class="ltMes"><span class="ltMesN">'+escH(m.m)+'</span><span class="ltBarra" aria-hidden="true"><i style="width:'+(t? Math.round(m.p*100/t) : 0)+'%"></i></span>'+
+          '<span class="ltMesQ">'+(t? m.p+(m.p===1? " atendimento" : " atendimentos")+(m.f? " · "+m.f+(m.f===1? " falta" : " faltas") : "") : "—")+'</span></div>'; }).join("")+
+        (D.ultimos&&D.ultimos.length? '<p class="ltNota">Últimos atendimentos: '+D.ultimos.map(dataCurta).join(", ")+'.</p>' : '')); }
+    if(D.objetivos || D.part || D.casa){
+      let a="";
+      if(D.objetivos&&D.objetivos.length) a+='<h3>Objetivos trabalhados nos últimos 3 meses</h3><ul class="ltLista">'+D.objetivos.map(o=>'<li><span>'+escH(o.t)+'</span><small>'+o.n+(o.n===1? " vez" : " vezes")+'</small></li>').join("")+'</ul>';
+      if(D.part&&D.part.length) a+='<h3>Como participou</h3><ul class="ltLista">'+D.part.map(o=>'<li><span>'+escH(o.t)+'</span><small>'+o.n+(o.n===1? " vez" : " vezes")+'</small></li>').join("")+'</ul>';
+      if(D.casa) a+='<p class="ltNota">Em casa, usou o aplicativo em '+D.casa.dias+(D.casa.dias===1? " dia" : " dias")+' nos últimos 30 ('+pgTempo(D.casa.min*60000)+').</p>';
+      if(a) h+=cx("Acompanhamento", a); }
+    if(fotos.length) h+=cx("Fotos das atividades", '<div class="ltFotos">'+fotos.map((f,i)=>'<button type="button" class="ltFoto" data-f="'+i+'"><img src="'+f.src+'" alt="'+escH(f.leg||"Foto da atividade")+'">'+
+      '<span>'+escH(f.leg||"")+(f.d? '<small>'+dataBR(f.d).slice(0,5)+'</small>' : '')+'</span></button>').join("")+'</div>');
+    if(D.eventos&&D.eventos.length) h+=cx("Eventos", '<ul class="ltEventos">'+D.eventos.map(v=>'<li><b>'+escH(dataCurta(v.d))+(v.h? ", "+escH(v.h) : "")+'</b><span>'+escH(v.t)+'</span>'+
+      (v.l? '<small>'+escH(v.l)+'</small>' : '')+(v.c? '<p>'+escH(v.c)+'</p>' : '')+'</li>').join("")+'</ul>');
+    return h || cx("Quase pronto", '<p>O professor do AEE ainda não escolheu o que aparece aqui.</p>');
+  }
+  function htmlGestao(D){
+    let h='<div class="ltNums">'+
+      '<div><b>'+((D.est&&D.est.n)||0)+'</b><span>Estudantes no AEE</span></div>'+
+      (D.freq!=null? '<div><b>'+D.freq+'%</b><span>Frequência nos últimos 6 meses</span></div>' : '')+
+      (D.meses&&D.meses.length? '<div><b>'+D.meses[D.meses.length-1].p+'</b><span>Atendimentos em '+escH(D.meses[D.meses.length-1].m.toLowerCase())+'</span></div>' : '')+'</div>';
+    if(D.meses){ const mx=Math.max(1,...D.meses.map(m=>m.p));
+      h+=cx("Atendimentos por mês", D.meses.map(m=>'<div class="ltMes"><span class="ltMesN">'+escH(m.m)+'</span><span class="ltBarra" aria-hidden="true"><i style="width:'+Math.round(m.p*100/mx)+'%"></i></span>'+
+        '<span class="ltMesQ">'+m.p+(m.p===1? " atendimento" : " atendimentos")+(m.f? " · "+m.f+(m.f===1? " falta" : " faltas") : "")+'</span></div>').join("")); }
+    if(D.turmas&&D.turmas.length) h+=cx("Estudantes por turma", '<ul class="ltLista">'+D.turmas.map(t=>'<li><span>'+escH(t.t)+'</span><small>'+t.n+'</small></li>').join("")+'</ul>'+
+      (D.est&&D.est.conv? '<p class="ltNota">Mais '+D.est.conv+(D.est.conv===1? " estudante convidado" : " estudantes convidados")+' para estudo de caso.</p>' : ''));
+    if(D.docs&&D.docs.length) h+=cx("Documentos concluídos", '<ul class="ltLista">'+D.docs.map(t=>'<li><span>'+escH(t.t)+'</span><small>'+t.n+'</small></li>').join("")+'</ul>');
+    if(D.eventos&&D.eventos.length) h+=cx("Eventos realizados", '<ul class="ltLista">'+D.eventos.map(v=>'<li><span>'+escH(v.t)+'</span><small>'+escH(dataCurta(v.d))+'</small></li>').join("")+'</ul>');
+    return h;
+  }
+  $("#ltAtualizar").onclick=()=>atualizar();
+  $("#ltPreviaFechar").onclick=()=>fecharPrevia();
+  function fecharPrevia(){ if(!previa) return false; previa=null; $("#ltPrevia").hidden=true; mostrar("telaComp"); return true; }
+  $("#ltFotoX").onclick=()=>$("#veuLtFoto").classList.remove("on");
+  $("#veuLtFoto").addEventListener("click", ev=>{ if(ev.target===$("#veuLtFoto")) $("#veuLtFoto").classList.remove("on"); });
+  $("#ltSair").onclick=()=>{
+    const b=$("#ltSair");
+    if(b.dataset.conf!=="1"){ b.dataset.conf="1"; b.textContent="Toque de novo para sair"; setTimeout(()=>{ b.dataset.conf=""; b.textContent="Sair deste acesso"; }, 4000); return; }
+    b.dataset.conf=""; b.textContent="Sair deste acesso";
+    papelGravarJ(CH, null); try{ localStorage.removeItem(CH_PAPEL); }catch(x){} iniciarPapel();
+  };
+  function voltar(){
+    if($("#veuLtFoto").classList.contains("on")){ $("#veuLtFoto").classList.remove("on"); return true; }
+    if($("#telaLeitura").classList.contains("on") && previa){ fecharPrevia(); return true; }
+    if($("#telaAcesso").classList.contains("on")){ $("#ltCodVoltar").click(); return true; }
+    if($("#telaLeitura").classList.contains("on")) return "fica";
+    return false;
+  }
+  return {pedirCodigo, abrir, mostrar:mostrarPrevia, voltar, emPrevia:()=>!!previa};
+})();
+
 /* ================= Progresso em casa: o que o estudante fez no aparelho dele ================= */
 let pgDias=14, pgAberto="";
 const pgChave=s=>s.estudante+"|"+(s.turma||"");
@@ -13840,12 +15174,12 @@ const PLANO=window.PLANO=(function(){
 const TUT_CH="aee_tutorial_visto";
 const TUT_PASSOS=[
   {ic:"👋", t:"Bem-vindo(a) ao Encaixe AEE", x:"Em poucos passos, você conhece o essencial do aplicativo. Se preferir, pule e volte quando quiser."},
-  {alvo:"#bMenuApp", ic:"☰", t:"Comece pelo menu", x:"Nos Ajustes do menu, cadastre a escola, as turmas, os estudantes e o horário semanal. Ali também ficam o Registro do dia, o Planejamento, a Área do professor e o Progresso em casa. O botão do menu aparece em todas as telas, e tocar em Menu traz de volta à tela inicial."},
+  {alvo:"#bMenuApp", ic:"☰", t:"Comece pelo menu", x:"Nos Ajustes do menu, cadastre a escola, as turmas, os estudantes e o horário semanal. Ali também ficam o Registro do dia, o Planejamento, a Área AEE/SRM e o Progresso em casa. O botão do menu aparece em todas as telas, e tocar em Menu traz de volta à tela inicial."},
   {alvo:"#blocoAluno", ic:"🎒", t:"Os seus estudantes", x:"Procure pelo nome ou toque em ＋ para cadastrar. Tocando no estudante, abrem-se o atendimento com jogos, as fichas e os documentos."},
   {alvo:"#inicioBox", ic:"📅", t:"A sua agenda", x:"Veja o dia ou a semana: atendimentos, eventos, datas comemorativas e aniversários. Toque num atendimento para abrir o estudante; o ＋ cria um evento."},
   {alvo:"#anotBox", ic:"✎", t:"Anotações rápidas", x:"Escreva ou fale pelo microfone. O primeiro botão guarda a anotação no Registro do dia."},
   {ic:"📱", t:"Estudantes e professores de sala", x:"Em Menu › Celular e tablet, você gera o código do dia. Com ele, o estudante treina em casa e o professor de sala entra na turma dele pelo celular."},
-  {ic:"📘", t:"O PEI é feito pelos professores de sala", x:"Cada professor de sala preenche o PEI da disciplina dele, no celular. Você recebe tudo em Menu › PEI dos professores de sala, por turma e disciplina, completa as informações do AEE e gera o PDF para assinar."},
+  {ic:"📘", t:"O PEI é feito pelos professores de sala", x:"Cada professor de sala preenche o PEI da disciplina dele, no celular. Você recebe tudo em Menu › Professores de sala, por turma e disciplina, completa as informações do AEE e gera o PDF para assinar."},
   {ic:"✅", t:"Tudo pronto", x:"Os registros ficam guardados neste aparelho; faça a cópia de segurança com frequência. Para rever este tutorial, abra Menu › Tutorial."}
 ];
 let tutI=0;
@@ -13912,6 +15246,8 @@ function voltarNoAparelho(){
   if($("#veuInstalar").classList.contains("on")){ $("#veuInstalar").classList.remove("on"); return true; }
   if($("#veuStop").classList.contains("on")){ $("#veuStop").classList.remove("on"); return true; }
   if($("#veuFim").classList.contains("on")){ $("#veuFim").classList.remove("on"); return true; }
+  if($("#veuPf").classList.contains("on") && !$("#veuConfirma").classList.contains("on")){ fecharPfReg(); return true; }
+  if($("#veuJogosEst").classList.contains("on")){ fecharJe(); return true; }
   if($("#veuEst").classList.contains("on")){ fecharMenuEstudante(); return true; }
   if($("#veuMenu").classList.contains("on")){ fecharMenu(); return true; }
   /* na tela do atendimento, o Voltar do tablet é o Encerrar e o STOP juntos */
@@ -13921,7 +15257,7 @@ function voltarNoAparelho(){
   if($("#balaoQ") && $("#balaoQ").classList.contains("on")){ $("#balaoQ").classList.remove("on"); return true; }
   if(AREA.voltar()) return true;
   /* telas fora da Área do professor: o mesmo caminho dos antigos botões ◂ Voltar */
-  const VOLTA = {telaCfg:"#bFecharCfg", telaSemTab:"#stVoltar", telaDia:"#diaVoltar",
+  const VOLTA = {telaCfg:"#bFecharCfg", telaSemTab:"#stVoltar", telaDia:"#diaVoltar", telaComp:"#cmVoltar",
                  telaPlanejar:"#plVoltar", telaAluno:"#bVoltaProf"};
   for(const t in VOLTA){ if($("#"+t).classList.contains("on")){ $(VOLTA[t]).click(); return true; } }
   // fora da abertura, o aplicativo fica onde está: nada se perde por engano
@@ -13947,7 +15283,7 @@ retomarSessao();
 /* ---------- versão e atualização ----------
    O aplicativo se atualiza sozinho: basta o tablet pegar internet uma vez.
    Nada precisa ser instalado de novo. O botão em Ajustes força a procura. */
-const VERSAO = "82";
+const VERSAO = "86";
 let recarregandoVersao = false;
 
 function marcarVersao(){
