@@ -4,9 +4,9 @@
    assim, basta o tablet pegar rede uma vez para receber a versão nova, sem
    precisar instalar nada de novo. Os ícones e o manifesto continuam vindo do
    que está guardado, por serem fixos. */
-const CACHE = "aee-srm-v89";
+const CACHE = "aee-srm-v89-2";
 const ARQUIVOS = ["./","./index.html","./manifest.webmanifest",
-                  "./logo-aee-192.png","./logo-aee-512.png"];
+                  "./logo-aee-192.png","./logo-aee-512.png","./logo-aee-mascara-512.png"];
 
 self.addEventListener("install", e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting()));
