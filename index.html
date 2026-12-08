@@ -1794,6 +1794,45 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
 .cmAcoes{margin-top:14px;gap:8px}
 .cmPerigo{color:var(--vermelho)}
 #cmGes .cmDet{margin-top:0}
+/* ===================== Ficha de Observação Pedagógica e PEI (Caderno 3 da PNEEI) ===================== */
+.peIndRot{margin:14px 0 6px;font-size:.95rem;line-height:1.35}
+.pdCx h4+.peIndRot{margin-top:6px}
+.peEsc .chip{padding:7px 12px;font-size:.86rem}
+.peH4{margin-top:16px!important}
+.lvGrade{display:flex;flex-direction:column;margin-top:4px}
+.lvGLin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:8px 0;border-top:1px solid #E9EEF1}
+.lvGLin:first-child{border-top:0}
+.lvGLin>span{font-size:.95rem;line-height:1.35}
+.lvGLin .apChips{justify-content:flex-end}
+.lvGLin .chip{padding:6px 11px;font-size:.84rem}
+@media (max-width:760px){ .lvGLin{grid-template-columns:minmax(0,1fr)} .lvGLin .apChips{justify-content:flex-start} }
+/* ===================== Avisos ===================== */
+.avNovo{padding:16px 18px;margin-top:12px}
+.avNovo textarea{width:100%}
+.avConta{margin:4px 2px 0;text-align:right;font-size:.8rem;color:#5B6F78}
+.avGrupo{margin-top:16px}
+.avGrupoTopo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.avGrupoTopo .apRot{margin:0}
+.avTodos{border:0;background:none;padding:6px 2px;font:600 .88rem var(--disp);color:var(--mar);cursor:pointer}
+.avGrupo .chip small{font-weight:500;opacity:.8;margin-left:4px}
+.avGrupo .chip:disabled{opacity:.55;cursor:default}
+.avAcoes{margin-top:18px}
+.avItem{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding:12px 16px}
+.avItem+.avItem{border-top:1px solid #E9EEF1}
+.avItemTx{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 260px}
+.avItemTx small{font-size:.84rem;color:#5B6F78}
+.avItemTx p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.avItemTx .avFalha{color:var(--vermelho)}
+.avLink{border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--mar);text-decoration:underline;cursor:pointer}
+#avEnviados .vazio,#avPara .vazio{padding:14px 16px;margin:0}
+/* nos aparelhos de quem recebe */
+.avLista{list-style:none;margin:0;padding:0}
+.avLista li{display:flex;flex-direction:column;gap:3px;padding:10px 0}
+.avLista li+li{border-top:1px solid var(--iS)}
+.avLista small{font-size:.84rem;color:var(--i2)}
+.avLista li.novo small b{color:#B4471A;font-weight:700}
+.avLista p{margin:0;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}
+#eaAvisos .ltCartao,#pdAvisos .ltCartao{margin:6px 0 14px}
 /* ===================== Família e gestão: leitura ===================== */
 body.papelFam,body.papelGes,body:has(#telaAcesso.on),body:has(#telaLeitura.on){background:#F2F2F7}
 body.papelFam .btnMenuApp,body.papelGes .btnMenuApp{display:none!important}
@@ -2186,6 +2225,7 @@ body.papelFam .btnMenuApp,body.papelGes .btnMenuApp{display:none!important}
       <h1 class="iosTitulo" id="eaOla">Olá!</h1><p class="iosSub" id="eaTurma"></p></div>
     <button type="button" class="iosBtn iosBtnG" id="eaComecar">Começar</button>
     <p class="sincRec" id="eaRec"></p>
+    <div id="eaAvisos"></div>
     <p class="eaFila" id="eaFila"></p>
     <div class="iosGrupo iosFim"><button type="button" class="iosLinha iosPerigo" id="eaSair">Não sou eu</button></div>
   </div>
@@ -2222,6 +2262,7 @@ body.papelFam .btnMenuApp,body.papelGes .btnMenuApp{display:none!important}
     <h1 class="iosTitulo" id="pdTurma">Turma</h1>
     <p class="iosSub" id="pdQuem"></p>
     <p class="sincRec" id="pdRec"></p>
+    <div id="pdAvisos"></div>
     <p class="iosRot">Estudantes atendidos no AEE</p>
     <div id="pdLista"></div>
     <div class="iosGrupo">
@@ -2299,6 +2340,25 @@ body.papelFam .btnMenuApp,body.papelGes .btnMenuApp{display:none!important}
     <p class="evSalvo" id="evSalvo" aria-live="polite"></p>
     <div class="evBts"><button type="button" class="btn vermelha" id="evExcluir">Excluir evento</button><button type="button" class="btn mar" id="evDocPdf">Documentação em PDF</button></div>
   </div>
+</section>
+
+<!-- ============ Avisos: o AEE escreve, escolhe quem recebe e o aviso aparece nas notificações ============ -->
+<section class="tela" id="telaAvisos">
+  <div class="pdTopo">
+    <div><h1>Avisos <span class="q" role="button" tabindex="0" data-q="Escreva o aviso, marque quem recebe e toque em Enviar aviso.&#10;Famílias, gestão escolar e professores de sala com código recebem pela internet, e o aviso aparece nas notificações do aparelho deles.&#10;Estudantes e professores ligados pelo Wi-Fi recebem quando o aparelho deles abrir o aplicativo no mesmo Wi-Fi do tablet do AEE.">?</span></h1>
+      <p>Estudantes, famílias, professores de sala e gestão</p></div>
+    <div class="linha"><button type="button" class="btn" id="avVoltar">Voltar</button></div>
+  </div>
+  <div class="pdPainel avNovo">
+    <label class="apRot" for="avTexto">Aviso</label>
+    <textarea id="avTexto" rows="4" maxlength="500" placeholder="Ex.: Amanhã não haverá atendimento na SRM."></textarea>
+    <p class="avConta" id="avConta">0 de 500</p>
+    <div id="avPara"></div>
+    <div class="linha avAcoes"><button type="button" class="btn mar" id="avEnviar">Enviar aviso</button></div>
+    <p class="sincRec" id="avRec"></p>
+  </div>
+  <div class="rotulo">Avisos enviados</div>
+  <div class="pdPainel" id="avEnviados"></div>
 </section>
 
 <!-- ============ Compartilhar: áreas da família e da gestão escolar (só o AEE tem login) ============ -->
@@ -2965,7 +3025,9 @@ body.papelFam .btnMenuApp,body.papelGes .btnMenuApp{display:none!important}
     <div class="apIndice" id="lvIndice"></div>
   </div>
 
+  <div id="lvPneei"></div>
   <div id="lvPerguntas"></div>
+  <div id="lvBarrG"></div>
 
   <div class="apSugItem apPdt ah lvAviso" id="lvAvisoAh"></div>
 
@@ -3326,7 +3388,8 @@ body.papelFam .btnMenuApp,body.papelGes .btnMenuApp{display:none!important}
       <button type="button" data-ir="pei"><span class="ic">📘</span>Professores de sala</button></div></div>
     <div class="menuGrupo"><h4>Compartilhar</h4><div class="menuLista">
       <button type="button" data-ir="compFam"><span class="ic">👪</span>Área da família</button>
-      <button type="button" data-ir="compGes"><span class="ic">🏫</span>Área da gestão</button></div></div>
+      <button type="button" data-ir="compGes"><span class="ic">🏫</span>Área da gestão</button>
+      <button type="button" data-ir="avisos"><span class="ic">📣</span>Avisos</button></div></div>
     <div class="menuGrupo"><h4>Cadastros</h4><div class="menuLista">
       <button type="button" data-ir="prof"><span class="ic">👤</span>Professores</button>
       <button type="button" data-ir="cfgTurmas"><span class="ic">👥</span>Turmas</button>
@@ -3739,7 +3802,7 @@ const PDF = (()=>{
 
       /* título de seção: régua de destaque + nome */
       secao(titulo,{cor=[.110,.200,.240],tam=9.5,antes=14,depois=6}={}){
-        api.reservar(38);
+        api.reservar(64);
         y-=antes;
         espaco(3);
         retangulo(MARGEM,y,UT,1.1,cor);
@@ -3824,12 +3887,12 @@ const PDF = (()=>{
       },
 
       /* linhas de assinatura lado a lado, com o nome (opcional) e o rótulo embaixo */
-      assinaturas(rotulos,{cor=[.29,.41,.45],tam=8,nomes=null,corNome=[.086,.196,.235]}={}){
+      assinaturas(rotulos,{cor=[.29,.41,.45],tam=8,nomes=null,corNome=[.086,.196,.235],espaco=40}={}){
         const n=rotulos.length, vao=28, w=(UT-vao*(n-1))/n;
         const blocos=rotulos.map((r,i)=>({nome: nomes&&nomes[i]? limpar(nomes[i]) : "", rot: quebrar(r,tam,false,w-4)}));
         const alt=Math.max(...blocos.map(b=>(b.nome? 9*1.3 : 0)+b.rot.length*tam*1.3));
-        api.reservar(48+alt);
-        y-=40;
+        api.reservar(espaco+8+alt);
+        y-=espaco;
         blocos.forEach((b,i)=>{
           const x=MARGEM+i*(w+vao); let yy=y-4;
           ops.push("0 0 0 RG .7 w "+x.toFixed(1)+" "+y.toFixed(1)+" m "+(x+w).toFixed(1)+" "+y.toFixed(1)+" l S");
@@ -3894,7 +3957,7 @@ const PDF = (()=>{
     };
     return api;
   }
-  return {criar, LARG, ALT, MARGEM, UTIL, _limpar:limpar, figuras:comPalavras};
+  return {criar, LARG, ALT, MARGEM, UTIL, BASE, _limpar:limpar, figuras:comPalavras};
 })();
 
 </script>
@@ -4321,6 +4384,7 @@ function irPara(alvo){
   if(alvo==="pei") return abrirPei();
   if(alvo==="compFam") return COMP.abrir("fam");
   if(alvo==="compGes") return COMP.abrir("ges");
+  if(alvo==="avisos") return AVISOS.abrir();
   if(alvo==="prof") return abrirProfCad();
   if(alvo==="tutorial") return abrirTutorial();
   pintarCfg(); const t=$("#telaCfg"); t.classList.add("soUm");
@@ -4332,7 +4396,7 @@ $("#bMenuApp").onclick=abrirMenu;
 $("#bMenuFechar").onclick=fecharMenu;
 $("#bMenuInicio").onclick=irInicio;
 /* o botão do menu aparece no topo de todas as telas do professor do AEE */
-["telaDia","telaSemTab","telaPlanejar","telaPei","telaEventos","telaProgresso","telaRel","telaCfg","telaComp",
+["telaDia","telaSemTab","telaPlanejar","telaPei","telaEventos","telaProgresso","telaRel","telaCfg","telaComp","telaAvisos",
  "telaArea","telaFicha","telaOcorr","telaRoteiros","telaPdt","telaVisita","telaOficio"].forEach(id=>{
   const t=$("#"+id); if(!t) return;
   const topo=t.querySelector(":scope > .barraSessao, :scope > .pdTopo, :scope > .escola"); if(!topo) return;
@@ -4616,7 +4680,7 @@ function gerarFolhaMes(ano, mes){
   d.texto("Registro diário de atividades",{tam:16,negrito:true,cor:TINTA,depois:2});
   d.texto(MES[mes].charAt(0).toUpperCase()+MES[mes].slice(1)+" de "+ano,{tam:9.5,cor:CINZA,depois:10});
   const meia=U/2;
-  d.ficha([[ ["Professor(a) do AEE", nomeBonito(profEscolhido), .6], ["Mês", MES[mes]+" de "+ano, .4] ]]);
+  d.ficha([[ ["Professor(a) do AEE", nomeBonito(profEscolhido || ((cfg.professores||[]).length===1? cfg.professores[0] : "")), .6], ["Mês", MES[mes]+" de "+ano, .4] ]]);
 
   const hhmm=n=>String(n).padStart(2,"0");
   const ultimo=new Date(ano, mes+1, 0).getDate(), hoje=new Date();
@@ -4902,7 +4966,7 @@ function evComunicadoPadrao(e){
   return "Prezada família,\n\nConvidamos você para o evento “"+(e.titulo||"[nome do evento]")+"”"+quando+"."+(e.local? " Local: "+e.local+"." : "")+"\n\n"+
     (e.objetivo? e.objetivo.trim()+"\n\n" : "")+
     "A sua presença faz diferença no desenvolvimento do(a) estudante e fortalece o trabalho entre a família e a escola. Contamos com você!\n\n"+
-    "Atenciosamente,\n"+(nomeBonito(profEscolhido||"")||"[nome]")+"\nProfessor(a) do Atendimento Educacional Especializado";
+    "Atenciosamente,\n"+(nomeBonito(profEscolhido||(cfg.professores||[])[0]||"")||"______________________________")+"\nProfessor(a) do Atendimento Educacional Especializado";
 }
 function pintarEditorEvento(){
   const e=evAtual(); if(!e) return;
@@ -7790,6 +7854,52 @@ const OPCOES_ALERTA = {
  "Presenciou ou sofreu violência física, verbal ou psicológica": "violencia" };
 const campoAlerta = rot => ({ tipo: "marcar", rot, alerta: true, opcoes: Object.keys(OPCOES_ALERTA).concat(["Nenhum destes sinais"]) });
 
+/* ===== PNEEI · Caderno 3 (MEC, 2026): Ficha de Observação Pedagógica do Estudante (Apêndice 1) e PEI (Apêndice 4) =====
+   Listas usadas pelo professor de sala (no celular), pelo professor do AEE (no tablet) e nos PDF. */
+/* documentos do AEE que chegam ao professor da sala (pelo Wi-Fi ou pela internet): o plano pedagógico,
+   sem diagnóstico, laudo, medicação ou contato, nem nos rótulos nem nos textos corridos */
+const docParaSala=(()=>{
+  const TIRAR=/diagn[oó]stic|\bcid\b|laudo|endere[cç]o|telefone|celular|whats|\bcpf\b|\brg\b|\bnis\b|cart[aã]o do sus|medica|rem[eé]dio/i;
+  const TIRAR_TX=/diagn[oó]stic|\bcid\b|laudo|medica|rem[eé]dio/i;
+  const limpaTx=t=>(String(t||"").match(/[^.!?]+[.!?]*/g)||[]).filter(f=>!TIRAR_TX.test(f)).join("").trim();
+  function limpaItem(it){
+    const o=Object.assign({}, it);
+    if(o.t!=null) o.t=limpaTx(o.t);
+    if(Array.isArray(o.sub)) o.sub=o.sub.map(x=>[x[0], limpaTx(x[1])]).filter(x=>x[1]);
+    return o;
+  }
+  return function(d){ if(!d) return null;
+    return Object.assign({}, d, {secoes:(d.secoes||[]).map(s=>Object.assign({}, s, {itens:(s.itens||[]).filter(it=>!TIRAR.test(it.rot||"")).map(limpaItem)
+      .filter(it=>(it.t!=null && it.t) || (it.sub && it.sub.length))})).filter(s=>s.itens.length)}); };
+})();
+const PNEEI={
+  ctx:["Sala de aula comum","Recreio e intervalos","Alimentação","Entrada e saída","Educação Física","Outras atividades da escola"],
+  ind:["Interage com os colegas da turma","Interage com professores e demais profissionais da escola","Participa das atividades escolares coletivas",
+       "Realiza as tarefas propostas","Participa das brincadeiras ou interações no recreio","Expressa sentimentos, preferências ou desconfortos",
+       "Compreende orientações, combinados e comandos cotidianos","Locomove-se pelos espaços da escola","Alimenta-se no contexto escolar",
+       "Realiza cuidados pessoais, como ida ao banheiro e higiene"],
+  esc:["Sem apoio","Com apoio esporádico","Com apoio frequente","Com apoio permanente","Não observado"],
+  escCurta:["Sem apoio","Esporádico","Frequente","Permanente","Não observado"],
+  fech:["Apresenta seletividade alimentar?","Faz uso de algum recurso de Tecnologia Assistiva?","Necessita de mediação para participar das atividades escolares?",
+        "Demanda recursos didáticos concretos, visuais, táteis ou manipuláveis para compreender os conceitos trabalhados?",
+        "Necessita de apoio para alimentar-se?","Necessita de apoio para locomover-se?","Necessita de apoio para cuidados pessoais?",
+        "Os colegas oferecem algum tipo de apoio no cotidiano escolar?"],
+  snp:["Sim","Não","Parcialmente"],
+  barr:["Comunicacionais","Metodológicas","Tecnológicas","Atitudinais","Arquitetônicas","Urbanísticas","Nos transportes"],
+  prof:["Professor(a) do AEE","Profissional de apoio escolar","Coordenação ou orientação pedagógica","Intérprete de Libras","Outros professores da turma"],
+  colab:["Atuação conjunta em sala com o professor do AEE","Conversas de planejamento com o professor do AEE","Reunião com a família",
+         "Reunião com profissionais da rede de apoio","PEI-Painel na sala dos professores"],
+  acess:["Material concreto","Mapas mentais e esquemas","Glossário prévio dos conceitos","Texto em tópicos ou com imagens","Tutoria por pares",
+         "Pequenos grupos","Comunicação alternativa (CAA)","Material tátil ou manipulável","Exemplos práticos do cotidiano","Jogos"],
+  adeq:["Na apresentação do conteúdo","Pausas durante a rotina","No espaço da sala de aula","Na rotina da turma","Organização diferenciada da turma"],
+  rec:["Computador ou tablet","Material ampliado ou com contraste","Material em alto relevo ou Braille","Jogos e material concreto","Imagens",
+       "Música, encenação e outras linguagens"],
+  med:["Com mediação","Com pouca mediação","Sem mediação"],
+  tempo:["Mais tempo","Em ambiente diferente da sala","Em dupla"],
+  ta:["Computador ou tablet","Prancha ou outro recurso de CAA","Material ampliado ou com contraste","Material em alto relevo ou Braille"],
+  sn:["Sim","Não"]
+};
+
 const FICHAS = {
 
  /* ─────────────── 1 · FICHA DE OBSERVAÇÃO PEDAGÓGICA ───────────────
@@ -8127,12 +8237,17 @@ const FICHAS = {
   titulo: "PAEE: Plano de Atendimento Educacional Especializado",
   arquivo: "PAEE",
   icone: "🎯", cor: "--verde",
-  desc: "Identificação, relato do caso, recursos, tecnologia assistiva, profissionais de apoio e acompanhamento.",
+  desc: "Plano de AEE do Caderno 3 da PNEEI: objetivos, organização na SRM, barreiras, recursos, articulações com a sala comum e a família, e acompanhamento.",
   rotData: "Data", rotTurma: "Série/turma",
   assinaturas: ["Professor(a) do AEE", "Coordenação pedagógica", "Professor(a) da sala comum"],
-  credito: "Material elaborado a partir dos estudos de POKER (2013).",
+  credito: "Organizado conforme o Plano de AEE do Caderno Pedagógico 3 da PNEEI (MEC, 2026) e os estudos de POKER (2013).",
+  /* as seções novas ficam no fim da lista (as respostas guardadas dependem da posição); a ordem do caderno vem daqui */
+  ordem: [0,1, 7,8,9,2,3,4,10,11,12,13,14,5, 6],
+  partes: [{ titulo: "Identificação do estudante a partir do estudo de caso", n: 2 },
+           { titulo: "Etapa I: plano de atendimento", n: 12 },
+           { titulo: "Etapa II: avaliação e acompanhamento", n: 1 }],
   secoes: [
-   { titulo: "Identificação do estudante", campos: [
+   { titulo: "Dados do estudante", campos: [
      { tipo: "data", rot: "Data de nascimento", idade: true },
      { tipo: "texto", rot: "Escola do estudante", lembrar: true },
      { tipo: "escolha", rot: "Turno", opcoes: ["Manhã", "Tarde", "Integral"] },
@@ -8151,17 +8266,53 @@ const FICHAS = {
          "Combinação das adaptações entre os professores das disciplinas", "Apoio na passagem dos anos iniciais para os anos finais"] },
      { tipo: "marcar", rot: "No ensino médio", etapa: ["em"], opcoes: ["Orientação para o projeto de vida", "Apoio para o ENEM e os processos seletivos",
          "Orientação para cursos técnicos e o mundo do trabalho", "Uso do celular para se organizar (agenda, alarmes, lembretes)"] } ]},
-   { titulo: "Recursos de tecnologia assistiva utilizados pelo estudante", campos: [
+   { titulo: "Recursos de tecnologia assistiva e de comunicação aumentativa e alternativa (CAA)", campos: [
      { tipo: "marcar", rot: "Categorias", opcoes: ["Auxílios para a vida diária e a vida prática", "Recursos de acessibilidade ao computador", "Projetos arquitetônicos para acessibilidade", "Órteses e próteses", "Adequação postural", "Auxílios de mobilidade", "Auxílios para ampliação da função visual e recursos que traduzem conteúdos visuais em áudio ou informação tátil", "Auxílios para ampliação da função auditiva e recursos que traduzem áudio em imagem, texto e língua de sinais", "Esporte e lazer", "Não utiliza"] },
      { tipo: "area", rot: "Especifique os recursos marcados" },
      { tipo: "marcar", rot: "Comunicação aumentativa ou alternativa", opcoes: ["Alfabeto móvel", "Figuras avulsas", "Fotos", "Numerais", "Pictogramas", "Prancha de comunicação", "Prancha temática", "Softwares educacionais", "Materiais adaptados", "Não faz uso de recurso alternativo ou aumentativo"], qual: "Outros recursos ou detalhes" } ]},
-   { titulo: "Profissionais de apoio escolar, intérprete de Libras e guia-intérprete", campos: [
+   { titulo: "Profissional de apoio escolar, tradutor e intérprete de Libras e guia-intérprete", campos: [
      { tipo: "marcar", rot: "O estudante necessita dos serviços de", opcoes: ["Profissional de apoio (cuidador)", "Intérprete de Libras", "Guia-intérprete", "Não necessita"] } ]},
-   { titulo: "Demandas para a rede de proteção social e articulação intersetorial", campos: [
+   { titulo: "Articulações intersetoriais, quando identificadas no estudo de caso", campos: [
      { tipo: "marcar", rot: "Demandas", opcoes: ["Não há demandas no momento", "Saúde (UBS, CAPS, especialistas)", "Assistência social (CRAS, CREAS)", "Conselho Tutelar", "Transporte escolar"], qual: "Outra" },
      { tipo: "area", rot: "Descrição das demandas" } ]},
-   { titulo: "Acompanhamento e avaliação dos recursos do PAEE", campos: [
-     { tipo: "area", rot: "Acompanhamento e avaliação", atalhos: ["Registros dos atendimentos no aplicativo", "Observação do professor do AEE", "Conversa com os professores da sala comum", "Reuniões com a família", "Revisão do plano ao fim do período"] } ]},
+   { titulo: "Ações de avaliação e acompanhamento", campos: [
+     { tipo: "area", rot: "Acompanhamento e avaliação", atalhos: ["Registros dos atendimentos no aplicativo", "Observação do professor do AEE", "Conversa com os professores da sala comum", "Reuniões com a família", "Revisão do plano ao fim do período", "Ajuste do plano, no mínimo, a cada semestre, com a equipe escolar e a família"] } ]},
+   /* ── seções do Plano de AEE do Caderno 3 da PNEEI (Apêndice 3) ── */
+   { titulo: "Objetivos do plano de AEE", campos: [
+     { tipo: "area", rot: "Objetivos do plano", atalhos: ["Propor ações de curto, médio e longo prazo para a eliminação de barreiras",
+         "Buscar estratégias para a superação de barreiras comunicacionais", "Reorganizar espaços, estratégias e escolhas didáticas",
+         "Ampliar a participação do estudante nas atividades da turma", "Favorecer a autonomia nas atividades escolares"] } ]},
+   { titulo: "Organização do atendimento na Sala de Recursos Multifuncionais (SRM)", campos: [
+     { tipo: "escolha", rot: "Frequência na SRM", opcoes: ["1 vez por semana", "2 vezes por semana", "3 vezes por semana"] },
+     { tipo: "escolha", rot: "Acompanhamento na sala comum", opcoes: ["Não há", "1 vez por semana", "2 vezes por semana", "Quinzenal"] },
+     { tipo: "texto", rot: "Tempo de atendimento", dica: "ex.: 45 a 50 minutos" },
+     { tipo: "escolha", rot: "Composição do atendimento", opcoes: ["Individual", "Coletivo", "Individual e coletivo"] } ]},
+   { titulo: "Barreiras identificadas para a participação do estudante nas atividades escolares", campos: [
+     { tipo: "area", rot: "Barreiras físicas: arquitetônicas, urbanísticas e de transporte", atalhos: ["Calçada ou acesso irregular",
+         "Ambientes acessíveis só por escada", "Mobiliário inadequado", "Transporte escolar irregular", "Nenhuma barreira física identificada"] },
+     { tipo: "area", rot: "Barreiras pedagógicas: comunicacionais, metodológicas, tecnológicas e atitudinais", atalhos: ["Orientações dadas apenas de forma oral",
+         "Atividades sem adaptação de conteúdo, tempo ou forma de resposta", "Falta de recursos de tecnologia assistiva",
+         "Baixa expectativa sobre o que o estudante pode aprender", "Organização da sala que dificulta a interação com a turma"] } ]},
+   { titulo: "Materiais a serem produzidos para a acessibilização curricular na sala de aula", campos: [
+     { tipo: "area", rot: "Materiais a produzir", atalhos: ["Material impresso em fonte ampliada", "Fotos e imagens para a comunicação alternativa",
+         "Plano inclinado para apoio de livros", "Régua de leitura (tiposcópio)", "Lápis e canetas engrossados", "Rotina visual da turma"] } ]},
+   { titulo: "Materiais e equipamentos a serem adquiridos pela escola", campos: [
+     { tipo: "area", rot: "Materiais e equipamentos", atalhos: ["Tablet ou notebook para a sala de aula e o AEE", "Mesa acessível",
+         "Recursos de tecnologia assistiva", "Jogos pedagógicos", "Não há necessidade de aquisição no momento"] } ]},
+   { titulo: "Profissionais da escola que receberão orientação e apoio do professor do AEE", campos: [
+     { tipo: "marcar", rot: "Profissionais", opcoes: ["Professores do ensino comum", "Profissional de apoio escolar", "Equipe diretiva e pedagógica",
+         "Equipe de merenda e nutrição", "Secretaria, portaria e inspeção", "Transporte escolar"], qual: "Outros" } ]},
+   { titulo: "Articulações com os professores do ensino comum", campos: [
+     { tipo: "marcar", rot: "Como a articulação acontece", opcoes: ["Planejamento colaborativo", "Acompanhamento do AEE na sala comum",
+         "Observação em sala e relatório de sala enviados pelo aplicativo", "PEI elaborado em conjunto", "PEI-Painel na sala dos professores",
+         "Reuniões periódicas"] },
+     { tipo: "area", rot: "Objetivos da articulação", atalhos: ["Identificar juntos as barreiras e os desafios das aulas",
+         "Planejar estratégias acessíveis para a turma", "Integrar a acessibilidade aos conhecimentos de cada área",
+         "Combinar as adaptações das atividades e das avaliações"] } ]},
+   { titulo: "Articulações com a família do estudante", campos: [
+     { tipo: "area", rot: "Articulação com a família", atalhos: ["Conhecer o estudante para além do contexto escolar",
+         "Reuniões periódicas com a família", "Combinar as rotinas da escola e de casa", "Avisos do professor do AEE pelo aplicativo",
+         "Participação da família na revisão do plano"] } ]},
   ]
  },
 
@@ -8174,6 +8325,7 @@ const FICHAS = {
   icone: "📈", cor: "--dourado",
   desc: "Organização do atendimento, planejamento por área, ações colaborativas e avaliação do período.",
   rotData: "Data", rotTurma: "Série/turma",
+  assinaturas: ["Professor(a) do AEE", "Coordenação pedagógica"],
   credito: "Material elaborado a partir dos estudos de POKER (2013).",
   secoes: [
    { titulo: "Identificação", campos: [
@@ -8897,6 +9049,14 @@ const AUTO = (()=>{
     p.sugestoes.forEach(x=>{ const r=RECURSOS_PAEE[x]; if(r && rec.indexOf(r)<0) rec.push(r); });
     if(rec.length) out.marcar.s2c0=rec;
     if(p.alertas.length || p.terapias.length) out.marcar.s5c0=["Saúde (UBS, CAPS, especialistas)"];
+    /* barreiras marcadas como presentes no mapeamento (Ficha de Observação, seções 11 a 14) */
+    const D=respostas(B.diag), achadas=secs=>{ const L=[];
+      secs.forEach(k=>{ const sec=FICHAS.diag.secoes[k]; (sec? sec.campos : []).forEach(c=>{ if(c.tipo==="grade" && !foraDaFicha(c))
+        c.itens.forEach(it=>{ if(eh(D,it,["Presente","Em parte"])) L.push(it); }); }); });
+      return L.length? L.join("; ")+"." : ""; };
+    const bf=achadas([11]), bp=achadas([12,13,14]);
+    if(bf) out.texto.s9c0=bf;
+    if(bp) out.texto.s9c1=bp;
     return out;
   }
 
@@ -9441,7 +9601,7 @@ const AREA = (()=>{
   }
 
   /* ---------- cópia de segurança ---------- */
-  const CHAVES_COPIA=["aee_cfg","aee_sessoes","aee_fichas","aee_arquivo","aee_fichas_feitas","aee_sug_ocultas","aee_area_lembrar","aee_area_prof","aee_diario","aee_ocorrencias","aee_quadro","aee_pdt","aee_visitas","aee_oficios","aee_anotacoes","aee_pei","aee_relsala","aee_sugestoes","aee_pei_info","aee_eventos","aee_portfolio","aee_compartilhar"];
+  const CHAVES_COPIA=["aee_cfg","aee_sessoes","aee_fichas","aee_arquivo","aee_fichas_feitas","aee_sug_ocultas","aee_area_lembrar","aee_area_prof","aee_diario","aee_ocorrencias","aee_quadro","aee_pdt","aee_visitas","aee_oficios","aee_anotacoes","aee_pei","aee_relsala","aee_sugestoes","aee_pei_info","aee_eventos","aee_portfolio","aee_compartilhar","aee_avisos_env"];
   function pintarCopia(){
     const ult=+localStorage.getItem(CH_COPIA)||0, mud=+localStorage.getItem(CH_MUDOU)||0;
     $("#apUltima").innerHTML = ult ? "Última cópia: <b>"+dataBR(ult)+", às "+horaBR(ult)+"</b>."
@@ -10053,7 +10213,7 @@ const AREA = (()=>{
     const {TINTA,CINZA,MAR,CLARO}=COR, U=PDF.UTIL, INST=instDe(f.inst);
     d.rodape("Sala de Recursos Multifuncionais · Atendimento Educacional Especializado");
     d.rodapeInst(contatosInst(INST));
-    d.selo("Documento nº "+COD);
+    d.selo("Documento nº "+COD+" · uso restrito da equipe escolar");
     cabecalhoInst(d, INST);
     d.texto(S.titulo,{tam:16,negrito:true,cor:TINTA,depois:10});
     d.ficha([
@@ -10067,12 +10227,12 @@ const AREA = (()=>{
               "ainda sem matrícula no Atendimento Educacional Especializado.",{tam:8.4,negrito:true,cor:[.48,.29,.62],depois:2});
     }
   }
-  /* código de verificação e avisos finais, iguais em todos os documentos */
+  /* fecho comum: a fonte do modelo (o número do documento já está no cabeçalho e no rodapé de cada página) */
   function fechoDoc(d, S, COD){
-    const {CINZA,MAR,CLARO}=COR;
-    d.reservar(40); d.pular(16);
-    if(S.credito) d.texto(S.credito,{tam:7.4,cor:CINZA,alinha:"c",depois:2});
-    d.texto("Documento nº "+COD+" · uso restrito da equipe escolar.",{tam:7.4,cor:CINZA,alinha:"c"});
+    const {CINZA}=COR;
+    if(!S.credito) return;
+    d.reservar(30); d.pular(16);
+    d.texto(S.credito,{tam:7.4,cor:CINZA,alinha:"c",depois:2});
   }
   const MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
   function dataExtenso(iso){
@@ -10262,13 +10422,14 @@ const AREA = (()=>{
     return res;
   }
 
-  function gerarFichaPdf(f){
+  function gerarFichaPdf(f, compacto){
     const S=FICHAS[f.tipo];
     if(S.termo) return gerarTermoPdf(f);
     if(S.relatorio) return gerarRelatorioPdf(f);
     const {TINTA,CINZA,MAR,ZEBRA,CLARO,VAZIO,VERM,VERM_CLARO}=COR;
     const d=PDF.criar(), COD=codigoFicha(f), U=PDF.UTIL;
     cabecalhoDoc(d, f, S, COD);
+    if(S.aviso){ d.pular(6); d.texto(S.aviso,{tam:8.2,cor:CINZA,depois:0}); }
 
     /* pontos de atenção em destaque, logo depois da identificação.
        Sinais marcados como "só no aplicativo" (violência) ficam fora do papel:
@@ -10309,7 +10470,7 @@ const AREA = (()=>{
       /* o título da seção não fica sozinho no pé da página: desce junto com o primeiro bloco */
       const t0=s.campos[0]&&s.campos[0].tipo;
       d.reservar(t0==="quadro"? 170 : t0==="grade"? 110 : 70);
-      d.secao((nOrd+1)+". "+s.titulo+(s.opcional? " (parte opcional)" : ""));
+      d.secao((nOrd+1)+". "+s.titulo+(s.opcional? " (parte opcional)" : ""), compacto? {antes:9} : {});
       let z=0;
       s.campos.forEach((c,j)=>{
         const id="s"+i+"c"+j;
@@ -10377,9 +10538,16 @@ const AREA = (()=>{
       });
     });
 
-    if(S.aviso){ d.pular(10); d.texto(S.aviso,{tam:8,cor:CINZA,depois:2}); }
-    if(S.assinaturas && S.assinaturas.length){ d.pular(18); d.assinaturas(S.assinaturas,{cor:CINZA}); }
-    fechoDoc(d, S, COD);
+    /* a fonte do modelo vem antes das assinaturas: assim nenhuma linha solta vai sozinha para uma página nova */
+    if(S.credito){ d.reservar(24); d.pular(10); d.texto(S.credito,{tam:7.4,cor:CINZA,alinha:"c",depois:0}); }
+    if(S.assinaturas && S.assinaturas.length){
+      const nomes=S.assinaturas.map(r=> r==="Professor(a) do AEE"? nomeBonito(f.prof||"")
+        : (r==="Coordenação pedagógica" && f.tipo==="pdi")? nomeBonito(limpo(f.r.s0c0)||"") : "");
+      const p0=d.pagina;
+      d.pular(compacto? 2 : d.y-18-74 >= PDF.BASE? 18 : 4); d.assinaturas(S.assinaturas,{cor:CINZA, nomes, espaco:compacto? 30 : 40});
+      /* as assinaturas não vão sozinhas para uma página nova: refaz com menos espaço, se isso bastar */
+      if(d.pagina>p0 && !compacto) return gerarFichaPdf(f, true);
+    }
     return d.blob();
   }
 
@@ -11117,7 +11285,7 @@ const AREA = (()=>{
       }));
       /* profissional de apoio e intérprete, quando o PAEE registra */
       if(tipo==="paee"){
-        const txt=JSON.stringify(f.r||{}).toLowerCase();
+        const txt=JSON.stringify([f.r.s4c0||"", f.r.s4c0_q||""]).toLowerCase();
         if(/profissional de apoio/.test(txt)) juntaA("Profissional de apoio");
         if(/libras/.test(txt)) juntaA("Intérprete de Libras");
       }
@@ -11607,6 +11775,29 @@ const AREA = (()=>{
     lvPintarIndice();
     lvPintarAviso();
   }
+  /* partes da Ficha de Observação Pedagógica do Estudante (Apêndice 1 do Caderno 3 da PNEEI) */
+  function lvMontarPneei(){
+    const cx=$("#lvPneei"), cb=$("#lvBarrG"); if(!cx || !cb || !lvAberto) return;
+    const P=PNEEI, o=lvAberto, ESC=P.esc.map((v,k)=>({v, r:P.escCurta[k]}));
+    ["ctx","barr"].forEach(k=>{ if(!Array.isArray(o[k])) o[k]=[]; });
+    ["ind","fech"].forEach(k=>{ if(!o[k] || typeof o[k]!=="object" || Array.isArray(o[k])) o[k]={}; });
+    cx.innerHTML='<div class="caixa" style="margin-top:12px"><div class="rotulo" style="margin-top:0">Observação em sala <span class="q" role="button" data-q="Primeira etapa do Estudo de Caso: como o estudante participa, interage e aprende na sala comum (Ficha de Observação Pedagógica do Estudante, Caderno 3 da PNEEI).&#10;Esporádico, frequente e permanente dizem quanto apoio o estudante precisa para fazer aquilo.">?</span></div>'+
+      '<label class="apRot">Contexto observado</label><div class="apChips" id="lvCtx"></div>'+
+      '<label class="apRot" style="margin-top:16px">Indicadores observáveis</label><div class="lvGrade">'+
+        P.ind.map((t,i)=>'<div class="lvGLin"><span>'+esc(t)+'</span><div class="apChips" id="lvInd'+i+'"></div></div>').join("")+'</div>'+
+      '<label class="apRot" style="margin-top:16px">No dia a dia da escola</label><div class="lvGrade">'+
+        P.fech.map((t,i)=>'<div class="lvGLin"><span>'+esc(t)+'</span><div class="apChips" id="lvFech'+i+'"></div></div>').join("")+'</div></div>';
+    cb.innerHTML='<div class="caixa" style="margin-top:12px"><div class="rotulo" style="margin-top:0">Barreiras observadas no contexto escolar</div><div class="apChips" id="lvBarr"></div>'+
+      '<label class="apRot" for="lvBarrTx" style="margin-top:14px">Descreva</label><textarea id="lvBarrTx" rows="2" placeholder="Ex.: orientações só faladas; atividades sem apoio visual">'+esc(o.barrTx||"")+'</textarea>'+
+      '<label class="apRot" for="lvApoios" style="margin-top:14px">Apoios, recursos ou estratégias que favorecem a participação e a aprendizagem</label><textarea id="lvApoios" rows="2">'+esc(o.apoiosTx||"")+'</textarea></div>';
+    const lig=()=>{
+      chipsDe("lvCtx", P.ctx, o, "ctx", true, ()=>{ lig(); mexeuLv(); });
+      chipsDe("lvBarr", P.barr, o, "barr", true, ()=>{ lig(); mexeuLv(); });
+      P.ind.forEach((t,i)=>chipsDe("lvInd"+i, ESC, o.ind, t, false, ()=>{ lig(); mexeuLv(); }));
+      P.fech.forEach((t,i)=>chipsDe("lvFech"+i, P.snp, o.fech, t, false, ()=>{ lig(); mexeuLv(); })); };
+    lig();
+    $("#lvBarrTx").oninput=mexeuLv; $("#lvApoios").oninput=mexeuLv;
+  }
   function lvGenero(){ return generoDoEstudante((lvAberto||{}).nome, (lvAberto||{}).turma); }
   const lvFmt = t => flexT(t, lvGenero());
   function lvLigarGrupo(G){
@@ -11683,6 +11874,7 @@ const AREA = (()=>{
     lvAberto.nome=$("#lvNome").value;
     lvAberto.observe=$("#lvObserve").value;
     lvAberto.obs=$("#lvObs").value;
+    const bt=$("#lvBarrTx"), ap=$("#lvApoios"); if(bt) lvAberto.barrTx=bt.value; if(ap) lvAberto.apoiosTx=ap.value;
   }
   function mexeuLv(){
     if(!lvAberto) return;
@@ -11726,6 +11918,7 @@ const AREA = (()=>{
     $("#lvErro").classList.remove("on");
     $("#lvSalvo").textContent="";
     lvGeneroAtual=String(lvGenero());
+    lvMontarPneei();
     lvMontarPerguntas();
     lvLigarEncaminha();
     atalhosDe("lvAtObserve", LV_AT_OBSERVE, "lvObserve", lvAberto, "observe", mexeuLv, lvFmt);
@@ -11784,17 +11977,40 @@ const AREA = (()=>{
     d.ficha([
       [ ["Estudante", nomeBonito(o.nome), .6], ["Turma", o.turma, .4] ],
       [ ["Professor(a) diretor(a) de turma", nomeBonito(o.pdt), .6], ["Data", dataISOparaBR(o.data), .4] ],
-      [ ["Professor(a) do AEE", nomeBonito(o.prof), 1] ],
+      [ ["Professor(a) do AEE", nomeBonito(o.prof || (cfg.professores||[])[0] || ""), 1] ],
       [ ["Situação no AEE", cad? "Estudante já atendido na Sala de Recursos Multifuncionais"
                                : "Estudante ainda não atendido na Sala de Recursos Multifuncionais", 1] ]
     ]);
 
+    /* Ficha de Observação Pedagógica do Estudante (Caderno 3 da PNEEI) */
+    const P=PNEEI, ind=o.ind||{}, fech=o.fech||{};
+    if((o.ctx||[]).length){ d.secao("Contexto observado",{cor:MAR}); d.texto((o.ctx||[]).join("; ")+".",{tam:9.6,cor:TINTA,depois:3}); }
+    if(P.ind.some(t=>ind[t])){
+      d.secao("Indicadores observáveis",{cor:MAR});
+      const ws=[U*.68,U*.32], op={tam:9.2,bordas:true,corBorda:".75 .75 .75",quebras:true,padV:4,padH:6};
+      d.linhaTab(["Aspecto observado","Apoio"],ws,Object.assign({},op,{negrito:true,fundo:CLARO}));
+      P.ind.forEach(t=>{ if(ind[t]){ d.reservar(d.alturaTab([t,ind[t]],ws,op)+1); d.linhaTab([t,ind[t]],ws,op); } });
+    }
+    if(P.fech.some(t=>fech[t])){
+      d.secao("No dia a dia da escola",{cor:MAR});
+      const ws=[U*.80,U*.20], op={tam:9.2,bordas:true,corBorda:".75 .75 .75",quebras:true,padV:4,padH:6};
+      P.fech.forEach(t=>{ if(fech[t]){ d.reservar(d.alturaTab([t,fech[t]],ws,op)+1); d.linhaTab([t,fech[t]],ws,op); } });
+    }
     LV_GRUPOS.forEach(G=>{
       const m=(o.g||{})[G.k]||[];
       if(!m.length) return;
       d.secao(G.t,{cor:MAR});
       m.forEach(x=>d.texto("•  "+flexT(x,Gn),{tam:9.6,cor:TINTA,depois:3,recuo:10}));
     });
+    if((o.barr||[]).length || String(o.barrTx||"").trim()){
+      d.secao("Barreiras observadas no contexto escolar",{cor:MAR});
+      if((o.barr||[]).length) d.texto("Tipos: "+o.barr.join("; ").toLowerCase()+".",{tam:9.6,cor:TINTA,depois:3});
+      if(String(o.barrTx||"").trim()) d.texto(o.barrTx,{tam:9.8,cor:TINTA,depois:0,justifica:true});
+    }
+    if(String(o.apoiosTx||"").trim()){
+      d.secao("Apoios, recursos ou estratégias que favorecem a participação",{cor:MAR});
+      d.texto(o.apoiosTx,{tam:9.8,cor:TINTA,depois:0,justifica:true});
+    }
 
     const n=lvIndicadores(o);
     if(n>=3){
@@ -11828,7 +12044,7 @@ const AREA = (()=>{
             "estudante. Circula apenas entre os profissionais que atuam com a turma.",
             {tam:7.8,cor:CINZA,depois:0,justifica:true});
     d.assinaturas(["Professor(a) diretor(a) de turma","Professor(a) do AEE"],
-      {cor:CINZA, nomes:[nomeBonito(o.pdt)||"", nomeBonito(o.prof)||""]});
+      {cor:CINZA, nomes:[nomeBonito(o.pdt)||"", nomeBonito(o.prof || (cfg.professores||[])[0] || "")||""]});
     return d.blob();
   }
 
@@ -13115,7 +13331,8 @@ const AREA = (()=>{
     const x=concluidasDe(est, tipo)[0]; if(!x) return null;
     const S=FICHAS[tipo], r=x.r||{}, secs=[];
     const tx=v=>Array.isArray(v)? v.filter(Boolean).join("; ") : (v==null? "" : String(v)).trim();
-    S.secoes.forEach((s,i)=>{ const itens=[];
+    const ORD=(S.ordem||[]).length===S.secoes.length? S.ordem : S.secoes.map((_,i)=>i);
+    ORD.forEach(i=>{ const s=S.secoes[i], itens=[];
       s.campos.forEach((c,j)=>{ if(c.oculto || foraDaFicha(c) || c.tipo==="data") return; const id="s"+i+"c"+j;
         if(c.tipo==="quadro"){ c.linhas.forEach((ln,li)=>{ const sub=[];
           c.colunas.forEach((col,ci)=>{ const t=tx(r[id+"."+li+"."+ci]); if(t) sub.push([col.rot, t]); }); if(sub.length) itens.push({rot:ln, sub}); }); return; }
@@ -13137,9 +13354,13 @@ const AREA = (()=>{
     const L=lerLista(CH_PDT), id=String(o.id||("pd"+Date.now().toString(36))).slice(0,40);
     const g={}; LV_GRUPOS.forEach(G=>{ g[G.k]=(Array.isArray((o.g||{})[G.k])? o.g[G.k] : []).filter(x=>typeof x==="string").slice(0,40); });
     const TS=Array.isArray(v.turmas)&&v.turmas.length? v.turmas : [v.turma];
+    const P=PNEEI, so=(x,L)=>(Array.isArray(x)? x : []).filter(y=>L.includes(y));
+    const mapa=(x,chaves,vals)=>{ const m={}; if(x && typeof x==="object") chaves.forEach(k=>{ if(vals.includes(x[k])) m[k]=x[k]; }); return m; };
     const reg={id, origem:"pdt", criado:Date.now(), atualizado:Date.now(), data:o.data||hojeISO(), pdt:v.pdt, turma:TS.includes(o.turma)? o.turma : v.turma,
       nome:String(o.nome||"").trim().toUpperCase(), prof:"", inst:(instAtual()||{}).id||"", g, encaminha:[],
-      observe:String(o.observe||"").slice(0,3000), obs:String(o.obs||"").slice(0,3000)};
+      observe:String(o.observe||"").slice(0,3000), obs:String(o.obs||"").slice(0,3000),
+      ctx:so(o.ctx,P.ctx), ind:mapa(o.ind,P.ind,P.esc), fech:mapa(o.fech,P.fech,P.snp), barr:so(o.barr,P.barr),
+      barrTx:String(o.barrTx||"").slice(0,3000), apoiosTx:String(o.apoiosTx||"").slice(0,3000)};
     const i=L.findIndex(x=>x.id===id && doPdt(x, v.pdt));
     if(i>=0){ reg.criado=L[i].criado||reg.criado; reg.encaminha=L[i].encaminha||[]; L[i]=reg; } else L.push(reg);
     gravarLista(CH_PDT, L); try{ pintarPdt(); }catch(e){}
@@ -13153,17 +13374,27 @@ const AREA = (()=>{
   const sugsDoPdt=(est,pdt)=>doPdtL(CH_SUG,est,pdt);
   const idInfo=est=>norm(est.nome)+"|"+norm(est.turma||"");
   function infoAee(est){
-    const o=lerLista(CH_PINFO).find(x=>x.id===idInfo(est)); if(o) return {pot:o.pot||"", frag:o.frag||"", atualizado:o.atualizado||0};
-    return {pot:"", frag:"", atualizado:0};
+    const o=lerLista(CH_PINFO).find(x=>x.id===idInfo(est)); if(o) return {pot:o.pot||"", frag:o.frag||"", barr:o.barr||"", atualizado:o.atualizado||0};
+    return {pot:"", frag:"", barr:"", atualizado:0};
+  }
+  /* sugestão de barreiras a partir do mapeamento da Ficha de Observação concluída */
+  function barrDaFicha(est){
+    const x=concluidasDe(est,"diag")[0]; if(!x) return "";
+    const r=x.r||{}, out=[];
+    FICHAS.diag.secoes.forEach((s,i)=>{ if(!/^Barreiras/i.test(s.titulo)) return;
+      s.campos.forEach((c,j)=>{ const id="s"+i+"c"+j;
+        if(c.tipo==="grade") c.itens.forEach((it,k)=>{ const g=r[id+"."+k]; if(g==="Presente" || g==="Em parte") out.push(it+(g==="Em parte"? " (em parte)" : "")); });
+        else if(c.tipo==="area" && String(r[id]||"").trim()) out.push(String(r[id]).trim()); }); });
+    return out.join("; ");
   }
   /* sugestão de potencialidades a partir da Ficha de Observação concluída */
   function potDaFicha(est){
     const r=resumoDoc(est,"diag"); if(!r) return "";
     return r.secoes.filter(s=>/potencialidade|habilidades e talentos/i.test(s.titulo)).map(s=>s.itens.map(i=>i.t||"").filter(Boolean).join("; ")).filter(Boolean).join("; ");
   }
-  function gravarInfoAee(est, pot, frag){
+  function gravarInfoAee(est, pot, frag, barr){
     const L=lerLista(CH_PINFO), id=idInfo(est), i=L.findIndex(x=>x.id===id);
-    const reg={id, nome:est.nome, turma:est.turma||"", pot:String(pot||"").slice(0,4000), frag:String(frag||"").slice(0,4000), atualizado:Date.now()};
+    const reg={id, nome:est.nome, turma:est.turma||"", pot:String(pot||"").slice(0,4000), frag:String(frag||"").slice(0,4000), barr:String(barr||"").slice(0,4000), atualizado:Date.now()};
     if(i>=0) L[i]=reg; else L.push(reg); gravarLista(CH_PINFO, L);
   }
   const txt=(t,n)=>String(t||"").slice(0,n||3000), arr=(x,n)=>(Array.isArray(x)? x : []).filter(y=>typeof y==="string").map(y=>y.slice(0,600)).slice(0,n||30);
@@ -13179,15 +13410,20 @@ const AREA = (()=>{
   const gravarPei=(o,v)=>gravarItem(CH_PEI, o, v, o=>({disciplina:txt(o.disciplina,80), periodo:txt(o.periodo,60),
     objGeral:txt(o.objGeral), objEsp:arr(o.objEsp,20),
     linhas:(Array.isArray(o.linhas)? o.linhas : []).slice(0,20).map(l=>({cont:txt(l&&l.cont,300),desc:txt(l&&l.desc,400),obj:txt(l&&l.obj,1500),met:txt(l&&l.met,1500),rec:txt(l&&l.rec,800),tempo:txt(l&&l.tempo,300),aval:txt(l&&l.aval,800)})),
-    acomp:txt(o.acomp)}));
+    acomp:txt(o.acomp),
+    /* etapas do PEI no Caderno 3 da PNEEI */
+    prof:arr(o.prof,10), profOutro:txt(o.profOutro,300), colab:arr(o.colab,10), colabTx:txt(o.colabTx), familia:txt(o.familia,10), estudante:txt(o.estudante,10),
+    rede:txt(o.rede,10), redeTx:txt(o.redeTx), acess:arr(o.acess,20), acessTx:txt(o.acessTx), adeq:arr(o.adeq,10), adeqTx:txt(o.adeqTx),
+    recursos:arr(o.recursos,10), recTx:txt(o.recTx), avalTx:txt(o.avalTx), mediacao:txt(o.mediacao,40), tempoAv:arr(o.tempoAv,10), taAv:arr(o.taAv,10),
+    registros:txt(o.registros), devolutiva:txt(o.devolutiva), outras:txt(o.outras)}));
   const gravarRelSala=(o,v)=>gravarItem(CH_RSALA, o, v, o=>({disciplina:txt(o.disciplina,80), periodo:txt(o.periodo,60), part:arr(o.part), comp:arr(o.comp),
-    avancos:txt(o.avancos), dificuldades:txt(o.dificuldades), estrategias:txt(o.estrategias), encaminhamentos:txt(o.encaminhamentos)}));
+    avancos:txt(o.avancos), dificuldades:txt(o.dificuldades), estrategias:txt(o.estrategias), encaminhamentos:txt(o.encaminhamentos), devolutiva:txt(o.devolutiva)}));
   const gravarSug=(o,v)=>gravarItem(CH_SUG, Object.assign({}, o, {id:"sg"+norm(o.nome||"")+norm(o.doc||"")}), v, o=>({doc:o.doc==="diag"? "diag" : "rel", texto:txt(o.texto,3000)}));
 
   /* PDF do PEI, no modelo da escola, todo em quadros (sem cores, para assinar) */
   window.quadrosPdf=d=>quadrosPdf(d);
   function quadrosPdf(d){
-    const U=PDF.UTIL, PRETO=[0,0,0], ROT=[.25,.25,.25], FAIXA=[.90,.90,.90], ROTF=[.965,.965,.965], BORDA=".72 .72 .72";
+    const U=d.util||PDF.UTIL, PRETO=[0,0,0], ROT=[.25,.25,.25], FAIXA=[.90,.90,.90], ROTF=[.965,.965,.965], BORDA=".72 .72 .72";
     const base={tam:9.2, padV:5, padH:7, bordas:true, corBorda:BORDA, quebras:true};
     const linha=(cols,ws,o)=>{ const op=Object.assign({},base,o||{}); d.reservar(d.alturaTab(cols,ws,op)+1); d.linhaTab(cols,ws,op); };
     return {
@@ -13208,33 +13444,47 @@ const AREA = (()=>{
       texto(v){ linha([(v==null||String(v).trim()==="")? "—" : String(v)],[U],{tam:9.4,padV:6,alinhas:["j"]}); }
     };
   }
+  /* PDF do PEI nas quatro etapas do Apêndice 4 do Caderno 3 da PNEEI, todo em quadros (sem cores, para assinar) */
+  const juntaPei=(L,t)=>(Array.isArray(L)? L : []).concat(String(t||"").trim()? [String(t).trim()] : []).join("; ");
   function pdfPei(o){
     const d=PDF.criar(), est=(cfg.estudantes||[]).find(a=>doEst(o,a))||{nome:o.nome, turma:o.turma};
-    const INST=instDe((instAtual()||{}).id), info=infoAee(est), Q=quadrosPdf(d), U=Q.U;
+    const INST=instDe((instAtual()||{}).id), info=infoAee(est), Q=quadrosPdf(d), J=juntaPei;
     cabecalhoInst(d, INST);
     d.texto("PLANO EDUCACIONAL INDIVIDUALIZADO (PEI)",{tam:13.5,negrito:true,cor:[0,0,0],alinha:"c",depois:6});
     let idade="";
     const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(est.nasc||""); if(m){ const h=new Date(); let i=h.getFullYear()-(+m[1]); if((h.getMonth()+1)*100+h.getDate()<(+m[2])*100+(+m[3])) i--; idade=i+" anos"; }
-    Q.titulo("Identificação");
+    Q.titulo("Etapa I · Identificação e participantes");
     Q.campos([["Estudante", nomeBonito(est.nome), .52], ["Data de nascimento", m? m[3]+"/"+m[2]+"/"+m[1] : "", .18], ["Idade", idade, .12], ["Turma", est.turma||"", .18]]);
-    Q.campos([["Disciplina", o.disciplina||"", .30], ["Professor(a) da disciplina", nomeBonito(o.pdt||""), .44], ["Período de execução", o.periodo||"", .26]]);
-    Q.titulo("Informações do professor do AEE");
-    Q.par("Potencialidades do(a) estudante", info.pot);
-    Q.par("Habilidades fragilizadas", info.frag);
+    Q.campos([["Componente curricular", o.disciplina||"", .30], ["Professor(a) responsável", nomeBonito(o.pdt||""), .44], ["Período de execução", o.periodo||"", .26]]);
+    Q.par("Data do planejamento", /^\d{4}-\d{2}-\d{2}$/.test(o.data||"")? dataISOparaBR(o.data) : "");
+    Q.par("Demais profissionais envolvidos", J(o.prof, o.profOutro));
+    Q.par("Estratégias colaborativas com o professor do AEE", J(o.colab, o.colabTx));
+    Q.campos([["A família participou?", o.familia||"", .33], ["O estudante participou?", o.estudante||"", .33], ["Diálogo com a rede de proteção social?", o.rede||"", .34]]);
+    if(String(o.redeTx||"").trim()) Q.par("Rede de proteção social: com quem e para quê", o.redeTx);
+    Q.titulo("Do Estudo de Caso (professor do AEE)");
+    Q.par("Potencialidades", info.pot); Q.par("Barreiras identificadas", info.barr); Q.par("Demandas de apoio", info.frag);
     const esp=(o.objEsp||[]).map(t=>String(t).trim()).filter(Boolean);
-    Q.titulo("Objetivos da disciplina");
-    Q.par("Objetivo geral", o.objGeral);
-    Q.par("Objetivos específicos", esp.length? esp.map((t,i)=>(i+1)+". "+t).join("\n") : "");
+    Q.titulo("Etapa II · Planejamento");
+    Q.par("Objetivo ou meta geral", o.objGeral);
+    Q.par("Objetivos específicos e prazos", esp.length? esp.map((t,i)=>(i+1)+". "+t).join("\n") : "");
     const L=(o.linhas||[]).filter(x=>x && [x.cont,x.desc,x.obj,x.met,x.rec,x.tempo,x.aval].some(v=>String(v||"").trim()));
-    Q.titulo("Plano de ação", 60);
     (L.length? L : [{}]).forEach((x,i)=>{
-      if(L.length>1) Q.sub("Ação "+(i+1));
-      Q.par("Conteúdo", x.cont); Q.par("Descritor", x.desc); Q.par("Objetivo", x.obj); Q.par("Metodologia", x.met);
-      Q.par("Recursos (materiais de apoio)", x.rec); Q.par("Tempo", x.tempo); Q.par("Avaliação", x.aval); });
-    Q.titulo("Acompanhamento e avaliação do PEI");
-    Q.texto(o.acomp);
+      Q.sub(L.length>1? "Plano de ação · ação "+(i+1) : "Plano de ação");
+      Q.par("Conteúdo (o quê)", x.cont); Q.par("Habilidade da BNCC ou descritor", x.desc); Q.par("Objetivos e metas (para quê)", x.obj);
+      Q.par("Estratégias pedagógicas e metodológicas (como)", x.met); Q.par("Recursos (materiais de apoio)", x.rec); Q.par("Tempo", x.tempo); Q.par("Avaliação", x.aval); });
+    Q.par("Estratégias de acessibilidade curricular", J(o.acess, o.acessTx));
+    Q.par("Acessibilizações na sala de aula", J(o.adeq, o.adeqTx));
+    Q.par("Recursos didáticos", J(o.recursos, o.recTx));
+    Q.titulo("Etapa III · Avaliação");
+    Q.par("Estratégia ou proposta avaliativa", o.avalTx);
+    Q.campos([["Realizou a avaliação", o.mediacao||"", .28], ["Tempo e espaço da avaliação", J(o.tempoAv), .36], ["Tecnologia assistiva na avaliação", J(o.taAv), .36]]);
+    Q.titulo("Etapa IV · Acompanhamento");
+    Q.par("Registros do processo", o.registros);
+    Q.par("Avaliação do processo e devolutiva para a família", o.devolutiva);
+    Q.par("Acompanhamento e monitoramento do PEI", o.acomp);
+    Q.par("Outras informações", o.outras);
     d.pular(30); d.reservar(100);
-    d.assinaturas(["Professor(a) da disciplina","Coordenação pedagógica","Professor(a) do AEE"],{cor:[.3,.3,.3], corNome:[0,0,0], nomes:[nomeBonito(o.pdt||""),"",nomeBonito((cfg.professores||[])[0]||"")]});
+    d.assinaturas(["Professor(a) responsável","Coordenação pedagógica","Professor(a) do AEE"],{cor:[.3,.3,.3], corNome:[0,0,0], nomes:[nomeBonito(o.pdt||""),"",nomeBonito((cfg.professores||[])[0]||"")]});
     d.pular(16);
     d.texto("Local: ______________________________     Data: ____/____/________",{tam:9.5,cor:[0,0,0],alinha:"c"});
     return d.blob();
@@ -13242,19 +13492,53 @@ const AREA = (()=>{
   function pdfRelSala(o){
     const d=PDF.criar(), est=(cfg.estudantes||[]).find(a=>doEst(o,a))||{nome:o.nome, turma:o.turma}, INST=instDe((instAtual()||{}).id), Q=quadrosPdf(d);
     cabecalhoInst(d, INST);
-    d.texto("RELATÓRIO DE SALA",{tam:13.5,negrito:true,cor:[0,0,0],alinha:"c",depois:6});
+    d.texto("RELATÓRIO DE SALA",{tam:13.5,negrito:true,cor:[0,0,0],alinha:"c",depois:2});
+    d.texto("Registros do processo do PEI",{tam:9.5,cor:[0,0,0],alinha:"c",depois:6});
     Q.titulo("Identificação");
     Q.campos([["Estudante", nomeBonito(est.nome), .70], ["Turma", est.turma||"", .30]]);
-    Q.campos([["Disciplina", o.disciplina||"", .30], ["Professor(a) da disciplina", nomeBonito(o.pdt||""), .44], ["Período", o.periodo||"", .26]]);
+    Q.campos([["Componente curricular", o.disciplina||"", .30], ["Professor(a) responsável", nomeBonito(o.pdt||""), .44], ["Período", o.periodo||"", .26]]);
     const v=x=>Array.isArray(x)? x.join("; ") : x;
     Q.titulo("Na sala de aula");
     Q.par("Participação", v(o.part)); Q.par("Atenção e comportamento", v(o.comp));
-    Q.titulo("Aprendizagem");
-    Q.par("Avanços", o.avancos); Q.par("Dificuldades observadas", o.dificuldades); Q.par("Estratégias que funcionaram", o.estrategias);
-    Q.titulo("Sugestões e pedidos ao AEE");
-    Q.texto(o.encaminhamentos);
+    Q.titulo("Aprendizagem e participação");
+    Q.par("Avanços na aprendizagem", o.avancos); Q.par("Barreiras que ainda aparecem", o.dificuldades); Q.par("Estratégias e apoios que funcionaram", o.estrategias);
+    Q.titulo("Devolutiva e articulação");
+    Q.par("Devolutiva para a família", o.devolutiva); Q.par("Sugestões e pedidos ao AEE", o.encaminhamentos);
     d.pular(30); d.reservar(80);
-    d.assinaturas(["Professor(a) da disciplina","Professor(a) do AEE"],{cor:[.3,.3,.3], corNome:[0,0,0], nomes:[nomeBonito(o.pdt||""), nomeBonito((cfg.professores||[])[0]||"")]});
+    d.assinaturas(["Professor(a) responsável","Professor(a) do AEE"],{cor:[.3,.3,.3], corNome:[0,0,0], nomes:[nomeBonito(o.pdt||""), nomeBonito((cfg.professores||[])[0]||"")]});
+    return d.blob();
+  }
+  /* PEI-Painel (Caderno 3 da PNEEI, seção 5): uma página por estudante, em palavras-chave, para a sala dos professores */
+  function pdfPainel(est){
+    const PS=lerLista(CH_PEI).filter(o=>o.disciplina!=null && doEst(o,est)).sort((a,b)=>String(a.disciplina||"").localeCompare(String(b.disciplina||""),"pt-BR"));
+    const info=infoAee(est), uniq=L=>[...new Set(L.map(x=>String(x||"").trim()).filter(Boolean))];
+    const quebra=t=>String(t||"").split(/\s*[;\n]\s*/).map(x=>x.replace(/^\d+\.\s*/,"").trim()).filter(Boolean);
+    const pont=L=>L.length? L.map(x=>"•  "+x).join("\n") : "—";
+    const conceitos=uniq(PS.flatMap(o=>[(o.disciplina? o.disciplina+": " : "")+(o.objGeral||"")].filter(x=>!/:\s*$/.test(x))
+      .concat((o.objEsp||[]), (o.linhas||[]).map(l=>l&&l.cont)))).slice(0,14);
+    const adeq=x=>/^N[ao] /.test(x)? "Adequação "+x.charAt(0).toLowerCase()+x.slice(1) : x;
+    const apoio=uniq(quebra(info.frag).concat(PS.flatMap(o=>(o.prof||[]).concat(o.colab||[], (o.adeq||[]).map(adeq)))).filter(x=>x!=="Professor(a) do AEE")).slice(0,14);
+    const aval=uniq(PS.flatMap(o=>[o.avalTx, o.mediacao].concat(o.tempoAv||[], o.taAv||[], (o.linhas||[]).map(l=>l&&l.aval)))).slice(0,14);
+    const recursos=uniq(PS.flatMap(o=>(o.acess||[]).concat(o.recursos||[], quebra(o.acessTx), quebra(o.recTx)))).slice(0,14);
+    const d=PDF.criar(); d.orientacao(true);
+    const U=d.util, Q=quadrosPdf(d), meia=U/2, INST=instDe((instAtual()||{}).id);
+    d.semRodape();
+    d.texto("PEI-PAINEL",{tam:15,negrito:true,cor:[0,0,0],alinha:"c",depois:2});
+    d.texto((INST&&INST.nome? INST.nome+"   ·   " : "")+"Atualizado em "+dataBR(Date.now()),{tam:8.6,cor:[.35,.35,.35],alinha:"c",depois:8});
+    Q.campos([["Estudante", nomeBonito(est.nome), .44], ["Turma", est.turma||"", .18], ["Componentes com PEI", PS.map(o=>o.disciplina).filter(Boolean).join(", ")||"—", .38]]);
+    if(String(info.pot||"").trim()) Q.par("Potencialidades", info.pot, .18);
+    /* letra grande para ler de longe; linhas em branco para as contribuições escritas à mão */
+    const cab={tam:9.4,negrito:true,cor:[0,0,0],fundo:[.9,.9,.9],bordas:true,corBorda:".72 .72 .72",padV:6,padH:10};
+    const cel={tam:11.2,bordas:true,corBorda:".72 .72 .72",quebras:true,padV:9,padH:10,alinhas:["e","e"]};
+    const preenche=(L,n)=>{ const t=pont(L).split("\n"); while(t.length<n) t.push(" "); return t.join("\n"); };
+    const bloco=(a,b)=>{ d.pular(10); const n=Math.max(9, a[1].length+2, b[1].length+2), cols=[preenche(a[1],n), preenche(b[1],n)];
+      d.reservar(d.alturaTab([a[0],b[0]],[meia,meia],cab)+d.alturaTab(cols,[meia,meia],cel)+2);
+      d.linhaTab([a[0].toUpperCase(), b[0].toUpperCase()],[meia,meia],cab); d.linhaTab(cols,[meia,meia],cel); };
+    bloco(["Conceitos-chave e objetivos", conceitos], ["Necessidades de apoio e suporte", apoio]);
+    bloco(["Estratégias de avaliação", aval], ["Estratégias e recursos diferenciados", recursos]);
+    d.pular(10);
+    d.texto("Painel para os profissionais que atuam com o estudante. Afixe em local que não o exponha aos colegas e às famílias, como a sala dos professores. "+
+            "Qualquer profissional pode anotar contribuições; o professor do AEE as leva para o PEI.",{tam:7.8,cor:[.35,.35,.35],justifica:true,depois:0});
     return d.blob();
   }
 
@@ -13266,8 +13550,10 @@ const AREA = (()=>{
       [L.length? n(L.length,"PEI","PEI") : "", R.length? n(R.length,"relatório de sala","relatórios de sala") : "", S.length? n(S.length,"sugestão","sugestões") : ""].filter(Boolean).join(" · ")+
       ' <button type="button" class="btn" onclick="abrirPei()">Abrir no PEI</button></div>';
   }
+  /* só nos testes automáticos: dá acesso aos PDF desta área para conferir cada um */
+  if(window.__TESTE_PDF) window.__AREA_PDF={gerarRelatorioPdf, gerarTermoPdf, gerarFichaPdf, gerarOcorrenciaPdf, gerarComunicadoOcorPdf, gerarQuadroPdf, gerarPdtPdf, gerarVisitaPdf, gerarOficioPdf, pdfPei, pdfRelSala, pdfPainel};
   return { resumoDoc, levDoPdt, gravarDoPdt, lvGrupos:LV_GRUPOS, flexT, generoDe:generoDoEstudante,
-           peiTela:{ lista:lerLista, infoAee, gravarInfoAee, potDaFicha, pdfPei, pdfRelSala, peisDoPdt, relsDoPdt, sugsDoPdt, gravarPei, gravarRelSala, gravarSug },
+           peiTela:{ lista:lerLista, infoAee, gravarInfoAee, potDaFicha, barrDaFicha, pdfPei, pdfRelSala, pdfPainel, peisDoPdt, relsDoPdt, sugsDoPdt, gravarPei, gravarRelSala, gravarSug },
            voltar, pedir, sair, abrirFicha, confereSenha:(p)=>{ try{ return confere(String(p||"").trim()); }catch(er){ return false; } }, gerarFichaPdf, lerFichas, lerArq, juntar, autorizacoes, leituraFraca,
            abrirOcorrencia, lerOcor, get aberta(){ return aberta; } };
 })();
@@ -13487,7 +13773,8 @@ function vinculoDe(id){ return vinculos()[id] || null; }
         if(!D || !D.quem || !D.turma) return {st:"ok", r:{ok:false, erro:"sem-vinculo"}};
         const q=D.quem, p2=papelInfo()||{};
         if(p2.net===p.net){ Object.assign(p2, {turma:q.turma||p2.turma, turmas:q.turmasPdt||p2.turmas, disciplinas:q.disciplinas||[], nome:q.nome||p2.nome, sexo:q.sexo||""}); gravarPapel(p2); }
-        return {st:"ok", r: obj.tipo==="quem"? q : D.turma};
+        let av=[]; try{ av=JSON.parse(COMP.campo(d,"avisos")||"[]"); }catch(x){}
+        return {st:"ok", r: Object.assign({}, obj.tipo==="quem"? q : D.turma, {avisos:av})};
       }
       if(["pei","relsala","sugestao","levantamento"].includes(obj.tipo)){
         let r; try{ r=await fetch(COMP.BASE()+p.net+"/envios?key="+encodeURIComponent(SERVIDOR.apiKey), {method:"POST", headers:{"Content-Type":"application/json"},
@@ -13589,7 +13876,8 @@ function vinculoDe(id){ return vinculos()[id] || null; }
       if(c.tipo==="quem"){
         if(v.papel==="est"){ const a=acharEst(v.nome, v.turma)||{nome:v.nome, turma:v.turma};
           return R({ok:true, papel:"est", nome:a.nome, turma:a.turma||"", curto:nomeCurto(a)||nomeBonito(a.nome).split(" ")[0],
-                    prof:nomeBonito((cfg.professores||[])[0]||""), nasc:a.nasc||"", jogos:Array.isArray(a.jogos)? a.jogos : null}); }
+                    prof:nomeBonito((cfg.professores||[])[0]||""), nasc:a.nasc||"", jogos:Array.isArray(a.jogos)? a.jogos : null,
+                    avisos:window.AVISOS? AVISOS.para("v:"+de) : []}); }
         return R(quemPdt(v));
       }
       if(v.papel==="pdt" && c.tipo==="cadastro"){
@@ -13615,9 +13903,9 @@ function vinculoDe(id){ return vinculos()[id] || null; }
         const TS=turmasDe(v);
         const L=(cfg.estudantes||[]).filter(a=>TS.some(t=>doTurma(a, t))).sort((a,b)=>chave(a.nome).localeCompare(chave(b.nome)));
         const P=AREA.peiTela;
-        return R({ok:true, turma:v.turma, turmas:TS, turmasTodas:turmasPdt(), etapas:etapasDaEscola(), estudantes:L.map(a=>({
+        return R({ok:true, turma:v.turma, turmas:TS, turmasTodas:turmasPdt(), etapas:etapasDaEscola(), avisos:window.AVISOS? AVISOS.para("v:"+de) : [], estudantes:L.map(a=>({
           nome:a.nome, turma:a.turma||"", curto:nomeCurto(a), g:AREA.generoDe(a.nome, a.turma),
-          paee:AREA.resumoDoc(a,"paee"), pdi:AREA.resumoDoc(a,"pdi"), rel:AREA.resumoDoc(a,"rel"), diag:AREA.resumoDoc(a,"diag"),
+          paee:docParaSala(AREA.resumoDoc(a,"paee")), pdi:docParaSala(AREA.resumoDoc(a,"pdi")), rel:docParaSala(AREA.resumoDoc(a,"rel")), diag:docParaSala(AREA.resumoDoc(a,"diag")),
           aeeInfo:P.infoAee(a), lev:AREA.levDoPdt(a, v.pdt), peis:P.peisDoPdt(a, v.pdt), relsalas:P.relsDoPdt(a, v.pdt), sugs:P.sugsDoPdt(a, v.pdt)}))});
       }
       if(v.papel==="pdt" && c.tipo==="levantamento"){
@@ -13743,6 +14031,7 @@ function vinculoDe(id){ return vinculos()[id] || null; }
     $("#eaFila").textContent = n? (n===1? "1 atendimento esperando o Wi-Fi do tablet do AEE." : n+" atendimentos esperando o Wi-Fi do tablet do AEE.") : "";
     $("#eaRec").textContent=msg||""; $("#eaRec").className="sincRec"+(msg? " ok" : "");
     $("#eaSair").textContent="Não sou "+(p.curto||"eu");
+    try{ $("#eaAvisos").innerHTML=AVISOS.html(); AVISOS.mostrados(); }catch(x){}
   }
   $("#eaComecar").onclick=()=>{
     const p=papelInfo()||{}; if(!p.nome) return;
@@ -13794,6 +14083,8 @@ function vinculoDe(id){ return vinculos()[id] || null; }
       if(st!=="ok" || !r || !r.ok || r.papel!=="est") return;
       const p=papelInfo()||{}; if(p.papel!=="est") return;
       p.jogos=Array.isArray(r.jogos)? r.jogos : null; if(r.curto) p.curto=r.curto; gravarPapel(p);
+      try{ AVISOS.chegaram(r.avisos); }catch(x){}
+      if($("#telaEstApp").classList.contains("on")) pintarEstApp();
       if(sessao && $("#telaMenu").classList.contains("on")) pintarJogos();
     });
   }
@@ -13963,7 +14254,7 @@ function vinculoDe(id){ return vinculos()[id] || null; }
     }
     if(!falha){
       const {st, r}=await pedir({tipo:"turma"});
-      if(st==="ok" && r && r.ok){ turmaD=r; papelGravarJ(CH_TCACHE, r); ultimaSinc=Date.now(); juntarDoAee(); }
+      if(st==="ok" && r && r.ok){ turmaD=r; papelGravarJ(CH_TCACHE, r); ultimaSinc=Date.now(); juntarDoAee(); try{ AVISOS.chegaram(r.avisos); }catch(x){} }
       else if(r && r.erro==="sem-cadastro" && !pelaNet()){ sincronizando=false; abrirCadastro(null); return; }
       else falha = r && r.erro==="sem-vinculo"? "desconhecido" : st;
     }
@@ -13995,6 +14286,7 @@ function vinculoDe(id){ return vinculos()[id] || null; }
     $("#pdQuem").textContent=tratamento()+" "+nomeBonito(p.nome||"")+(minhasDisc().length? " · "+minhasDisc().join(", ") : "");
     $("#pdTurma").textContent= T.length>1? "Minhas turmas" : "Turma "+(T[0]||"");
     const cx=$("#pdLista");
+    try{ $("#pdAvisos").innerHTML=AVISOS.html(); AVISOS.mostrados(); }catch(x){}
     $("#pdTrocar").hidden=pelaNet();
     if(!turmaD){ cx.innerHTML='<div class="iosGrupo"><div class="vazio">'+(pelaNet()? "A turma aparece quando o professor do AEE atualizar a sua área." : "A turma aparece quando este aparelho e o tablet do AEE estiverem no mesmo Wi-Fi.")+'</div></div>'; pintarStatus(); return; }
     const L=turmaD.estudantes||[], porT={};
@@ -14041,7 +14333,12 @@ function vinculoDe(id){ return vinculos()[id] || null; }
   const PERIODOS=["1º bimestre","2º bimestre","3º bimestre","4º bimestre","1º semestre","2º semestre","Ano letivo"];
   function areaTx(id, rot, val, ph){ return '<label class="campo" for="'+id+'">'+escH(rot)+'</label><textarea id="'+id+'" rows="3"'+(ph? ' placeholder="'+escH(ph)+'"' : '')+'>'+escH(val||"")+'</textarea>'; }
   const copia=o=>o? JSON.parse(JSON.stringify(o)) : null;
-  const SECOES=[["lev","Levantamento","🗂"],["diag","Ficha de Observação","🔎"],["rel","Relatório pedagógico","📄"],["paee","PAEE","🧩"],["pdi","PDI","🎯"],["rs","Relatório de sala","🏫"],["pei","PEI","📘"]];
+  const SECOES=[["lev","Levantamento","🗂"],["diag","Observação do AEE","🔎"],["rel","Relatório pedagógico","📄"],["paee","PAEE","🧩"],["pdi","PDI","🎯"],["rs","Relatório de sala","🏫"],["pei","PEI","📘"]];
+  /* o que o professor do AEE sistematizou no Estudo de Caso e vale para todos os PEI do estudante */
+  const infoAeeHTML=info=>{ info=info||{}; if(!info.pot && !info.frag && !info.barr) return "";
+    const lin=(r,v)=>v? '<div class="docLin"><dt>'+r+'</dt><dd>'+escH(v)+'</dd></div>' : '';
+    return '<p class="iosRot">Do Estudo de Caso, pelo professor do AEE <span class="q" role="button" tabindex="0" data-q="O professor do AEE organiza o Estudo de Caso com a escola: barreiras, potencialidades e demandas de apoio do estudante.&#10;Use estas informações para planejar o PEI da sua disciplina.">?</span></p><div class="docRO">'+
+      lin("Potencialidades", info.pot)+lin("Barreiras identificadas", info.barr)+lin("Demandas de apoio", info.frag)+'</div>'; };
 
   function pintarPdtEst(){
     const a=estAberto; if(!a) return;
@@ -14055,16 +14352,14 @@ function vinculoDe(id){ return vinculos()[id] || null; }
       cx.innerHTML='<div class="iosGrupo">'+SECOES.map(s=>{ const k=s[0];
         const pill = dt.hasOwnProperty(k)? pillData(dt[k]) : pillItem(itensDe(e,k));
         return '<button type="button" class="iosLinha" data-sec="'+k+'"><span class="iosIc" aria-hidden="true">'+s[2]+'</span><span class="iosTx">'+s[1]+'</span>'+pill+'</button>'; }).join("")+'</div>'+
-        (a.aeeInfo && (a.aeeInfo.pot||a.aeeInfo.frag)? '<p class="iosRot">Informações do professor do AEE</p><div class="docRO">'+
-          (a.aeeInfo.pot? '<div class="docLin"><dt>Potencialidades</dt><dd>'+escH(a.aeeInfo.pot)+'</dd></div>' : '')+
-          (a.aeeInfo.frag? '<div class="docLin"><dt>Habilidades fragilizadas</dt><dd>'+escH(a.aeeInfo.frag)+'</dd></div>' : '')+'</div>' : '');
+        infoAeeHTML(a.aeeInfo);
       cx.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>{ secPd=b.dataset.sec; itemAberto=""; pintarPdtEst(); window.scrollTo(0,0); });
       pintarStatus(); return;
     }
     if(secPd==="paee"){ cx.innerHTML=docHTML(a.paee, "O PAEE"); return; }
     if(secPd==="pdi"){ cx.innerHTML=docHTML(a.pdi, "O PDI"); return; }
     if(secPd==="diag"||secPd==="rel"){
-      const nome=secPd==="diag"? "A Ficha de Observação" : "O Relatório pedagógico", doc=a[secPd];
+      const nome=secPd==="diag"? "A Observação do AEE" : "O Relatório pedagógico", doc=a[secPd];
       const k="sug#"+e+"#"+secPd, loc=(itensLer()[k]||{}).dados||{texto:""};
       cx.innerHTML=docHTML(doc, nome)+(doc? '<p class="iosRot">Sugestões de melhoria</p><div class="caixa pdCx">'+
         areaTx("peSug","Sua sugestão para o professor do AEE", loc.texto, "O que poderia ser acrescentado ou ajustado")+'</div><p class="pdSalvo" id="peSalvo"></p>' : '');
@@ -14075,17 +14370,31 @@ function vinculoDe(id){ return vinculos()[id] || null; }
       const k=a.novo? a.chaveLocal : "lev#"+e, loc=itensLer()[k];
       const base=copia(loc&&loc.dados) || copia(a.lev) || {g:{}, observe:"", obs:""};
       base.g=base.g||{}; if(!a.novo) base.nome=a.nome;
-      const GR=AREA.lvGrupos;
+      ["ctx","barr"].forEach(x=>{ if(!Array.isArray(base[x])) base[x]=[]; });
+      ["ind","fech"].forEach(x=>{ if(!base[x] || typeof base[x]!=="object" || Array.isArray(base[x])) base[x]={}; });
+      const GR=AREA.lvGrupos, P=PNEEI;
       cx.innerHTML=(a.novo? '<div class="caixa pdCx"><label class="campo" for="peNovoNome">Nome completo do estudante</label><input type="text" id="peNovoNome" autocomplete="off" value="'+escH(base.nome||"")+'">'+
           (minhasTurmas().length>1? '<label class="campo">Turma</label><div class="apChips" id="peNovoTurma"></div>' : '')+'</div>' : '')+
+        '<p class="iosRot">Observação em sala <span class="q" role="button" tabindex="0" data-q="É a primeira etapa do Estudo de Caso: o professor da sala comum informa como o estudante participa, interage e aprende, e quais barreiras aparecem no dia a dia da turma (Ficha de Observação Pedagógica, Caderno 3 da PNEEI).&#10;Esporádico, frequente e permanente dizem quanto apoio o estudante precisa para fazer aquilo.">?</span></p>'+
+        '<div class="caixa pdCx"><h4>Contexto observado</h4><div class="apChips" id="peCtx"></div></div>'+
+        '<div class="caixa pdCx"><h4>Indicadores observáveis</h4>'+P.ind.map((t,i)=>'<p class="peIndRot">'+escH(t)+'</p><div class="apChips peEsc" id="peInd'+i+'"></div>').join("")+'</div>'+
+        '<div class="caixa pdCx"><h4>No dia a dia da escola</h4>'+P.fech.map((t,i)=>'<p class="peIndRot">'+escH(t)+'</p><div class="apChips peEsc" id="peFech'+i+'"></div>').join("")+'</div>'+
+        '<p class="iosRot">Levantamento</p>'+
         GR.map(g=>'<div class="caixa pdCx"><h4>'+escH(g.t)+'</h4><div class="apChips" id="peG_'+g.k+'"></div></div>').join("")+
-        '<div class="caixa pdCx">'+areaTx("peObserve","O que o AEE deveria observar", base.observe)+areaTx("peObs","Outras observações", base.obs)+'</div>'+
+        '<div class="caixa pdCx"><h4>Barreiras observadas no contexto escolar</h4><div class="apChips" id="peBarr"></div>'+
+          areaTx("peBarrTx","Descreva", base.barrTx, "Ex.: orientações só faladas; atividades sem apoio visual")+'</div>'+
+        '<div class="caixa pdCx">'+areaTx("peApoios","Apoios, recursos ou estratégias que favorecem a participação e a aprendizagem", base.apoiosTx)+
+          areaTx("peObserve","O que o AEE deveria observar", base.observe)+areaTx("peObs","Outras observações", base.obs)+'</div>'+
         '<p class="pdSalvo" id="peSalvo"></p>';
-      const salva=()=>{ base.observe=$("#peObserve").value; base.obs=$("#peObs").value; if(a.novo) base.nome=$("#peNovoNome").value.trim().toUpperCase(); base.turma=a.turma;
+      const salva=()=>{ base.observe=$("#peObserve").value; base.obs=$("#peObs").value; base.barrTx=$("#peBarrTx").value; base.apoiosTx=$("#peApoios").value;
+        if(a.novo) base.nome=$("#peNovoNome").value.trim().toUpperCase(); base.turma=a.turma;
         itemGravar(k, "lev", a.novo? "novo" : e, base); };
       if(a.novo && $("#peNovoTurma")) umSo($("#peNovoTurma"), minhasTurmas(), a.turma, t=>{ a.turma=t; salva(); });
+      chips($("#peCtx"), P.ctx, base.ctx, fmt, salva); chips($("#peBarr"), P.barr, base.barr, fmt, salva);
+      P.ind.forEach((t,i)=>{ const at=base.ind[t]; umSo($("#peInd"+i), P.escCurta, at? P.escCurta[P.esc.indexOf(at)] : "", v=>{ base.ind[t]=P.esc[P.escCurta.indexOf(v)]; salva(); }); });
+      P.fech.forEach((t,i)=>umSo($("#peFech"+i), P.snp, base.fech[t]||"", v=>{ base.fech[t]=v; salva(); }));
       GR.forEach(g=>{ if(!Array.isArray(base.g[g.k])) base.g[g.k]=[]; chips($("#peG_"+g.k), g.itens, base.g[g.k], fmt, salva); });
-      ["peObserve","peObs","peNovoNome"].forEach(id=>{ const el=$("#"+id); if(el) el.oninput=salva; });
+      ["peObserve","peObs","peNovoNome","peBarrTx","peApoios"].forEach(id=>{ const el=$("#"+id); if(el) el.oninput=salva; });
       pintarStatus(); return;
     }
     /* PEI e Relatório de sala: uma lista (por disciplina e período) e o formulário de cada um */
@@ -14105,34 +14414,50 @@ function vinculoDe(id){ return vinculos()[id] || null; }
     base.nome=a.nome; base.turma=a.turma;
     const salvaComum=()=>itemGravar(itemAberto, tipo, e, base);
     if(tipo==="pei"){
-      ["objEsp","linhas"].forEach(k=>{ if(!Array.isArray(base[k])) base[k]=[]; });
+      /* o PEI segue as quatro etapas do Apêndice 4 do Caderno 3 da PNEEI */
+      ["objEsp","linhas","prof","colab","acess","adeq","recursos","tempoAv","taAv"].forEach(k=>{ if(!Array.isArray(base[k])) base[k]=[]; });
       if(!base.objEsp.length) base.objEsp=[""];
       if(!base.linhas.length) base.linhas=[{cont:"",desc:"",obj:"",met:"",rec:"",tempo:"",aval:""}];
-      const info=a.aeeInfo||{};
-      cx.innerHTML=
-        (info.pot||info.frag? '<p class="iosRot">Informações do professor do AEE</p><div class="docRO">'+
-          (info.pot? '<div class="docLin"><dt>Potencialidades</dt><dd>'+escH(info.pot)+'</dd></div>' : '')+
-          (info.frag? '<div class="docLin"><dt>Habilidades fragilizadas</dt><dd>'+escH(info.frag)+'</dd></div>' : '')+'</div>' : '')+
-        '<p class="iosRot">Acessibilização curricular</p>'+
-        '<div class="caixa pdCx"><h4>Disciplina</h4><div class="apChips" id="peDisc"></div>'+
-          '<h4 style="margin-top:14px">Período de execução</h4><div class="apChips" id="pePer"></div></div>'+
-        '<p class="iosRot">Objetivos da disciplina</p>'+
-        '<div class="caixa pdCx">'+areaTx("peObjG","Objetivo geral", base.objGeral, "Ex.: calcular a área de figuras planas")+
-          '<label class="campo">Objetivos específicos</label><div id="peObjE"></div><button type="button" class="peMais" id="peObjMais">＋ Objetivo específico</button></div>'+
+      if(!loc && !base.prof.length) base.prof=["Professor(a) do AEE"];
+      const P=PNEEI, h4=(id,t)=>'<h4 class="peH4">'+escH(t)+'</h4><div class="apChips" id="'+id+'"></div>';
+      cx.innerHTML=infoAeeHTML(a.aeeInfo)+
+        '<p class="iosRot">Etapa I · Quem participa <span class="q" role="button" tabindex="0" data-q="O PEI é feito pelo professor da sala comum junto com o professor do AEE, com a participação da família e, sempre que possível, do estudante (Caderno 3 da PNEEI).&#10;Preencha aos poucos: tudo fica guardado e vai para o professor do AEE.">?</span></p>'+
+        '<div class="caixa pdCx"><h4>Componente curricular</h4><div class="apChips" id="peDisc"></div>'+h4("pePer","Período de execução")+'</div>'+
+        '<div class="caixa pdCx"><h4>Profissionais envolvidos</h4><div class="apChips" id="peProf"></div>'+
+          '<label class="campo" for="peProfOutro">Outro profissional</label><input type="text" id="peProfOutro" value="'+escH(base.profOutro||"")+'" placeholder="Ex.: fonoaudióloga da rede municipal"></div>'+
+        '<div class="caixa pdCx"><h4>Estratégias combinadas com o professor do AEE</h4><div class="apChips" id="peColab"></div>'+areaTx("peColabTx","Outras estratégias combinadas", base.colabTx)+'</div>'+
+        '<div class="caixa pdCx"><h4>A família participou?</h4><div class="apChips" id="peFamP"></div>'+h4("peEstP","O estudante participou?")+
+          h4("peRede","Foi preciso dialogar com a rede de apoio (saúde, assistência social, conselho tutelar)?")+areaTx("peRedeTx","Com quem e para quê", base.redeTx)+'</div>'+
+        '<p class="iosRot">Etapa II · Planejamento</p>'+
+        '<div class="caixa pdCx">'+areaTx("peObjG","Objetivo ou meta geral", base.objGeral, "Ex.: entender a relação da adição com a multiplicação")+
+          '<label class="campo">Objetivos específicos e prazos</label><div id="peObjE"></div><button type="button" class="peMais" id="peObjMais">＋ Objetivo específico</button></div>'+
         '<p class="iosRot">Plano de ação</p><div id="peLinhas"></div><button type="button" class="peMais peMaisG" id="peLinMais">＋ Outra linha do plano</button>'+
-        '<div class="caixa pdCx">'+areaTx("peAcomp","Estratégia de acompanhamento e avaliação do PEI", base.acomp, "Ex.: devolução das atividades propostas")+'</div>'+
+        '<div class="caixa pdCx"><h4>Estratégias de acessibilidade curricular</h4><div class="apChips" id="peAcess"></div>'+areaTx("peAcessTx","Outras estratégias", base.acessTx)+'</div>'+
+        '<div class="caixa pdCx"><h4>Acessibilizações na sala de aula</h4><div class="apChips" id="peAdeq"></div>'+areaTx("peAdeqTx","Especificações", base.adeqTx, "Ex.: aulas de Matemática no início do turno")+'</div>'+
+        '<div class="caixa pdCx"><h4>Recursos didáticos</h4><div class="apChips" id="peRecs"></div>'+areaTx("peRecTx","Comente", base.recTx)+'</div>'+
+        '<p class="iosRot">Etapa III · Avaliação</p>'+
+        '<div class="caixa pdCx">'+areaTx("peAvalTx","Estratégia ou proposta avaliativa", base.avalTx, "Ex.: observação durante os jogos; respostas com imagens")+
+          h4("peMed","A avaliação foi feita")+h4("peTempoAv","Tempo e espaço da avaliação")+h4("peTaAv","Recurso de tecnologia assistiva na avaliação")+'</div>'+
+        '<p class="iosRot">Etapa IV · Acompanhamento</p>'+
+        '<div class="caixa pdCx">'+areaTx("peReg","Registros do processo", base.registros, "Ex.: como foi o desempenho do estudante")+
+          areaTx("peDevol","Avaliação do processo e devolutiva para a família", base.devolutiva)+
+          areaTx("peAcomp","Acompanhamento e monitoramento do PEI", base.acomp, "Ex.: reuniões mensais com o professor do AEE")+
+          areaTx("peOutras","Outras informações", base.outras)+'</div>'+
         '<p class="pdSalvo" id="peSalvo"></p>';
       const discL=minhasDisc().length? minhasDisc() : discDa((turmaD&&turmaD.etapas)||[]);
       umSo($("#peDisc"), discL, base.disciplina, t=>{ base.disciplina=t; salvaComum(); pintaLin(); });
       umSo($("#pePer"), PERIODOS, base.periodo, t=>{ base.periodo=t; salvaComum(); });
-      $("#peObjG").oninput=ev=>{ base.objGeral=ev.target.value; salvaComum(); };
-      $("#peAcomp").oninput=ev=>{ base.acomp=ev.target.value; salvaComum(); };
-      const pintaObj=()=>{ $("#peObjE").innerHTML=base.objEsp.map((t,i)=>'<div class="peLinhaObj"><input type="text" data-o="'+i+'" value="'+escH(t)+'" placeholder="Objetivo específico '+(i+1)+'">'+
+      [["peProf",P.prof,"prof"],["peColab",P.colab,"colab"],["peAcess",P.acess,"acess"],["peAdeq",P.adeq,"adeq"],["peRecs",P.rec,"recursos"],
+       ["peTempoAv",P.tempo,"tempoAv"],["peTaAv",P.ta,"taAv"]].forEach(([id,L,k])=>chips($("#"+id), L, base[k], fmt, salvaComum));
+      [["peFamP",P.sn,"familia"],["peEstP",P.sn,"estudante"],["peRede",P.sn,"rede"],["peMed",P.med,"mediacao"]].forEach(([id,L,k])=>umSo($("#"+id), L, base[k]||"", v=>{ base[k]=v; salvaComum(); }));
+      [["peObjG","objGeral"],["peAcomp","acomp"],["peProfOutro","profOutro"],["peColabTx","colabTx"],["peRedeTx","redeTx"],["peAcessTx","acessTx"],["peAdeqTx","adeqTx"],
+       ["peRecTx","recTx"],["peAvalTx","avalTx"],["peReg","registros"],["peDevol","devolutiva"],["peOutras","outras"]].forEach(([id,k])=>{ $("#"+id).oninput=ev=>{ base[k]=ev.target.value; salvaComum(); }; });
+      const pintaObj=()=>{ $("#peObjE").innerHTML=base.objEsp.map((t,i)=>'<div class="peLinhaObj"><input type="text" data-o="'+i+'" value="'+escH(t)+'" placeholder="Objetivo específico '+(i+1)+' e prazo">'+
           (base.objEsp.length>1? '<button type="button" class="peX" data-ox="'+i+'" aria-label="Tirar este objetivo">✕</button>' : '')+'</div>').join("");
         $("#peObjE").querySelectorAll("[data-o]").forEach(el=>el.oninput=()=>{ base.objEsp[+el.dataset.o]=el.value; salvaComum(); });
         $("#peObjE").querySelectorAll("[data-ox]").forEach(b=>b.onclick=()=>{ base.objEsp.splice(+b.dataset.ox,1); pintaObj(); salvaComum(); }); };
       pintaObj(); $("#peObjMais").onclick=()=>{ base.objEsp.push(""); pintaObj(); };
-      const CAMPOS=[["obj","Objetivos"],["met","Metodologia"],["rec","Recursos (materiais de apoio)"],["tempo","Tempo"],["aval","Avaliação"]];
+      const CAMPOS=[["obj","Objetivos e metas (para quê)"],["met","Estratégias pedagógicas e metodológicas (como)"],["rec","Recursos (materiais de apoio)"],["tempo","Tempo"],["aval","Avaliação"]];
       /* lista de descritores só para Língua Portuguesa e Matemática do ensino médio; nas outras, o professor escreve */
       const descLista=()=>{ const et=(turmaD&&turmaD.etapas)||[]; return (!et.length || et.includes("em"))? (DESC_EM[base.disciplina]||null) : null; };
       let descAberto=-1;
@@ -14145,7 +14470,7 @@ function vinculoDe(id){ return vinculos()[id] || null; }
           (descAberto===i? '<div class="iosGrupo peDescLista">'+L.concat([OUTRO_DESC]).map(d=>'<button type="button" class="iosLinha'+((d===v||(d===OUTRO_DESC&&outro&&!naLista))? ' on' : '')+'" data-dsel="'+i+'" data-v="'+escH(d)+'"><span class="iosTx">'+escH(d===OUTRO_DESC? "Outro descritor ou habilidade" : d)+'</span></button>').join("")+'</div>' : '')+
           (outro && !naLista? txt : ''); };
       const pintaLin=()=>{ $("#peLinhas").innerHTML=base.linhas.map((l,i)=>'<div class="caixa pdCx"><h4>Linha '+(i+1)+(base.linhas.length>1? '<button type="button" class="peX" data-lx="'+i+'" aria-label="Tirar esta linha">✕</button>' : '')+'</h4>'+
-          '<label class="campo" for="peCont'+i+'">Conteúdo</label><input type="text" id="peCont'+i+'" data-ct="'+i+'" value="'+escH(l.cont||"")+'" placeholder="Ex.: Área de figuras planas">'+
+          '<label class="campo" for="peCont'+i+'">Conteúdo (o quê)</label><input type="text" id="peCont'+i+'" data-ct="'+i+'" value="'+escH(l.cont||"")+'" placeholder="Ex.: Área de figuras planas">'+
           campoDesc(l,i)+
           CAMPOS.map(c=>'<label class="campo">'+c[1]+'</label><textarea rows="2" data-l="'+i+'" data-c="'+c[0]+'">'+escH(l[c[0]]||"")+'</textarea>').join("")+'</div>').join("");
         $("#peLinhas").querySelectorAll("textarea").forEach(el=>el.oninput=()=>{ base.linhas[+el.dataset.l][el.dataset.c]=el.value; salvaComum(); });
@@ -14163,17 +14488,19 @@ function vinculoDe(id){ return vinculos()[id] || null; }
     ["part","comp"].forEach(k=>{ if(!Array.isArray(base[k])) base[k]=[]; });
     const PART=["Participa das aulas","Participa com apoio","Interage com os colegas","Prefere trabalhar sozinho(a)","Pede ajuda quando precisa","Faltou muitas aulas"];
     const COMP=["Mantém a atenção por pouco tempo","Fica agitado(a) em algumas situações","Termina as atividades","Precisa de mais tempo","Organiza o material","Respeita as combinações da turma"];
-    cx.innerHTML='<div class="caixa pdCx"><h4>Disciplina</h4><div class="apChips" id="peDisc"></div><h4 style="margin-top:14px">Período</h4><div class="apChips" id="pePer"></div></div>'+
+    cx.innerHTML='<p class="iosRot">Registros do processo <span class="q" role="button" tabindex="0" data-q="O relatório de sala registra como o estudante está participando e aprendendo com as estratégias do PEI (Etapa IV do PEI, Caderno 3 da PNEEI).&#10;Ele ajuda o professor do AEE a revisar o PAEE e a dar a devolutiva para a família.">?</span></p>'+
+      '<div class="caixa pdCx"><h4>Componente curricular</h4><div class="apChips" id="peDisc"></div><h4 class="peH4">Período</h4><div class="apChips" id="pePer"></div></div>'+
       '<div class="caixa pdCx"><h4>Participação</h4><div class="apChips" id="rsPart"></div></div>'+
       '<div class="caixa pdCx"><h4>Atenção e comportamento</h4><div class="apChips" id="rsComp"></div></div>'+
-      '<div class="caixa pdCx">'+areaTx("rsAvanco","Avanços na aprendizagem", base.avancos)+areaTx("rsDific","Dificuldades observadas", base.dificuldades)+
-        areaTx("rsEstr","Estratégias que funcionaram em sala", base.estrategias)+areaTx("rsEnc","Sugestões e pedidos ao AEE", base.encaminhamentos)+'</div>'+
+      '<div class="caixa pdCx">'+areaTx("rsAvanco","Avanços na aprendizagem", base.avancos)+areaTx("rsDific","Barreiras que ainda aparecem", base.dificuldades, "Ex.: atividades longas sem apoio visual")+
+        areaTx("rsEstr","Estratégias e apoios que funcionaram", base.estrategias)+areaTx("rsDevol","Devolutiva para a família", base.devolutiva, "O que vale contar à família sobre os avanços")+
+        areaTx("rsEnc","Sugestões e pedidos ao AEE", base.encaminhamentos)+'</div>'+
       '<p class="pdSalvo" id="peSalvo"></p>';
     const discL=minhasDisc().length? minhasDisc() : discDa((turmaD&&turmaD.etapas)||[]);
     umSo($("#peDisc"), discL, base.disciplina, t=>{ base.disciplina=t; salvaComum(); });
     umSo($("#pePer"), PERIODOS, base.periodo, t=>{ base.periodo=t; salvaComum(); });
     chips($("#rsPart"), PART, base.part, fmt, salvaComum); chips($("#rsComp"), COMP, base.comp, fmt, salvaComum);
-    [["rsAvanco","avancos"],["rsDific","dificuldades"],["rsEstr","estrategias"],["rsEnc","encaminhamentos"]].forEach(([id,k])=>$("#"+id).oninput=ev=>{ base[k]=ev.target.value; salvaComum(); });
+    [["rsAvanco","avancos"],["rsDific","dificuldades"],["rsEstr","estrategias"],["rsDevol","devolutiva"],["rsEnc","encaminhamentos"]].forEach(([id,k])=>$("#"+id).oninput=ev=>{ base[k]=ev.target.value; salvaComum(); });
     pintarStatus();
   }
   $("#pdSair").onclick=()=>{
@@ -14189,6 +14516,7 @@ function vinculoDe(id){ return vinculos()[id] || null; }
   function iniciarPapel(){
     let p=papelInfo();
     if(!p && temDados()){ p={papel:"aee", desde:Date.now()}; gravarPapel(p); }
+    if(window.AVISOS) try{ AVISOS.fundo(); AVISOS.pedirPermissao(); }catch(x){}
     document.body.classList.toggle("papelEst", !!p && p.papel==="est");
     document.body.classList.toggle("papelPdt", !!p && p.papel==="pdt");
     document.body.classList.toggle("papelFam", !!p && p.papel==="fam");
@@ -14642,9 +14970,7 @@ const COMP=window.COMP=(function(){
   }
 
   /* professor de sala: as mesmas respostas que ele recebe pelo Wi-Fi ("quem" e "turma"), sem campos de saúde nem de contato */
-  const TIRAR=/diagn[oó]stic|\bcid\b|laudo|endere[cç]o|telefone|celular|whats|\bcpf\b|\brg\b|\bnis\b|cart[aã]o do sus|medica|rem[eé]dio/i;
-  function limpaDoc(d){ if(!d) return null;
-    return Object.assign({}, d, {secoes:(d.secoes||[]).map(s=>Object.assign({}, s, {itens:(s.itens||[]).filter(it=>!TIRAR.test(it.rot||""))})).filter(s=>s.itens.length)}); }
+  const limpaDoc=docParaSala;
   function conteudoPdt(vid, e){
     const v=vinculoDe(vid); if(!v || !v.pdt || !((v.turmas||[]).length || v.turma)) return null;
     const P=t=>{ try{ return JSON.parse(window.__aeePapelResponder(JSON.stringify({app:"AEE-papel", versao:1, tipo:t}), vid)||"null"); }catch(x){ return null; } };
@@ -14698,6 +15024,8 @@ const COMP=window.COMP=(function(){
         titulo:S(tipo==="familia"? nomeCurto(est.nome) : tipo==="pdt"? nomeBonito((vinculoDe(est)||{}).pdt||"") : (inst.nome||"Escola")),
         escola:S(inst.nome||""), prof:S(profNome()), atualizado:I(Date.now()), papel:B(!!e.papel), dados:S(dados? JSON.stringify(dados) : ""), nfotos:I(fotos.length)};
       if(!criado) campos.aceite=I(0);
+      if(libera && window.AVISOS){ const kAv= tipo==="familia"? "fam:"+chaveEst(est) : tipo==="pdt"? "v:"+est : "ges";
+        campos.avisos=S(JSON.stringify(AVISOS.para(kAv))); }
       await gravarDoc(id, campos, tk);
       estado(tipo, est, {id, criado:true});
       for(let i=0;i<fotos.length;i++) await gravarDoc(id+"/fotos/f"+i, {src:S(fotos[i].src), leg:S(fotos[i].leg), d:I(fotos[i].d)}, tk);
@@ -14937,12 +15265,179 @@ const COMP=window.COMP=(function(){
   }
   document.querySelectorAll("#cmAbas [data-a]").forEach(b=>b.onclick=()=>{ aba=b.dataset.a; aberto=""; pintar(); });
   $("#cmVoltar").onclick=()=>{ aberto=""; mostrar("telaProf"); };
-  return {abrir, autoAtualizar, idDoCodigo, lerDoc, campo, BASE, nomeCurto, mostraCod, servidorAtivo};
+  /* avisos do AEE: só o campo "avisos" do documento muda */
+  async function gravarAvisos(id, lista){ const tk=await token(); await gravarDoc(id, {avisos:S(JSON.stringify(lista))}, tk); }
+  return {abrir, autoAtualizar, idDoCodigo, lerDoc, campo, BASE, nomeCurto, mostraCod, servidorAtivo,
+          todos:ler, chaveEst, profNome, gravarAvisos, msgErro:msg};
 })();
 
 /* ================= leitura pelo código: família e gestão escolar =================
    Sem conta e sem senha: o código abre só a área que o professor do AEE preparou.
    A última leitura fica guardada no aparelho, para abrir mesmo sem internet. */
+/* ================= AVISOS: o professor do AEE escreve, escolhe quem recebe e o aviso aparece nas notificações =================
+   Famílias, gestão e professores de sala com código: pelo campo "avisos" do documento de cada um (internet).
+   Estudantes e professores ligados pelo Wi-Fi: na resposta do tablet do AEE, quando o aparelho deles conversa com ele. */
+const AVISOS=window.AVISOS=(function(){
+  const CH="aee_avisos_env", CH_REC="aee_avisos_rec", CH_VISTOS="aee_avisos_vistos", CH_NOTIF="aee_avisos_notif", CH_PERM="aee_notif_pedida";
+  const MAX=20, TITULO="Aviso do professor do AEE";
+  const lerEnv=()=>papelLerJ(CH, [])||[];
+  const gravarEnv=L=>{ papelGravarJ(CH, L.slice(0,60)); try{ marcarMudouApp(); }catch(x){} };
+  const nativo=f=>!!(window.AndroidAEE && typeof AndroidAEE[f]==="function");
+
+  /* ---------- quem pode receber ---------- */
+  function destinos(){
+    const V=vinculos(), C=COMP.todos(), out={est:[], fam:[], pdt:[], ges:[]};
+    Object.keys(V).forEach(id=>{ const v=V[id]||{};
+      if(v.papel==="est" && v.nome) out.est.push({k:"v:"+id, nome:nomeBonito(v.nome), sub:v.turma||"", ok:true});
+      else if(v.papel==="pdt" && v.pdt){ const net=id.indexOf("net:")===0, e=net? C.pdts[id] : null;
+        out.pdt.push({k:"v:"+id, nome:nomeBonito(v.pdt), sub:((v.turmas&&v.turmas.length)? v.turmas : [v.turma]).filter(Boolean).join(", "),
+          ok:!net || !!(e && e.cod && e.criado), nota:"código ainda não enviado"}); } });
+    (cfg.estudantes||[]).forEach(a=>{ const ch=COMP.chaveEst(a), e=C.familias[ch]; if(!e || !e.cod) return;
+      out.fam.push({k:"fam:"+ch, nome:nomeBonito(a.nome), sub:a.turma||"", ok:!!(e.criado && e.liberado), nota:"esperando o aceite"}); });
+    if(C.gestao && C.gestao.cod) out.ges.push({k:"ges", nome:(instAtual()||{}).nome||"Direção e coordenação", sub:"", ok:!!C.gestao.criado, nota:"código ainda não enviado"});
+    ["est","fam","pdt"].forEach(g=>out[g].sort((a,b)=>chave(a.nome).localeCompare(chave(b.nome))));
+    return out;
+  }
+  const pelaInternet=k=>k==="ges" || k.indexOf("fam:")===0 || k.indexOf("v:net:")===0;
+  function docDe(k){ const C=COMP.todos();
+    if(k==="ges") return (C.gestao && C.gestao.criado && C.gestao.id) || "";
+    if(k.indexOf("fam:")===0){ const e=C.familias[k.slice(4)]; return (e && e.criado && e.liberado && e.id) || ""; }
+    if(k.indexOf("v:net:")===0){ const e=C.pdts[k.slice(2)]; return (e && e.criado && e.id) || ""; }
+    return ""; }
+  /* os avisos de um destinatário, do mais novo para o mais antigo */
+  function para(k){ return lerEnv().filter(a=>(a.para||[]).includes(k)).slice(0,MAX).map(a=>({id:a.id, t:a.texto, em:a.em, de:a.de||""})); }
+  async function entregar(chaves){
+    const r={net:0, wifi:0, falha:0, erro:null};
+    for(const k of chaves){
+      if(!pelaInternet(k)){ r.wifi++; continue; }
+      const id=docDe(k); if(!id){ r.falha++; continue; }
+      try{ await COMP.gravarAvisos(id, para(k)); r.net++; }catch(x){ r.falha++; r.erro=r.erro||x; }
+    }
+    return r;
+  }
+  function anotar(id, r){ const L=lerEnv(), a=L.find(x=>x.id===id); if(a){ a.net=r.net; a.wifi=r.wifi; a.falha=r.falha; gravarEnv(L); } }
+  async function enviar(texto, chaves){
+    const a={id:"av"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), texto, em:Date.now(), de:COMP.profNome(), para:chaves.slice()};
+    const L=lerEnv(); L.unshift(a); gravarEnv(L);
+    const r=await entregar(a.para); anotar(a.id, r); return r;
+  }
+  async function reenviar(id){ const a=lerEnv().find(x=>x.id===id); if(!a) return null;
+    const r=await entregar((a.para||[]).filter(pelaInternet)); r.wifi=(a.para||[]).filter(k=>!pelaInternet(k)).length; anotar(id, r); return r; }
+  async function apagar(id){ const L=lerEnv(), a=L.find(x=>x.id===id); if(!a) return null;
+    gravarEnv(L.filter(x=>x.id!==id)); return entregar((a.para||[]).filter(pelaInternet)); }
+
+  /* ---------- tela do AEE ---------- */
+  let marcados=new Set();
+  const rec=(t, cls)=>{ const r=$("#avRec"); r.textContent=t||""; r.className="sincRec"+(cls? " "+cls : ""); };
+  const contar=()=>{ $("#avConta").textContent=$("#avTexto").value.length+" de 500"; };
+  const GRUPOS=[["est","Estudantes"],["fam","Famílias"],["pdt","Professores de sala"],["ges","Gestão escolar"]];
+  function abrir(){ marcados=new Set(); $("#avTexto").value=""; contar(); rec(""); pintarPara(); pintarEnviados(); mostrar("telaAvisos"); }
+  function pintarPara(){
+    const D=destinos(), cx=$("#avPara"); let h="";
+    GRUPOS.forEach(([g, tit])=>{ const L=D[g]; if(!L.length) return;
+      const ok=L.filter(x=>x.ok), todos=ok.length>0 && ok.every(x=>marcados.has(x.k));
+      h+='<div class="avGrupo"><div class="avGrupoTopo"><span class="apRot">'+tit+'</span>'+
+        (ok.length>1? '<button type="button" class="avTodos" data-g="'+g+'">'+(todos? "Desmarcar todos" : "Marcar todos")+'</button>' : '')+'</div><div class="apChips">'+
+        L.map(x=>'<button type="button" class="chip'+(marcados.has(x.k)? ' on' : '')+'" data-k="'+escH(x.k)+'" aria-pressed="'+marcados.has(x.k)+'"'+(x.ok? '' : ' disabled')+'>'+
+          escH(x.nome)+((x.ok? x.sub : x.nota)? ' <small>'+escH(x.ok? x.sub : x.nota)+'</small>' : '')+'</button>').join("")+'</div></div>'; });
+    cx.innerHTML = h || '<p class="vazio">Ninguém para receber ainda <span class="q" role="button" tabindex="0" data-q="Os avisos chegam a quem já tem acesso.&#10;Estudante: toque no nome dele na tela inicial e escolha Acesso do estudante.&#10;Família, professor de sala e gestão: menu Compartilhar, nas abas Famílias, Professores de sala e Gestão escolar.">?</span></p>';
+    $("#avEnviar").disabled=!h;
+    cx.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(marcados.has(k)) marcados.delete(k); else marcados.add(k); pintarPara(); });
+    cx.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ const ok=D[b.dataset.g].filter(x=>x.ok), todos=ok.every(x=>marcados.has(x.k));
+      ok.forEach(x=>{ if(todos) marcados.delete(x.k); else marcados.add(x.k); }); pintarPara(); });
+  }
+  function resumoPara(L){
+    const c={est:0, fam:0, pdt:0, ges:0};
+    (L||[]).forEach(k=>{ if(k==="ges") c.ges++; else if(k.indexOf("fam:")===0) c.fam++;
+      else { const v=vinculoDe(k.slice(2))||{}; if(v.papel==="est") c.est++; else if(v.papel==="pdt") c.pdt++; } });
+    const p=[];
+    if(c.est) p.push(c.est+(c.est===1? " estudante" : " estudantes"));
+    if(c.fam) p.push(c.fam+(c.fam===1? " família" : " famílias"));
+    if(c.pdt) p.push(c.pdt+(c.pdt===1? " professor(a) de sala" : " professores de sala"));
+    if(c.ges) p.push("gestão escolar");
+    return p.join(", ") || "ninguém (acesso desligado)";
+  }
+  function pintarEnviados(){
+    const L=lerEnv(), cx=$("#avEnviados");
+    if(!L.length){ cx.innerHTML='<p class="vazio">Nenhum aviso enviado.</p>'; return; }
+    cx.innerHTML=L.map(a=>'<div class="avItem"><div class="avItemTx"><small>'+dataBR(a.em)+', às '+horaBR(a.em)+' · para '+escH(resumoPara(a.para))+'</small>'+
+      '<p>'+escH(a.texto)+'</p>'+
+      (a.falha? '<small class="avFalha">'+(a.falha===1? "1 envio pela internet não chegou." : a.falha+" envios pela internet não chegaram.")+
+        ' <button type="button" class="avLink" data-re="'+escH(a.id)+'">Enviar de novo</button></small>' : '')+
+      '</div><button type="button" class="btn" data-ap="'+escH(a.id)+'">Apagar</button></div>').join("");
+    cx.querySelectorAll("[data-ap]").forEach(b=>b.onclick=async()=>{
+      if(b.dataset.conf!=="1"){ b.dataset.conf="1"; b.textContent="Toque de novo"; setTimeout(()=>{ b.dataset.conf=""; b.textContent="Apagar"; }, 3500); return; }
+      b.disabled=true; rec("Apagando…");
+      const r=await apagar(b.dataset.ap); pintarEnviados();
+      rec(r && r.falha? "Apagado aqui. "+COMP.msgErro(r.erro||{cod:"SEM_INTERNET"}) : "Aviso apagado.", r && r.falha? "erro" : "ok"); });
+    cx.querySelectorAll("[data-re]").forEach(b=>b.onclick=async()=>{ b.disabled=true; rec("Enviando de novo…");
+      const r=await reenviar(b.dataset.re); pintarEnviados(); recResultado(r); });
+  }
+  function recResultado(r){
+    if(!r) return rec("");
+    const p=[];
+    if(r.net) p.push(r.net===1? "Chegou pela internet a 1 aparelho." : "Chegou pela internet a "+r.net+" aparelhos.");
+    if(r.wifi) p.push(r.wifi===1? "No aparelho ligado pelo Wi-Fi, chega quando ele abrir o aplicativo perto do tablet do AEE."
+                                : "Nos "+r.wifi+" aparelhos ligados pelo Wi-Fi, chega quando eles abrirem o aplicativo perto do tablet do AEE.");
+    if(r.falha) p.push((r.falha===1? "1 envio não chegou: " : r.falha+" envios não chegaram: ")+COMP.msgErro(r.erro||{cod:"SEM_PROFESSOR"}));
+    rec(p.join(" "), r.falha? "erro" : "ok");
+  }
+  $("#avTexto").addEventListener("input", contar);
+  $("#avVoltar").onclick=()=>mostrar("telaProf");
+  $("#avEnviar").onclick=async()=>{
+    const t=$("#avTexto").value.replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+    if(!t){ rec("Escreva o aviso.","erro"); $("#avTexto").focus(); return; }
+    if(!marcados.size){ rec("Marque quem recebe o aviso.","erro"); return; }
+    const b=$("#avEnviar"); b.disabled=true; rec("Enviando…");
+    let r=null; try{ r=await enviar(t, [...marcados]); }catch(x){ r={net:0, wifi:0, falha:marcados.size, erro:x}; }
+    b.disabled=false; $("#avTexto").value=""; contar(); marcados=new Set(); pintarPara(); pintarEnviados(); recResultado(r);
+  };
+
+  /* ---------- nos aparelhos de quem recebe ---------- */
+  const lista=k=>papelLerJ(k, [])||[];
+  function limpa(L){ return (Array.isArray(L)? L : []).filter(a=>a && a.id && a.t)
+    .map(a=>({id:String(a.id).slice(0,40), t:String(a.t).slice(0,600), em:+a.em||0, de:String(a.de||"").slice(0,80)})).slice(0,MAX); }
+  /* chegou a lista do tablet ou do servidor: guarda e põe os novos na barra de notificações */
+  function chegaram(L){
+    L=limpa(L); papelGravarJ(CH_REC, L);
+    const N=lista(CH_NOTIF), V=lista(CH_VISTOS), novos=L.filter(a=>!N.includes(a.id) && !V.includes(a.id));
+    if(novos.length){
+      if(nativo("notificar")) novos.slice(0,3).reverse().forEach(a=>{ try{ AndroidAEE.notificar(a.id, TITULO, a.t); }catch(x){} });
+      papelGravarJ(CH_NOTIF, [...new Set(novos.map(a=>a.id).concat(N))].slice(0,200));
+    }
+    return L;
+  }
+  function html(L){
+    L=limpa(L || lista(CH_REC)); if(!L.length) return "";
+    const V=lista(CH_VISTOS);
+    return '<section class="ltCartao avCartao"><h2>Avisos do professor do AEE</h2><ul class="avLista">'+
+      L.slice(0,5).map(a=>{ const novo=!V.includes(a.id);
+        return '<li'+(novo? ' class="novo"' : '')+'><small>'+(novo? '<b>Novo</b> · ' : '')+dataBR(a.em)+', às '+horaBR(a.em)+'</small><p>'+escH(a.t)+'</p></li>'; }).join("")+'</ul></section>';
+  }
+  /* já apareceram na tela: deixam de ser novos e não voltam para a barra */
+  function mostrados(L){
+    const ids=limpa(L || lista(CH_REC)).map(a=>a.id); if(!ids.length) return;
+    papelGravarJ(CH_VISTOS, [...new Set(ids.concat(lista(CH_VISTOS)))].slice(0,200));
+    if(nativo("avisosVistos")) try{ AndroidAEE.avisosVistos(JSON.stringify(ids)); }catch(x){}
+  }
+  /* conferência em segundo plano: só para quem recebe pela internet */
+  function fundo(){
+    if(!nativo("avisosConfigurar")) return;
+    const p=papelInfo()||{}; let url="";
+    try{ const id=(p.papel==="fam" || p.papel==="ges")? p.id : (p.papel==="pdt" && p.net)? p.net : "";
+      if(id && COMP.servidorAtivo()) url=COMP.BASE()+id+"?key="+encodeURIComponent(SERVIDOR.apiKey)+"&mask.fieldPaths=avisos"; }catch(x){}
+    try{ AndroidAEE.avisosConfigurar(url, TITULO); }catch(x){}
+  }
+  /* uma vez, ao entrar como estudante, família, gestão ou professor de sala */
+  function pedirPermissao(){
+    const p=papelInfo()||{}; if(!p.papel || p.papel==="aee" || !nativo("pedirNotificacoes") || papelLerJ(CH_PERM, 0)) return;
+    try{ if(AndroidAEE.notificacoesPermitidas()) return; }catch(x){}
+    papelGravarJ(CH_PERM, Date.now()); try{ AndroidAEE.pedirNotificacoes(); }catch(x){}
+  }
+  setTimeout(()=>{ try{ fundo(); }catch(x){} }, 1500);
+  return {abrir, para, destinos, enviar, apagar, chegaram, html, mostrados, fundo, pedirPermissao};
+})();
+
 const LEITURA=window.LEITURA=(function(){
   const CH="aee_leitura";
   let modo="", previa=null, fotosVis=[];
@@ -14982,7 +15477,8 @@ const LEITURA=window.LEITURA=(function(){
   async function guardarDoc(id, d){
     const campo=k=>COMP.campo(d,k), antes=papelLerJ(CH, null);
     const meta={id, tipo:campo("tipo"), titulo:campo("titulo")||"", escola:campo("escola")||"", prof:campo("prof")||"", atualizado:campo("atualizado")||0,
-      aceite:campo("aceite")||0, papel:!!campo("papel"), nfotos:campo("nfotos")||0};
+      aceite:campo("aceite")||0, papel:!!campo("papel"), nfotos:campo("nfotos")||0, avisos:[]};
+    try{ meta.avisos=JSON.parse(campo("avisos")||"[]"); }catch(x){}
     let dados=null; try{ dados=JSON.parse(campo("dados")||"null"); }catch(x){}
     let fotos=[];
     if(antes && antes.meta && antes.meta.id===id && antes.meta.atualizado===meta.atualizado) fotos=antes.fotos||[];
@@ -15006,7 +15502,7 @@ const LEITURA=window.LEITURA=(function(){
     rec("Atualizando…");
     try{ const d=await COMP.lerDoc(p.id);
       if(!d){ papelGravarJ(CH, null); mostrarDesligado(); return; }
-      const L=await guardarDoc(p.id, d); rec(""); mostrar_(L.meta, L.dados, L.fotos, L.lido); }
+      const L=await guardarDoc(p.id, d); rec(""); try{ AVISOS.chegaram(L.meta.avisos); }catch(x){} mostrar_(L.meta, L.dados, L.fotos, L.lido); }
     catch(x){ rec(x && x.cod==="SEM_INTERNET"? "Sem internet: mostrando a última atualização guardada." : "Não deu para atualizar agora.", "erro"); }
   }
   function mostrarDesligado(){
@@ -15034,7 +15530,8 @@ const LEITURA=window.LEITURA=(function(){
     const c=$("#ltCorpo"); fotosVis=fotos||[];
     if(fam && !meta.aceite && !meta.papel && !previa){ c.innerHTML=htmlAceite(meta); ligarAceite(); return; }
     if(!D){ c.innerHTML= meta.titulo? cx("Quase pronto", '<p>'+(meta.aceite? "Aceite registrado em "+dataBR(meta.aceite)+". " : "")+'As informações aparecem aqui quando o professor do AEE atualizar.</p>') : ""; return; }
-    c.innerHTML = fam? htmlFamilia(D, fotosVis) : htmlGestao(D);
+    let avH=""; if(!previa && window.AVISOS){ avH=AVISOS.html(meta.avisos||[]); AVISOS.mostrados(meta.avisos||[]); }
+    c.innerHTML = avH + (fam? htmlFamilia(D, fotosVis) : htmlGestao(D));
     c.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{ const f=fotosVis[+b.dataset.f]; if(!f) return;
       $("#ltFotoImg").src=f.src; $("#ltFotoLeg").textContent=[f.leg, f.d? dataBR(f.d) : ""].filter(Boolean).join(" · "); $("#veuLtFoto").classList.add("on"); });
   }
@@ -15178,7 +15675,7 @@ function pintarPei(){
   if(peiTurma) L=L.filter(o=>o.turma===peiTurma);
   const cx=$("#peiLista");
   if(!L.length){ cx.innerHTML='<div class="vazio">'+({pei:"Nenhum PEI recebido", rs:"Nenhum relatório de sala recebido", sug:"Nenhuma sugestão recebida"}[peiAba])+(peiTurma? " desta turma." : " ainda.")+
-    (peiAba==="pei"? '<p class="peiDica">Quem preenche o PEI é o professor de sala, no celular dele. Gere o código do dia em Menu › Celular e tablet e entregue aos professores da turma.</p>' : '')+'</div>'; $("#peiDet").innerHTML=""; return; }
+    (peiAba==="pei"? '<p class="peiDica">O PEI é preenchido pelo professor de sala, no celular dele, junto com o professor do AEE. Gere o código em Compartilhar › Professores de sala e entregue a cada professor.</p>' : '')+'</div>'; $("#peiDet").innerHTML=""; return; }
   const porT={}; L.forEach(o=>{ (porT[o.turma||"—"]=porT[o.turma||"—"]||[]).push(o); });
   const DOC={diag:"Ficha de Observação", rel:"Relatório pedagógico"};
   cx.innerHTML=Object.keys(porT).sort((a,b)=>a.localeCompare(b,"pt-BR",{numeric:true})).map(t=>{
@@ -15206,27 +15703,38 @@ function pintarPei(){
   }
   if(peiAba==="rs"){
     det.innerHTML='<div class="docRO peiDoc">'+linE("Professor(a)",nomeBonito(o.pdt))+linE("Período",o.periodo)+
-      lin("Participação",o.part)+lin("Atenção e comportamento",o.comp)+lin("Avanços na aprendizagem",o.avancos)+lin("Dificuldades observadas",o.dificuldades)+
-      lin("Estratégias que funcionaram em sala",o.estrategias)+lin("Sugestões e pedidos ao AEE",o.encaminhamentos)+'</div>'+
+      lin("Participação",o.part)+lin("Atenção e comportamento",o.comp)+lin("Avanços na aprendizagem",o.avancos)+lin("Barreiras que ainda aparecem",o.dificuldades)+
+      lin("Estratégias e apoios que funcionaram",o.estrategias)+lin("Devolutiva para a família",o.devolutiva)+lin("Sugestões e pedidos ao AEE",o.encaminhamentos)+'</div>'+
       '<div class="linha" style="margin-top:12px"><button type="button" class="btn mar" id="peiPdf">Gerar PDF</button></div><p class="sincRec" id="peiRec"></p>';
     $("#peiPdf").onclick=async()=>{ let b; try{ b=T.pdfRelSala(o); }catch(e){ $("#peiRec").textContent="Não consegui montar o PDF agora."; return; }
       await enviarPdf(b, ("Relatorio de sala - "+nomeBonito(o.nome)+" - "+(o.disciplina||"")).replace(/[\\/:*?"<>|]/g,"-")+".pdf", "Relatório de sala", t=>{ $("#peiRec").textContent=t; }); };
     return;
   }
-  const info=T.infoAee(est), sugPot=!info.pot? T.potDaFicha(est) : "";
-  det.innerHTML='<div class="caixa peiInfo"><div class="rotulo" style="margin-top:0">Informações do professor do AEE <span class="q" role="button" data-q="Estas duas informações valem para todos os PEI do estudante e aparecem também no aparelho dos professores de sala.">?</span></div>'+
+  const info=T.infoAee(est), sugPot=!info.pot? T.potDaFicha(est) : "", sugBarr=!info.barr? T.barrDaFicha(est) : "";
+  const junta=(L,t)=>(Array.isArray(L)? L : []).concat(String(t||"").trim()? [t] : []);
+  const etapa=(t,h)=>h? '<div class="docRO peiDoc"><p class="peiAcaoTit">'+t+'</p>'+h+'</div>' : '';
+  const A=(o.linhas||[]).filter(x=>x && [x.cont,x.desc,x.obj,x.met,x.rec,x.tempo,x.aval].some(v=>String(v||"").trim()));
+  det.innerHTML='<div class="caixa peiInfo"><div class="rotulo" style="margin-top:0">Do Estudo de Caso <span class="q" role="button" data-q="Estas três informações valem para todos os PEI do estudante e aparecem também no aparelho dos professores de sala.&#10;Quando estão vazias, o aplicativo sugere o que veio da Ficha de Observação Pedagógica concluída.">?</span></div>'+
       '<label class="campo" for="peiPot">Potencialidades do(a) estudante</label><textarea id="peiPot" rows="3">'+escH(info.pot||sugPot)+'</textarea>'+
-      '<label class="campo" for="peiFrag">Habilidades fragilizadas</label><textarea id="peiFrag" rows="3">'+escH(info.frag)+'</textarea><p class="apSalvo" id="peiSalvoInfo"></p></div>'+
-    '<div class="docRO peiDoc">'+linE("Professor(a)",nomeBonito(o.pdt))+linE("Período de execução",o.periodo)+lin("Objetivo geral",o.objGeral)+lin("Objetivos específicos",o.objEsp)+'</div>'+
-    (()=>{ const A=(o.linhas||[]).filter(x=>x && [x.cont,x.desc,x.obj,x.met,x.rec,x.tempo,x.aval].some(v=>String(v||"").trim()));
-      return A.map((x,i)=>'<div class="docRO peiDoc peiAcao"><p class="peiAcaoTit">'+(A.length>1? "Plano de ação · ação "+(i+1) : "Plano de ação")+'</p>'+
-        lin("Conteúdo",x.cont)+lin("Descritor",x.desc)+lin("Objetivo",x.obj)+lin("Metodologia",x.met)+lin("Recursos (materiais de apoio)",x.rec)+lin("Tempo",x.tempo)+lin("Avaliação",x.aval)+'</div>').join(""); })()+
-    '<div class="docRO peiDoc">'+lin("Estratégia de acompanhamento e avaliação do PEI",o.acomp)+'</div>'+
-    '<div class="linha" style="margin-top:12px"><button type="button" class="btn mar" id="peiPdf">Gerar PDF do PEI</button></div><p class="sincRec" id="peiRec"></p>';
-  let tI=0; const salvaInfo=()=>{ clearTimeout(tI); tI=setTimeout(()=>{ T.gravarInfoAee(est, $("#peiPot").value, $("#peiFrag").value); try{ marcarMudouApp(); }catch(e){} $("#peiSalvoInfo").textContent="✓ Guardado"; }, 500); };
-  $("#peiPot").oninput=salvaInfo; $("#peiFrag").oninput=salvaInfo;
-  $("#peiPdf").onclick=async()=>{ T.gravarInfoAee(est, $("#peiPot").value, $("#peiFrag").value); let b; try{ b=T.pdfPei(o); }catch(e){ $("#peiRec").textContent="Não consegui montar o PDF agora."; return; }
+      '<label class="campo" for="peiBarr">Barreiras identificadas</label><textarea id="peiBarr" rows="3">'+escH(info.barr||sugBarr)+'</textarea>'+
+      '<label class="campo" for="peiFrag">Demandas de apoio</label><textarea id="peiFrag" rows="3" placeholder="Ex.: apoio visual nas orientações; material concreto; mais tempo">'+escH(info.frag)+'</textarea><p class="apSalvo" id="peiSalvoInfo"></p></div>'+
+    etapa("Etapa I · Quem participa", linE("Professor(a)",nomeBonito(o.pdt))+linE("Período de execução",o.periodo)+
+      lin("Profissionais envolvidos", junta(o.prof,o.profOutro))+lin("Estratégias combinadas com o AEE", junta(o.colab,o.colabTx))+
+      lin("A família participou?", o.familia)+lin("O estudante participou?", o.estudante)+lin("Diálogo com a rede de apoio", [o.rede,o.redeTx].filter(Boolean).join(": ")))+
+    etapa("Etapa II · Planejamento", lin("Objetivo ou meta geral",o.objGeral)+lin("Objetivos específicos e prazos",o.objEsp))+
+    A.map((x,i)=>'<div class="docRO peiDoc peiAcao"><p class="peiAcaoTit">'+(A.length>1? "Plano de ação · ação "+(i+1) : "Plano de ação")+'</p>'+
+        lin("Conteúdo",x.cont)+lin("Habilidade ou descritor",x.desc)+lin("Objetivos e metas",x.obj)+lin("Estratégias pedagógicas e metodológicas",x.met)+lin("Recursos (materiais de apoio)",x.rec)+lin("Tempo",x.tempo)+lin("Avaliação",x.aval)+'</div>').join("")+
+    etapa("Acessibilidade curricular", lin("Estratégias de acessibilidade curricular", junta(o.acess,o.acessTx))+lin("Acessibilizações na sala de aula", junta(o.adeq,o.adeqTx))+lin("Recursos didáticos", junta(o.recursos,o.recTx)))+
+    etapa("Etapa III · Avaliação", lin("Estratégia ou proposta avaliativa",o.avalTx)+lin("A avaliação foi feita",o.mediacao)+lin("Tempo e espaço da avaliação",o.tempoAv)+lin("Recurso de tecnologia assistiva",o.taAv))+
+    etapa("Etapa IV · Acompanhamento", lin("Registros do processo",o.registros)+lin("Avaliação do processo e devolutiva para a família",o.devolutiva)+lin("Acompanhamento e monitoramento do PEI",o.acomp)+lin("Outras informações",o.outras))+
+    '<div class="linha" style="margin-top:12px"><button type="button" class="btn mar" id="peiPdf">Gerar PDF do PEI</button><button type="button" class="btn" id="peiPainel">PEI-Painel do estudante <span class="q" role="button" data-q="Uma página com as palavras-chave de todos os PEI do estudante: objetivos, apoios, avaliação e recursos (Caderno 3 da PNEEI).&#10;Fica na sala dos professores, em local que não exponha o estudante, e qualquer profissional pode anotar contribuições.">?</span></button></div><p class="sincRec" id="peiRec"></p>';
+  const gravaInfo=()=>T.gravarInfoAee(est, $("#peiPot").value, $("#peiFrag").value, $("#peiBarr").value);
+  let tI=0; const salvaInfo=()=>{ clearTimeout(tI); tI=setTimeout(()=>{ gravaInfo(); try{ marcarMudouApp(); }catch(e){} $("#peiSalvoInfo").textContent="✓ Guardado"; }, 500); };
+  $("#peiPot").oninput=salvaInfo; $("#peiFrag").oninput=salvaInfo; $("#peiBarr").oninput=salvaInfo;
+  $("#peiPdf").onclick=async()=>{ gravaInfo(); let b; try{ b=T.pdfPei(o); }catch(e){ $("#peiRec").textContent="Não consegui montar o PDF agora."; return; }
     await enviarPdf(b, ("PEI - "+nomeBonito(o.nome)+" - "+(o.disciplina||"")).replace(/[\\/:*?"<>|]/g,"-")+".pdf", "Plano Educacional Individualizado", t=>{ $("#peiRec").textContent=t; }); };
+  $("#peiPainel").onclick=async ev=>{ if(ev.target.closest(".q")) return; gravaInfo(); let b; try{ b=T.pdfPainel(est); }catch(e){ $("#peiRec").textContent="Não consegui montar o PEI-Painel agora."; return; }
+    await enviarPdf(b, ("PEI-Painel - "+nomeBonito(est.nome)).replace(/[\\/:*?"<>|]/g,"-")+".pdf", "PEI-Painel", t=>{ $("#peiRec").textContent=t; }); };
 }
 window.__peiPintar=()=>{ if($("#telaPei").classList.contains("on")) pintarPei(); };
 document.querySelectorAll("#peiAbas [data-a]").forEach(b=>b.onclick=()=>{ peiAba=b.dataset.a; peiAberto=""; pintarPei(); });
@@ -15375,7 +15883,7 @@ function voltarNoAparelho(){
   if($("#balaoQ") && $("#balaoQ").classList.contains("on")){ $("#balaoQ").classList.remove("on"); return true; }
   if(AREA.voltar()) return true;
   /* telas fora da Área do professor: o mesmo caminho dos antigos botões ◂ Voltar */
-  const VOLTA = {telaCfg:"#bFecharCfg", telaSemTab:"#stVoltar", telaDia:"#diaVoltar", telaComp:"#cmVoltar",
+  const VOLTA = {telaCfg:"#bFecharCfg", telaSemTab:"#stVoltar", telaDia:"#diaVoltar", telaComp:"#cmVoltar", telaAvisos:"#avVoltar",
                  telaPlanejar:"#plVoltar", telaAluno:"#bVoltaProf"};
   for(const t in VOLTA){ if($("#"+t).classList.contains("on")){ $(VOLTA[t]).click(); return true; } }
   // fora da abertura, o aplicativo fica onde está: nada se perde por engano
@@ -15401,7 +15909,7 @@ retomarSessao();
 /* ---------- versão e atualização ----------
    O aplicativo se atualiza sozinho: basta o tablet pegar internet uma vez.
    Nada precisa ser instalado de novo. O botão em Ajustes força a procura. */
-const VERSAO = "89";
+const VERSAO = "91";
 let recarregandoVersao = false;
 
 function marcarVersao(){

@@ -1,5 +1,5 @@
 ENCAIXE AEE (antes Plataforma de Atendimentos AEE)
-Versão do aplicativo: v89
+Versão do aplicativo: v91
 
 ENDEREÇO NOVO
   https://vonescoelho.github.io/plataforma-aee/
