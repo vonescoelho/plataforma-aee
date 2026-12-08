@@ -621,8 +621,14 @@ body:has(#telaProf.on) .seloTermos{display:inline}
 .apIdxParte{font-size:.78rem}
 /* abas da Área do professor: grade regular, sem quebra torta */
 #apAbas{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#apAbas button{justify-content:center;text-align:center;min-height:48px;margin:0;white-space:normal;line-height:1.2}
+#apAbas button{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;margin:0;padding:10px 12px;
+  border-radius:14px;white-space:normal;line-height:1.2;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 @media (min-width:1000px){ #apAbas{grid-template-columns:repeat(6,minmax(0,1fr))} }
+@media (max-width:600px){ #apAbas{grid-template-columns:repeat(2,minmax(0,1fr))} #apAbas button{font-size:.9rem;min-height:52px} }
+/* cabeçalho da Área AEE/SRM: título numa linha só, à esquerda, com o menu à direita */
+#telaArea .escola{justify-content:space-between;gap:12px;padding:16px 18px;border-top:3px solid var(--mar)}
+#telaArea .escola>div{flex:1 1 auto;min-width:0}
+#telaArea .escola h1{max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(1.15rem,5.2vw,1.45rem);letter-spacing:-.01em}
 /* cada painel: ações em cima, filtros, depois a lista, sempre no mesmo desenho */
 .apPainel > .caixa > .linha:first-of-type .btn,.apPainel > .caixa > .linha .btn{min-height:50px}
 .apPainel .aba{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px!important}
@@ -1328,6 +1334,18 @@ body.papelEst #bStop,body.papelEst .codigoCasa,body.papelEst #bMenuApp{display:n
 .pdTopo p{margin:2px 0 0;color:var(--tinta-suave);font-size:.92rem}
 .pdPainel{background:#fff;border:1px solid #DCE3E7;border-radius:12px;overflow:hidden;margin-top:10px}
 .tbLig{width:100%;border-collapse:collapse;font-size:.95rem;table-layout:fixed}
+/* Ajustes > Minha conta: lista que cabe no celular (o texto quebra em vez de cortar) */
+.mcLista{background:#fff;border:1px solid #DCE3E7;border-radius:12px;overflow:hidden}
+.mcItem{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 16px}
+.mcItem span{font-size:.88rem;color:#5B6F78}
+.mcItem b{font-weight:500;overflow-wrap:anywhere}
+.mcItem+.mcItem,.mcAp+.mcAp{border-top:1px solid #E9EEF1}
+.mcAp{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding:12px 16px}
+.mcApTx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mcApTx b{font-weight:500;overflow-wrap:anywhere}
+.mcApTx .sit{margin-left:6px;vertical-align:1px}
+.mcApTx>span{font-size:.88rem;color:#5B6F78}
+@media (max-width:600px){ .mcItem{grid-template-columns:minmax(0,1fr);gap:2px} .mcAp .btn{width:100%} }
 .tbLig th{text-align:left;font-weight:400;font-size:.8rem;color:#5B6F78;background:#FAFBFC;padding:8px 14px;border-bottom:1px solid #DCE3E7}
 .tbLig td{padding:11px 14px;border-bottom:1px solid #E9EEF1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tbLig th+th,.tbLig td+td{border-left:1px solid #E9EEF1}
@@ -1469,6 +1487,11 @@ body.papelEst,body.papelPdt,body:has(#telaConta.on),body:has(#telaPapel.on),body
 .iosBtn:active{filter:brightness(.92)}
 .iosBtn:disabled{opacity:.5}
 .iosBtnG{background:#1F9D55;min-height:60px;font-size:1.15rem}
+.iosBtnSec{margin-top:12px;background:var(--iC);color:var(--iL);border:1px solid #D1D1D6;font-weight:500}
+.ctOu{display:flex;align-items:center;gap:12px;margin:22px 4px 0;color:var(--i2);font-size:.86rem}
+.ctOu::before,.ctOu::after{content:"";flex:1;height:1px;background:var(--iS)}
+.tela.ios .iosCampo input[readonly]{color:var(--i2)}
+#ctGOutra{display:block}
 /* controle segmentado */
 .iosSeg{display:flex;background:#E4E4E9;border-radius:9px;padding:2px;gap:2px;margin:6px 0 4px}
 .iosSeg button{flex:1 1 auto;min-width:0;justify-content:center;text-align:center;border:0;background:transparent;border-radius:7px;padding:8px 6px;min-height:36px;font-size:.92rem;font-weight:500;
@@ -1636,7 +1659,10 @@ h1,h2,h3,.iosTitulo{text-wrap:balance}
 .marcaAee svg{filter:none}
 #telaProf .escola #capaNome{font-weight:650;letter-spacing:-.02em}
 .nmAee{font-weight:400;letter-spacing:.14em;color:var(--mar-fundo);margin-left:.08em}
-.iosSimbolo{display:block;width:60px;height:52px;margin:4px 0 8px}
+.iosApp{display:flex;align-items:center;gap:12px;margin:28px 4px 18px}
+.iosApp .iosTitulo{margin:0}
+.iosApp+.iosSub{margin-top:-8px}
+.iosSimbolo{display:block;flex:none;width:52px;height:45px;margin:0}
 @media (max-width:600px){ #telaProf .escola .marcaAee{width:42px;height:36px} }
 /* ===================== Jogos do estudante ===================== */
 .jeModal{max-width:900px}
@@ -2042,10 +2068,8 @@ body.papelFam .btnMenuApp,body.papelGes .btnMenuApp{display:none!important}
 <!-- ============ PERFIS: escolha, ligação, estudante e professor da turma ============ -->
 <section class="tela ios" id="telaConta">
   <div class="iosCx">
-    <p class="iosMarca">SENOV Educacional</p>
-    <svg class="iosSimbolo" viewBox="4 9.6 100 86.4" aria-hidden="true"><use href="#simbEncaixe"/></svg>
-    <h1 class="iosTitulo">Encaixe <span class="nmAee">AEE</span></h1>
-    <p class="iosSub" id="ctTitulo">Entrar</p>
+    <div class="iosApp"><svg class="iosSimbolo" viewBox="4 9.6 100 86.4" aria-hidden="true"><use href="#simbEncaixe"/></svg><h1 class="iosTitulo">Encaixe <span class="nmAee">AEE</span></h1></div>
+    <p class="iosSub" id="ctTitulo" hidden></p>
     <div class="iosSeg" id="ctTroca"><button type="button" data-ct="entrar">Entrar</button><button type="button" data-ct="criar">Criar conta</button><button type="button" data-ct="esqueci">Esqueci a senha</button></div>
     <form id="ctEntrar" autocomplete="on" onsubmit="return false">
       <div class="iosGrupo">
@@ -2072,13 +2096,26 @@ body.papelFam .btnMenuApp,body.papelGes .btnMenuApp{display:none!important}
       </div>
       <button type="button" class="iosBtn" id="ctBtnEsqueci">Enviar o link</button>
     </div>
+    <div id="ctGoogle" hidden>
+      <p class="ctOu">ou</p>
+      <button type="button" class="iosBtn iosBtnSec" id="ctBtnGoogle">Continuar com o Google</button>
+    </div>
+    <div id="ctGfim" hidden>
+      <div class="iosGrupo">
+        <label class="iosCampo"><span>Conta</span><input type="email" id="ctGEmail" readonly tabindex="-1"></label>
+        <label class="iosCampo"><span>Nome</span><input type="text" id="ctGNome" autocomplete="name" placeholder="nome completo"></label>
+        <label class="iosCampo"><span>Telefone <span class="q" role="button" data-q="O telefone fica na sua conta para o suporte confirmar que a conta é sua, caso você perca o acesso ao e-mail.">?</span></span><input type="tel" id="ctGTel" autocomplete="tel" inputmode="tel" placeholder="(88) 9 0000-0000"></label>
+      </div>
+      <button type="button" class="iosBtn" id="ctBtnGfim">Concluir cadastro</button>
+      <button type="button" class="ppSair" id="ctGOutra">Usar outra conta</button>
+    </div>
     <div id="ctLimite" hidden><div id="ctLimiteLista"></div></div>
     <p class="sincRec" id="ctRec"></p>
     <div class="ctOutros" id="ctOutros">
       <p class="iosRot">Não é professor(a) do AEE?</p>
       <div class="iosGrupo">
         <button type="button" class="iosLinha" data-papel2="est"><span class="iosIc" aria-hidden="true">🎒</span><span class="iosTx">Sou estudante</span><span class="q" role="button" data-q="O estudante não precisa de conta: digita o código de 6 números que o professor do AEE mostrar e aparece o próprio nome.">?</span></button>
-        <button type="button" class="iosLinha" data-papel2="pdt"><span class="iosIc" aria-hidden="true">👩‍🏫</span><span class="iosTx">Professor(a) da turma</span><span class="q" role="button" data-q="O professor da turma não precisa de conta: digita o código do dia que o professor do AEE mostrar e preenche o nome, o sexo e a turma.">?</span></button>
+        <button type="button" class="iosLinha" data-papel2="pdt"><span class="iosIc" aria-hidden="true">👩‍🏫</span><span class="iosTx">Professor(a) da turma</span><span class="q" role="button" data-q="O professor da turma não precisa de conta: digita o código que o professor do AEE entregar e entra na turma.">?</span></button>
       </div>
       <div class="iosGrupo">
         <button type="button" class="iosLinha" data-papel2="fam"><span class="iosIc" aria-hidden="true">👪</span><span class="iosTx">Família</span><span class="q" role="button" data-q="Para os responsáveis: com o código que o professor do AEE entregar, acompanham a frequência, o resumo do atendimento, as fotos das atividades e os eventos.">?</span></button>
@@ -2091,16 +2128,14 @@ body.papelFam .btnMenuApp,body.papelGes .btnMenuApp{display:none!important}
 
 <section class="tela ios" id="telaPapel">
   <div class="iosCx">
-    <p class="iosMarca">SENOV Educacional</p>
-    <svg class="iosSimbolo" viewBox="4 9.6 100 86.4" aria-hidden="true"><use href="#simbEncaixe"/></svg>
-    <h1 class="iosTitulo">Encaixe <span class="nmAee">AEE</span></h1>
+    <div class="iosApp"><svg class="iosSimbolo" viewBox="4 9.6 100 86.4" aria-hidden="true"><use href="#simbEncaixe"/></svg><h1 class="iosTitulo">Encaixe <span class="nmAee">AEE</span></h1></div>
     <p class="iosSub">Quem vai usar este aparelho?</p>
     <div class="iosGrupo">
       <button type="button" class="iosLinha iosLinhaG" data-papel="aee"><span class="iosIc" aria-hidden="true">🧑‍🏫</span><span class="iosTx">Professor(a) do AEE<small>Atendimentos, fichas e documentos</small></span></button>
     </div>
     <div class="iosGrupo">
       <button type="button" class="iosLinha" data-papel="est"><span class="iosIc" aria-hidden="true">🎒</span><span class="iosTx">Sou estudante</span><span class="q" role="button" data-q="Para o aparelho do estudante: ele digita o código que o professor do AEE mostrar e aparece o próprio nome. Os jogos feitos aqui vão para o tablet do AEE pelo Wi-Fi.">?</span></button>
-      <button type="button" class="iosLinha" data-papel="pdt"><span class="iosIc" aria-hidden="true">👩‍🏫</span><span class="iosTx">Professor(a) da turma</span><span class="q" role="button" data-q="Para o professor responsável pela turma: digita o código do dia que o professor do AEE mostrar, faz o cadastro e entra na turma. Lê o PAEE e o PDI dos estudantes atendidos, preenche o levantamento e o PEI, e tudo se sincroniza com o tablet do AEE pelo Wi-Fi.">?</span></button>
+      <button type="button" class="iosLinha" data-papel="pdt"><span class="iosIc" aria-hidden="true">👩‍🏫</span><span class="iosTx">Professor(a) da turma</span><span class="q" role="button" data-q="Para o professor responsável pela turma: digita o código que o professor do AEE entregar e entra na turma.&#10;Lê o PAEE e o PDI dos estudantes atendidos e envia o levantamento e o PEI ao professor do AEE.&#10;O código de 8 letras e números funciona pela internet; o código do dia, de 6 números, funciona no mesmo Wi-Fi do tablet do AEE.">?</span></button>
     </div>
     <div class="iosGrupo">
       <button type="button" class="iosLinha" data-papel="fam"><span class="iosIc" aria-hidden="true">👪</span><span class="iosTx">Família</span><span class="q" role="button" data-q="Para os responsáveis: com o código que o professor do AEE entregar, acompanham a frequência, o resumo do atendimento, as fotos das atividades e os eventos.">?</span></button>
@@ -2114,16 +2149,15 @@ body.papelFam .btnMenuApp,body.papelGes .btnMenuApp{display:none!important}
   <div class="iosCx">
     <div class="iosNav"><button type="button" class="iosVolta" id="lgVoltar">Voltar</button></div>
     <h1 class="iosTitulo" id="lgTitulo">Sou estudante</h1>
-    <p class="iosSub">Digite o código <span class="q" role="button" data-q="O professor do AEE mostra o código de 6 números no tablet dele. Os dois aparelhos precisam estar no mesmo Wi-Fi.">?</span></p>
+    <p class="iosSub">Digite o código <span class="q" role="button" id="lgQ" data-q="O professor do AEE mostra o código de 6 números no tablet dele. Os dois aparelhos precisam estar no mesmo Wi-Fi.">?</span></p>
     <div class="iosGrupo">
-      <input type="text" inputmode="numeric" maxlength="7" id="lgCod" class="lgCod" placeholder="000 000" autocomplete="off" aria-label="Código de 6 números">
+      <input type="text" inputmode="numeric" maxlength="7" id="lgCod" class="lgCod" placeholder="000 000" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Código de 6 números">
     </div>
-    <div class="iosGrupo">
+    <div class="iosGrupo" id="lgEndG">
       <label class="iosCampo"><span>Endereço <span class="q" role="button" data-q="Só é preciso quando o aparelho não acha o tablet do AEE sozinho. O endereço aparece embaixo do código, no tablet do AEE.">?</span></span><input type="text" id="lgEnd" placeholder="opcional" autocomplete="off" aria-label="Endereço do tablet do AEE"></label>
     </div>
     <button type="button" class="iosBtn" id="lgEntrar">Entrar</button>
     <p class="sincRec" id="lgRec"></p>
-    <div class="iosGrupo iosFim" id="lgNetG" hidden><button type="button" class="iosLinha" id="lgNet"><span class="iosIc" aria-hidden="true">🌐</span><span class="iosTx">Tenho um código de acesso pela internet</span></button></div>
   </div>
 </section>
 
@@ -2163,7 +2197,7 @@ body.papelFam .btnMenuApp,body.papelGes .btnMenuApp{display:none!important}
     <div class="iosNav"><button type="button" class="iosVolta" id="ltCodVoltar">Voltar</button></div>
     <h1 class="iosTitulo" id="ltCodTit">Família</h1>
     <p class="iosSub">Digite o código de acesso <span class="q" role="button" tabindex="0" data-q="O código tem 8 letras e números e é entregue pelo professor do AEE. Ele abre só a área que o professor preparou. Precisa de internet.">?</span></p>
-    <div class="iosGrupo"><input type="text" id="ltCod" class="lgCod ltCod" maxlength="9" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de acesso"></div>
+    <div class="iosGrupo"><input type="text" id="ltCod" class="lgCod ltCod" maxlength="9" placeholder="XXXX-XXXX" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Código de acesso"></div>
     <button type="button" class="iosBtn" id="ltEntrar">Entrar</button>
     <p class="sincRec" id="ltCodRec"></p>
   </div>
@@ -2496,7 +2530,7 @@ body.papelFam .btnMenuApp,body.papelGes .btnMenuApp{display:none!important}
     </div>
 
     <div class="painelCfg" id="cfgConta">
-      <div class="rotulo">Minha conta <span class="q" role="button" data-q="A conta guarda só o seu nome, e-mail, telefone e os aparelhos onde você entrou (até 2). Os dados dos estudantes ficam só neste aparelho e não vão para o servidor.">?</span></div>
+      <div class="rotulo">Dados da conta <span class="q" role="button" data-q="A conta guarda só o seu nome, e-mail, telefone e os aparelhos onde você entrou (até 2). Os dados dos estudantes ficam só neste aparelho e não vão para o servidor.">?</span></div>
       <div id="contaBox"></div>
     </div>
     <div class="painelCfg" id="cfgSinc">
@@ -2677,7 +2711,7 @@ body.papelFam .btnMenuApp,body.papelGes .btnMenuApp{display:none!important}
   <div class="avisoLista" id="apAvisos"></div>
   <div class="apLembrete" id="apLembrete"></div>
   <div class="aba" id="apAbas" style="margin-top:14px">
-    <button class="on" data-ap="apPainelFichas">Fichas e documentos</button>
+    <button class="on" data-ap="apPainelFichas">Fichas e doc.</button>
     <button data-ap="apPainelOcor">Ocorrências</button>
     <button data-ap="apPainelQuadro">Quadro da turma</button>
     <button data-ap="apPainelPdt">Levantamento do PDT</button>
@@ -13623,10 +13657,29 @@ function vinculoDe(id){ return vinculos()[id] || null; }
 
   /* ================= APARELHO DO ESTUDANTE E DO PROFESSOR DA TURMA ================= */
   let modoLigar="";
+  /* O estudante digita o código de 6 números (mesmo Wi-Fi). O professor da turma digita, no mesmo campo,
+     o código de 8 letras e números (internet) ou o código do dia de 6 números (mesmo Wi-Fi). */
+  const Q_LIGAR={
+    est:"O professor do AEE mostra o código de 6 números no tablet dele. Os dois aparelhos precisam estar no mesmo Wi-Fi.",
+    pdt:"Use o código que o professor do AEE entregar.\nO código de 8 letras e números funciona pela internet, de qualquer lugar.\nO código do dia, de 6 números, aparece no tablet do AEE e funciona quando os dois aparelhos estão no mesmo Wi-Fi." };
+  function campoLigar(){
+    const el=$("#lgCod"), pdt=modoLigar==="pdt";
+    let c=el.value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+    const soNum=/^\d*$/.test(c);
+    if(!pdt || (soNum && c.length<=6)){ c=c.replace(/\D/g,"").slice(0,6); el.value = c.length>3? c.slice(0,3)+" "+c.slice(3) : c; }
+    else { c=c.slice(0,8); el.value = c.length>4? c.slice(0,4)+"-"+c.slice(4) : c; }
+    $("#lgEndG").hidden = pdt && !soNum;   // o endereço só serve para o código do Wi-Fi
+    if(/erro/.test($("#lgRec").className)) lgRec("");
+  }
   function irLigar(papel){
     modoLigar=papel;
-    $("#lgTitulo").textContent = papel==="est"? "Sou estudante" : "Professor(a) da turma";
-    $("#lgNetG").hidden = papel!=="pdt";
+    const pdt=papel==="pdt", el=$("#lgCod");
+    $("#lgTitulo").textContent = pdt? "Professor(a) da turma" : "Sou estudante";
+    $("#lgQ").dataset.q = Q_LIGAR[pdt? "pdt" : "est"];
+    el.inputMode = pdt? "text" : "numeric"; el.setAttribute("autocapitalize", pdt? "characters" : "off");
+    el.maxLength = pdt? 9 : 7; el.placeholder = pdt? "XXXX-XXXX" : "000 000";
+    el.setAttribute("aria-label", pdt? "Código de acesso" : "Código de 6 números");
+    el.classList.toggle("ltCod", pdt); $("#lgEndG").hidden=false;
     $("#lgCod").value=""; $("#lgEnd").value=""; $("#lgRec").textContent=""; $("#lgRec").className="sincRec";
     $("#lgEntrar").disabled=false;
     mostrar("telaLigar"); setTimeout(()=>{ try{ $("#lgCod").focus(); }catch(e){} }, 80);
@@ -13652,15 +13705,19 @@ function vinculoDe(id){ return vinculos()[id] || null; }
     });
     return true;
   };
-  $("#lgEntrar").onclick=()=>{
-    const c=$("#lgCod").value.replace(/\D/g,"");
-    if(c.length!==6){ lgRec("O código tem 6 números.","erro"); return; }
+  $("#lgCod").addEventListener("input", campoLigar);
+  $("#lgEntrar").onclick=async()=>{
+    const bruto=$("#lgCod").value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+    if(modoLigar==="pdt" && bruto.length===8){   // código pela internet
+      if(await LEITURA.entrarCom("pdt", bruto, lgRec, $("#lgEntrar"))) modoLigar="";
+      return; }
+    const c=bruto.replace(/\D/g,"");
+    if(c.length!==6 || c!==bruto){ lgRec(modoLigar==="pdt"? "Confira o código: ele tem 8 letras e números (ou 6 números, o código do dia)." : "O código tem 6 números.","erro"); return; }
     if(!temRede()){ lgRec("Isto funciona no aplicativo instalado no tablet ou no celular.","erro"); return; }
     $("#lgEntrar").disabled=true; lgRec("Procurando o tablet do AEE…");
     try{ AndroidAEE.syncParear(c, $("#lgEnd").value.trim()); }catch(e){ $("#lgEntrar").disabled=false; lgRec("Não deu para procurar agora.","erro"); }
   };
   $("#lgCod").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); $("#lgEntrar").click(); } });
-  $("#lgNet").onclick=()=>{ modoLigar=""; LEITURA.pedirCodigo("pdt"); };
   window.__aeeIrLigar=irLigar;
   $("#lgVoltar").onclick=()=>{ modoLigar=""; gravarPapel(null); try{ localStorage.removeItem(CH_PAPEL); }catch(e){} iniciarPapel(); };
 
@@ -13670,7 +13727,7 @@ function vinculoDe(id){ return vinculos()[id] || null; }
     const p=b.dataset.papel;
     if(p==="aee"){ gravarPapel({papel:"aee", desde:Date.now()}); iniciarPapel(); return; }
     if(p==="fam" || p==="ges"){ LEITURA.pedirCodigo(p); return; }
-    if(!temRede()){ const r=$("#ppRec"); r.textContent="Este perfil funciona no aplicativo instalado no tablet ou no celular."; r.className="sincRec erro"; return; }
+    if(p==="est" && !temRede()){ const r=$("#ppRec"); r.textContent="Este perfil funciona no aplicativo instalado no tablet ou no celular."; r.className="sincRec erro"; return; }
     irLigar(p);
   });
 
@@ -14188,6 +14245,17 @@ function vinculoDe(id){ return vinculos()[id] || null; }
    Depois do primeiro login, o aplicativo segue funcionando sem internet; a conta é conferida quando há
    internet, e a cada 30 dias sem conferir ele pede para entrar de novo. */
 const SERVIDOR=Object.assign({ apiKey:"", projectId:"" }, window.__SERVIDOR_TESTE||{});
+/* aplicativo apagado e instalado de novo (ou aparelho novo): o backup do Android devolve os registros,
+   mas a conta pede o login outra vez e o aparelho ganha uma identidade nova */
+(function(){
+  try{
+    if(!(window.AndroidAEE && AndroidAEE.instalacao)) return;
+    const agora=String(AndroidAEE.instalacao()||""); if(!agora) return;
+    const antes=localStorage.getItem("aee_instalacao");
+    if(antes && antes!==agora) ["aee_conta","aee_aparelho_id","aee_comp_auto"].forEach(k=>localStorage.removeItem(k));
+    localStorage.setItem("aee_instalacao", agora);
+  }catch(e){}
+})();
 const CONTA=window.CONTA=(function(){
   const CH="aee_conta", CH_AP="aee_aparelho_id", LIMITE=2, DIA=86400000, PRAZO=30*DIA;
   const ativo=()=>!!(SERVIDOR.apiKey && SERVIDOR.projectId);
@@ -14242,8 +14310,12 @@ const CONTA=window.CONTA=(function(){
     INVALID_PASSWORD:"E-mail ou senha não conferem.", INVALID_LOGIN_CREDENTIALS:"E-mail ou senha não conferem.",
     INVALID_EMAIL:"Confira o e-mail.", WEAK_PASSWORD:"A senha precisa ter pelo menos 8 caracteres.", USER_DISABLED:"Esta conta foi desativada.",
     TOO_MANY_ATTEMPTS_TRY_LATER:"Muitas tentativas. Espere alguns minutos e tente de novo.", LIMITE:"Esta conta já está em 2 aparelhos.",
-    TOKEN_EXPIRED:"Entre de novo na sua conta.", INVALID_REFRESH_TOKEN:"Entre de novo na sua conta.", PERMISSION_DENIED:"O servidor não autorizou. Entre de novo." };
-  const msg=e=>MSG[e&&e.cod]||"Não deu certo agora ("+((e&&e.cod)||"erro")+"). Tente de novo.";
+    TOKEN_EXPIRED:"Entre de novo na sua conta.", INVALID_REFRESH_TOKEN:"Entre de novo na sua conta.", PERMISSION_DENIED:"O servidor não autorizou. Entre de novo.",
+    G_SEM_CONTA:"Não há conta Google neste aparelho. Adicione uma nas configurações do Android ou entre com e-mail e senha.",
+    G_FALHA:"Não consegui abrir o login do Google agora. Tente de novo ou entre com e-mail e senha.",
+    G_VINCULAR:"Este e-mail já tem conta com senha. Entre com o e-mail e a senha.", INVALID_IDP_RESPONSE:"O Google não confirmou o login. Tente de novo.",
+    OPERATION_NOT_ALLOWED:"O login com o Google ainda não está ligado no servidor." };
+  const msg=e=>MSG[e&&e.cod]||(/^G_/.test((e&&e.cod)||"")? MSG.G_FALHA : "Não deu certo agora ("+((e&&e.cod)||"erro")+"). Tente de novo.");
 
   /* ---------- o aparelho entra na lista (até 2) ---------- */
   async function registrarAparelho(c, perfilNovo){
@@ -14272,6 +14344,24 @@ const CONTA=window.CONTA=(function(){
     try{ await post(ID+"sendOobCode?key="+SERVIDOR.apiKey, {requestType:"VERIFY_EMAIL", idToken:c.idToken}); }catch(e){}
     await registrarAparelho(c, {nome:d.nome, telefone:d.telefone, email:d.email}); return c;
   }
+  /* ---------- entrar com o Google (aplicativo montado no Android Studio, com a parte do Google) ---------- */
+  const googleOk=()=>{ try{ return ativo() && !!SERVIDOR.google && !!(window.AndroidAEE && AndroidAEE.googleDisponivel && AndroidAEE.googleDisponivel()); }catch(e){ return false; } };
+  function tokenGoogle(){ return new Promise((ok, falha)=>{
+    const t=setTimeout(()=>{ window.__aeeGoogle=null; falha({cod:"G_FALHA"}); }, 180000);
+    window.__aeeGoogle=r=>{ clearTimeout(t); window.__aeeGoogle=null; let j={}; try{ j=JSON.parse(r)||{}; }catch(e){}
+      if(j.idToken) ok(j); else falha({cod:"G_"+String(j.erro||"falha").toUpperCase()}); };
+    try{ AndroidAEE.googleEntrar(SERVIDOR.google); }catch(e){ clearTimeout(t); window.__aeeGoogle=null; falha({cod:"G_FALHA"}); }
+  }); }
+  async function entrarGoogle(){
+    const g=await tokenGoogle();
+    const j=await post(ID+"signInWithIdp?key="+SERVIDOR.apiKey, {postBody:"id_token="+encodeURIComponent(g.idToken)+"&providerId=google.com",
+      requestUri:"http://localhost", returnSecureToken:true, returnIdpCredential:true});
+    if(j.needConfirmation || !j.idToken) throw {cod:"G_VINCULAR"};
+    const c=guardarLogin(j); c.provedor="google"; gravarTemp=c;
+    const p=await lerPerfil(c);
+    if(p && p.nome){ await registrarAparelho(c); return {c, novo:false}; }
+    return {c, novo:true, nome:j.displayName||g.nome||"", email:j.email||g.email||""};
+  }
   async function esqueci(email){ await post(ID+"sendOobCode?key="+SERVIDOR.apiKey, {requestType:"PASSWORD_RESET", email}); }
   async function tirarAparelho(c, id){
     c=await renovar(c); const p=await lerPerfil(c); if(!p) return;
@@ -14295,6 +14385,7 @@ const CONTA=window.CONTA=(function(){
   }
   function sair(forcado, aviso){
     const c=ler(); papelGravarJ(CH, null); document.body.classList.remove("comConta");
+    try{ if(window.AndroidAEE && AndroidAEE.googleSair) AndroidAEE.googleSair(); }catch(e){}
     if(c && !forcado && navigator.onLine){ tirarAparelho(c, aparelhoId()).catch(()=>{}); }
     abrirLogin("entrar", aviso||"");
   }
@@ -14304,10 +14395,12 @@ const CONTA=window.CONTA=(function(){
   function rec(t, cls){ const r=$("#ctRec"); r.textContent=t||""; r.className="sincRec"+(cls? " "+cls : ""); }
   function abrirLogin(m, aviso){
     modo=m||"entrar";
-    ["Entrar","Criar","Esqueci","Limite"].forEach(k=>{ $("#ct"+k).hidden = modo!==k.toLowerCase(); });
-    $("#ctTitulo").textContent = {entrar:"Entrar", criar:"Criar conta", esqueci:"Recuperar a senha", limite:"Aparelhos da conta"}[modo];
+    ["Entrar","Criar","Esqueci","Limite","Gfim"].forEach(k=>{ $("#ct"+k).hidden = modo!==k.toLowerCase(); });
+    $("#ctTitulo").textContent = {limite:"Aparelhos da conta", gfim:"Complete o cadastro"}[modo] || "";
+    $("#ctTitulo").hidden = !$("#ctTitulo").textContent;   // nas abas Entrar, Criar conta e Esqueci a senha o nome já está na aba
     document.querySelectorAll("#telaConta [data-ct]").forEach(b=>b.classList.toggle("on", b.dataset.ct===modo));
-    $("#ctTroca").hidden = modo==="limite";
+    $("#ctTroca").hidden = modo==="limite" || modo==="gfim";
+    $("#ctGoogle").hidden = !((modo==="entrar" || modo==="criar") && googleOk());
     rec(aviso||"", aviso? "erro" : "");
     $("#ctOutros").style.display = modo==="entrar"? "" : "none";
     try{ const em=localStorage.getItem("aee_conta_email"); if(em && !$("#ctEmail").value) $("#ctEmail").value=em; }catch(x){}
@@ -14350,6 +14443,26 @@ const CONTA=window.CONTA=(function(){
     catch(e){ if(e.cod==="LIMITE") mostrarLimite(e.perfil); else rec(msg(e),"erro"); }
     ocupar(b,false);
   };
+  $("#ctBtnGoogle").onclick=async()=>{
+    const b=$("#ctBtnGoogle"); ocupar(b,true); rec("Abrindo o Google…");
+    try{
+      const r=await entrarGoogle();
+      if(r.novo){ abrirLogin("gfim"); $("#ctGEmail").value=r.email; $("#ctGNome").value=r.nome; $("#ctGTel").value=""; }
+      else depoisDeEntrar();
+    }catch(e){ if(e.cod==="LIMITE") mostrarLimite(e.perfil); else if(e.cod==="G_CANCELADO") rec(""); else rec(msg(e),"erro"); }
+    ocupar(b,false);
+  };
+  $("#ctBtnGfim").onclick=async()=>{
+    const c=gravarTemp; if(!c) return abrirLogin("entrar");
+    const nome=$("#ctGNome").value.replace(/\s+/g," ").trim(), telefone=$("#ctGTel").value.trim();
+    if(nome.split(" ").length<2) return rec("Escreva o nome completo.","erro");
+    if(!telOk(telefone)) return rec("Escreva o telefone com DDD.","erro");
+    const b=$("#ctBtnGfim"); ocupar(b,true); rec("Concluindo o cadastro…");
+    try{ await renovar(c); await registrarAparelho(c, {nome, telefone, email:c.email}); depoisDeEntrar(); recado("Conta criada com o Google."); }
+    catch(e){ if(e.cod==="LIMITE") mostrarLimite(e.perfil); else rec(msg(e),"erro"); }
+    ocupar(b,false);
+  };
+  $("#ctGOutra").onclick=()=>{ gravarTemp=null; try{ if(window.AndroidAEE && AndroidAEE.googleSair) AndroidAEE.googleSair(); }catch(e){} abrirLogin("entrar"); };
   $("#ctBtnEsqueci").onclick=async()=>{
     const email=$("#ctEmail3").value.trim().toLowerCase(); if(!emailOk(email)) return rec("Confira o e-mail.","erro");
     const b=$("#ctBtnEsqueci"); ocupar(b,true); rec("Enviando…");
@@ -14362,7 +14475,7 @@ const CONTA=window.CONTA=(function(){
     if(ev.target.closest(".q")) return;
     if(typeof temDadosApp==="function" && temDadosApp()){ rec("Este aparelho já guarda os dados de um professor do AEE. Use os outros perfis em outro aparelho.","erro"); return; }
     if(b.dataset.papel2==="fam" || b.dataset.papel2==="ges"){ LEITURA.pedirCodigo(b.dataset.papel2); return; }
-    if(!(window.AndroidAEE && AndroidAEE.syncEnviar)){ rec("Este perfil funciona no aplicativo instalado no tablet ou no celular.","erro"); return; }
+    if(b.dataset.papel2==="est" && !(window.AndroidAEE && AndroidAEE.syncEnviar)){ rec("Este perfil funciona no aplicativo instalado no tablet ou no celular.","erro"); return; }
     if(window.__papelIrLigar) __papelIrLigar(b.dataset.papel2);
   });
   $("#ctVoltarPapel").onclick=()=>{ try{ localStorage.removeItem("aee_papel"); }catch(e){} if(typeof iniciarPapel==="function") iniciarPapel(); };
@@ -14375,21 +14488,25 @@ const CONTA=window.CONTA=(function(){
     if(aba) aba.hidden=!ativo(); if(item) item.hidden=!ativo();
     const c=ler(); if(!ativo() || !c){ cx.innerHTML=""; return; }
     const ap=c.aparelhos||[], meu=aparelhoId();
-    cx.innerHTML='<table class="tbLig tbConta"><tbody>'+
-      '<tr><th>Nome</th><td>'+escH(c.nome||"")+'</td></tr><tr><th>E-mail</th><td>'+escH(c.email||"")+'</td></tr>'+
-      '<tr><th>Telefone</th><td>'+escH(c.telefone||"")+'</td></tr><tr><th>Conferida em</th><td>'+(c.validado? dataBR(c.validado)+", "+horaBR(c.validado) : "—")+'</td></tr></tbody></table>'+
+    const tel=t=>{ const d=String(t||"").replace(/\D/g,"");
+      return d.length===11? "("+d.slice(0,2)+") "+d.slice(2,3)+" "+d.slice(3,7)+"-"+d.slice(7) : d.length===10? "("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6) : String(t||""); };
+    const linha=(r,v)=>'<div class="mcItem"><span>'+r+'</span><b>'+v+'</b></div>';
+    cx.innerHTML='<div class="mcLista">'+
+      linha("Nome", escH(c.nome||"")) + linha("E-mail", escH(c.email||"")) + linha("Telefone", escH(tel(c.telefone))) +
+      (c.provedor==="google"? linha("Entrada", "Conta Google") : "") +
+      linha("Conferida em", c.validado? dataBR(c.validado)+", "+horaBR(c.validado) : "—")+'</div>'+
       '<div class="rotulo">Aparelhos da conta ('+ap.length+' de '+LIMITE+')</div>'+
-      '<table class="tbLig"><thead><tr><th>Aparelho</th><th>Desde</th><th class="s"></th></tr></thead><tbody>'+
-      ap.map(a=>'<tr><td>'+escH(a.nome||"Aparelho")+(a.id===meu? ' <span class="sit ok">este</span>' : '')+'</td><td>'+dataBR(a.desde)+'</td><td class="s">'+
-        (a.id===meu? '' : '<button type="button" class="btn" data-tira2="'+escH(a.id)+'">Tirar da conta</button>')+'</td></tr>').join("")+'</tbody></table>'+
-      '<div class="linha" style="margin-top:12px"><button type="button" class="btn" id="contaSenha">Trocar a senha</button><button type="button" class="btn" id="contaSair">Sair da conta</button></div>'+
+      '<div class="mcLista">'+ap.map(a=>'<div class="mcAp"><div class="mcApTx"><b>'+escH(a.nome||"Aparelho")+(a.id===meu? ' <span class="sit ok">este aparelho</span>' : '')+'</b>'+
+        '<span>Desde '+dataBR(a.desde)+(a.ultimo? " · último uso em "+dataBR(a.ultimo) : "")+'</span></div>'+
+        (a.id===meu? '' : '<button type="button" class="btn" data-tira2="'+escH(a.id)+'">Tirar da conta</button>')+'</div>').join("")+'</div>'+
+      '<div class="linha" style="margin-top:12px">'+(c.provedor==="google"? '' : '<button type="button" class="btn" id="contaSenha">Trocar a senha</button>')+'<button type="button" class="btn" id="contaSair">Sair da conta</button></div>'+
       '<p class="sincRec" id="contaRec"></p>';
     const cr=(t,k)=>{ const r=$("#contaRec"); r.textContent=t; r.className="sincRec"+(k?" "+k:""); };
     cx.querySelectorAll("[data-tira2]").forEach(b=>b.onclick=async()=>{
       if(b.dataset.conf!=="1"){ b.dataset.conf="1"; b.textContent="Toque de novo"; setTimeout(()=>{ b.dataset.conf=""; b.textContent="Tirar da conta"; },3500); return; }
       b.disabled=true; try{ const p=await tirarAparelho(ler(), b.dataset.tira2); const c2=ler(); c2.aparelhos=p.aparelhos; gravar(c2); pintarConta(); }
       catch(e){ b.disabled=false; cr(msg(e),"erro"); } });
-    $("#contaSenha").onclick=async()=>{ try{ await esqueci(c.email); cr("Enviamos para "+c.email+" um link para criar a senha nova.","ok"); }catch(e){ cr(msg(e),"erro"); } };
+    if($("#contaSenha")) $("#contaSenha").onclick=async()=>{ try{ await esqueci(c.email); cr("Enviamos para "+c.email+" um link para criar a senha nova.","ok"); }catch(e){ cr(msg(e),"erro"); } };
     $("#contaSair").onclick=()=>{ const b=$("#contaSair");
       if(b.dataset.conf!=="1"){ b.dataset.conf="1"; b.textContent="Toque de novo para sair"; setTimeout(()=>{ b.dataset.conf=""; b.textContent="Sair da conta"; },3500); return; }
       sair(false); };
@@ -14840,27 +14957,28 @@ const LEITURA=window.LEITURA=(function(){
     el.value = c.length>4? c.slice(0,4)+"-"+c.slice(4) : c; });
   $("#ltCod").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); $("#ltEntrar").click(); } });
   $("#ltCodVoltar").onclick=()=>{ const m=modo; modo=""; try{ localStorage.removeItem(CH_PAPEL); }catch(x){} if(m==="pdt" && window.__aeeIrLigar) __aeeIrLigar("pdt"); else iniciarPapel(); };
-  $("#ltEntrar").onclick=async()=>{
-    const c=$("#ltCod").value.toUpperCase().replace(/[^A-Z0-9]/g,"");
-    if(c.length!==8){ recCod("O código tem 8 letras e números.", "erro"); return; }
-    if(!COMP.servidorAtivo()){ recCod("Isto funciona no aplicativo instalado, com internet.", "erro"); return; }
-    $("#ltEntrar").disabled=true; recCod("Procurando…");
+  async function entrarCom(tipo, c, aviso, botao){
+    modo=tipo;
+    if(c.length!==8){ aviso("O código tem 8 letras e números.", "erro"); return false; }
+    if(!COMP.servidorAtivo()){ aviso("Isto funciona no aplicativo instalado, com internet.", "erro"); return false; }
+    botao.disabled=true; aviso("Procurando…");
     try{
       const id=await COMP.idDoCodigo(c), d=await COMP.lerDoc(id), quer= modo==="fam"? "familia" : modo==="pdt"? "pdt" : "gestao";
-      if(!d){ recCod("Código não encontrado. Confira com o professor do AEE.", "erro"); $("#ltEntrar").disabled=false; return; }
+      if(!d){ aviso("Código não encontrado. Confira com o professor do AEE.", "erro"); botao.disabled=false; return false; }
       const tem=COMP.campo(d,"tipo");
-      if(tem!==quer){ recCod("Este código é da área "+(tem==="familia"? "da família" : tem==="pdt"? "do professor da turma" : "da gestão escolar")+".", "erro"); $("#ltEntrar").disabled=false; return; }
+      if(tem!==quer){ aviso("Este código é da área "+(tem==="familia"? "da família" : tem==="pdt"? "do professor da turma" : "da gestão escolar")+".", "erro"); botao.disabled=false; return false; }
       if(quer==="pdt"){
         let D=null; try{ D=JSON.parse(COMP.campo(d,"dados")||"null"); }catch(x){}
         const q=(D&&D.quem)||{};
         papelGravarJ(CH_PAPEL, {papel:"pdt", aee:"net", net:id, desde:Date.now(), turma:q.turma||"", turmas:q.turmasPdt||[], disciplinas:q.disciplinas||[], nome:q.nome||"", sexo:q.sexo||""});
-        iniciarPapel(); return;
+        botao.disabled=false; iniciarPapel(); return true;
       }
       papelGravarJ(CH_PAPEL, {papel:modo, id, desde:Date.now()});
       await guardarDoc(id, d);
-      iniciarPapel();
-    }catch(x){ $("#ltEntrar").disabled=false; recCod(x && x.cod==="SEM_INTERNET"? "Sem internet agora. Conecte o aparelho e tente de novo." : "Não deu certo agora. Tente de novo.", "erro"); }
-  };
+      botao.disabled=false; iniciarPapel(); return true;
+    }catch(x){ botao.disabled=false; aviso(x && x.cod==="SEM_INTERNET"? "Sem internet agora. Conecte o aparelho e tente de novo." : "Não deu certo agora. Tente de novo.", "erro"); return false; }
+  }
+  $("#ltEntrar").onclick=()=>entrarCom(modo, $("#ltCod").value.toUpperCase().replace(/[^A-Z0-9]/g,""), recCod, $("#ltEntrar"));
   async function guardarDoc(id, d){
     const campo=k=>COMP.campo(d,k), antes=papelLerJ(CH, null);
     const meta={id, tipo:campo("tipo"), titulo:campo("titulo")||"", escola:campo("escola")||"", prof:campo("prof")||"", atualizado:campo("atualizado")||0,
@@ -14991,7 +15109,7 @@ const LEITURA=window.LEITURA=(function(){
     if($("#telaLeitura").classList.contains("on")) return "fica";
     return false;
   }
-  return {pedirCodigo, abrir, mostrar:mostrarPrevia, voltar, emPrevia:()=>!!previa};
+  return {pedirCodigo, entrarCom, abrir, mostrar:mostrarPrevia, voltar, emPrevia:()=>!!previa};
 })();
 
 /* ================= Progresso em casa: o que o estudante fez no aparelho dele ================= */
@@ -15283,7 +15401,7 @@ retomarSessao();
 /* ---------- versão e atualização ----------
    O aplicativo se atualiza sozinho: basta o tablet pegar internet uma vez.
    Nada precisa ser instalado de novo. O botão em Ajustes força a procura. */
-const VERSAO = "86";
+const VERSAO = "89";
 let recarregandoVersao = false;
 
 function marcarVersao(){
