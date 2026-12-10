@@ -14,7 +14,7 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // Áreas da família, do professor de sala e da gestão escolar.
+    // Áreas da família, do professor de sala, do estudante e da gestão escolar.
     // O nome do documento vem do código de acesso que o professor do AEE entrega:
     // quem tem o código lê; ninguém lista; só o professor dono grava e apaga.
     match /acessos/{id} {
@@ -33,10 +33,11 @@ service cloud.firestore {
           && request.resource.data.aceite > 0);
       allow delete: if request.auth != null && resource.data.dono == request.auth.uid;
 
-      // caixa de entrada do AEE: o professor de sala (com o código) deixa PEI, relatório,
-      // sugestão e indicação de estudante; só o professor do AEE dono lê e apaga.
+      // caixa de entrada do AEE: o professor de sala (com o código) deixa o cadastro, PEI, relatório,
+      // sugestão e indicação de estudante; o estudante com código de casa deixa os jogos que fez.
+      // Só o professor do AEE dono lê e apaga.
       match /envios/{envio} {
-        allow create: if get(/databases/$(database)/documents/acessos/$(id)).data.tipo == 'pdt'
+        allow create: if get(/databases/$(database)/documents/acessos/$(id)).data.tipo in ['pdt', 'estudante']
           && request.resource.data.keys().hasOnly(['pedido', 'em'])
           && request.resource.data.pedido is string
           && request.resource.data.pedido.size() < 300000;
